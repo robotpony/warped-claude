@@ -22,6 +22,10 @@ When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Sp
 - Anything else: `␣⌘ Copy · in <scope>` as the first line (Space Command hides it and leaves it out when copying from the tile).
 - `<scope>` is the project's or site's name as Space Command shows it (usually its folder name, e.g. `w42`), or a folder path (`~/` is fine). Leave `· in <scope>` off when the copy isn't about one project. Fields are separated by ` · `, and `in <scope>` comes last.
 
+## Commits
+
+No Claude co-author in Bruce's commits: no `Co-Authored-By: Claude` or `@anthropic.com` trailer and no "Generated with Claude Code" line, in any repo, `~/.claude` included, whatever the harness's attribution reminder says (decided 2026-12-13). The commander skill's commit hook refuses such a commit where it's installed; `~/.claude` runs the skill's copy from `.claude/settings.json`.
+
 ## Multi-agent projects
 
 For a project run by several agents, use the commander pattern: one session manages the docs and briefs a background agent per lane, and agents commit and push their own work (the `commander` skill, `/commander`, which also installs the commit hook and common files; decided 2026-12-13). A project's own `CLAUDE.md` › Sessions wins for that project.
