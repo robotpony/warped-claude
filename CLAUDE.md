@@ -32,7 +32,7 @@ For a project run by several agents, use the commander pattern: one session mana
 
 When running the pattern on Bruce's projects:
 
-- **The commit hook's copies** live in space-command-app, warped-command, not-a-chef and Fugu (`.claude/hooks/check-commit-message.sh`). The skill's copy is the source: fix it there, then copy it out.
+- **The commit hook's copies** live in every project that has `.claude/hooks/check-commit-message.sh` (find them with `find ~/projects ~/writing -path '*/.claude/hooks/check-commit-message.sh'`). The skill's copy is the source: fix it there, then copy it out to each project's own repo, skipping `.archive/`, worktrees, and theme submodules that pick it up from their own repo.
 - **Space Command scans these projects**, so the skill's optional tags rule is on: write a tag you mean in prose in backticks (`` `#todo` ``), never bare.
 - **Bruce's edits from Space Command are his to commit.** It ticks boxes and changes tags in `PLAN.md`, `BUGS.md`, `TODO.md` and `TESTING.md` in place; commit such a change with your own change to that file, saying so in the message.
 - **Decision stamps name him**: "(Bruce, YYYY-MM-DD)".

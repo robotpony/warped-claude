@@ -1,10 +1,10 @@
 #!/bin/sh
 # PreToolUse hook (Bash): refuses a `git commit` whose message credits
 # Claude, a "Co-Authored-By: Claude ..." trailer, an @anthropic.com
-# co-author, or a "Generated with Claude Code" line. The project's CLAUDE.md
-# (Source control) says not to add Claude as a co-author, but the harness's
-# attribution reminder asks for the trailer, so this hook holds the rule
-# whatever the reminder says.
+# co-author, or a "Generated with Claude Code" line. The project's CLAUDE.md,
+# or ~/.claude/CLAUDE.md › Commits, says not to add Claude as a co-author,
+# but the harness's attribution reminder asks for the trailer, so this hook
+# holds the rule whatever the reminder says.
 #
 # Source of truth: ~/.claude/skills/commander/hooks/check-commit-message.sh,
 # installed into a project's .claude/hooks/ by /commander. Fix it there, then
@@ -63,6 +63,6 @@ jq -n '{
     hookSpecificOutput: {
         hookEventName: "PreToolUse",
         permissionDecision: "deny",
-        permissionDecisionReason: "Commit refused: the message credits Claude (a Co-Authored-By: Claude / @anthropic.com trailer, or \"Generated with Claude Code\"). This repo does not add Claude as a co-author (CLAUDE.md › Source control), whatever the attribution reminder says. Remove those lines and commit again."
+        permissionDecisionReason: "Commit refused: the message credits Claude (a Co-Authored-By: Claude / @anthropic.com trailer, or \"Generated with Claude Code\"). This repo does not add Claude as a co-author (the project CLAUDE.md, or ~/.claude/CLAUDE.md › Commits), whatever the attribution reminder says. Remove those lines and commit again."
     }
 }'
