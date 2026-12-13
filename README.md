@@ -10,7 +10,8 @@ commands/
   prd/       Product requirements (PRDs, teardowns, reviews)
   warped/    Blog writing (warpedvisions.org)
   mx/        Software engineering (general purpose)
-  obs/       Obsidian vault utilities
+  vault/     Obsidian vault utilities
+  eat/       Recipe vault helpers
   gdoc-pull.md   Standalone: pull a Google Doc into the vault
 skills/
   product-writing/   PRD structure, formatting, anti-patterns
@@ -108,13 +109,23 @@ Lightweight development commands for side projects. Not domain-specific.
 | `/mx:iterate` | Review user feedback and iterate on work in progress. |
 | `/mx:finish` | Finalize: version bump, build, changelog, readme, commit message. |
 
-## obs: Obsidian vault utilities
+## vault: Obsidian vault utilities
 
 Commands for maintaining Obsidian vaults. These assume Claude is run from the vault root and read structure rules from the vault's README.md and CLAUDE.md files.
 
 | Command | What it does |
 |---------|-------------|
-| `/obs:cleanup` | Audits vault structure: finds empty files, misfiled notes, and structure gaps. Offers to fix issues and suggests rule improvements. |
+| `/vault:cleanup` | Audits vault structure: finds empty files, misfiled notes, and structure gaps. Offers to fix issues and suggests rule improvements. |
+
+## eat: Recipe vault helpers
+
+Commands for a recipe vault. Recipe voice rules live in the cookbook repo's recipe-writing skill.
+
+| Command | What it does |
+|---------|-------------|
+| `/eat:recipize` | Fetches a recipe and formats it as markdown in a simple format. |
+| `/eat:organize` | Builds an index of every recipe in the vault, grouped by type. |
+| `/eat:summarize` | Summarizes recipes created on a given date, with Obsidian links. |
 
 ## Writing skills
 

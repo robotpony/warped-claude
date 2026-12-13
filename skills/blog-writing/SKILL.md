@@ -1,6 +1,6 @@
 ---
 name: blog-writing
-description: "Voice, tone, and style rules for Bruce Alderson's blog posts (warpedperspective.com). Canadian English hybrid, minimal em-dashes, no corporate jargon, no AI-sounding patterns. Load when drafting, editing, or reviewing blog content, or when invoked via /blog-writing. For themes and post types, also load reference.md from this skill directory."
+description: "Voice, tone, and style rules for Bruce Alderson's blog posts (warpedvisions.org). Canadian English hybrid, minimal em-dashes, no corporate jargon, no AI-sounding patterns. Load when drafting, editing, or reviewing blog content, or when invoked via /blog-writing. For themes and post types, also load reference.md from this skill directory."
 ---
 
 # Blog Writing Rules
