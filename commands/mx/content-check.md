@@ -17,10 +17,10 @@ Parse `$ARGUMENTS` for:
 
 ## Rulesets
 
-Load the matching skill from `~/.claude/skills/`:
+Load the matching skill, from the project's `.claude/skills/` first, then `~/.claude/skills/`:
 - `product` → `product-writing/SKILL.md`
 - `blog` → `blog-writing/SKILL.md` (plus `blog-writing/reference.md` for context only)
-- `recipe` → `recipe-writing/SKILL.md`
+- `recipe` → `recipe-writing/SKILL.md` (kept in the cookbook repo, `.claude/skills/`)
 
 If a skill file is missing, report it and continue with the others.
 
