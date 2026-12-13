@@ -8,14 +8,18 @@ My Claude Code setup for product management, technical writing, and side project
 commands/
   pdm/       Product management (Obsidian vault workflows)
   prd/       Product requirements (PRDs, teardowns, reviews)
-  warped/    Blog writing (warpedperspective.com)
+  warped/    Blog writing (warpedvisions.org)
   mx/        Software engineering (general purpose)
   obs/       Obsidian vault utilities
   gdoc-pull.md   Standalone: pull a Google Doc into the vault
 skills/
   product-writing/   PRD structure, formatting, anti-patterns
   blog-writing/      Voice, tone, style for blog posts (+ reference.md for themes/types)
-  recipe-writing/    Recipe instruction voice for the Obsidian vault
+  commander/         The commander pattern for multi-agent projects (+ commit hook, templates)
+  agent-map/         Copies a map of running sessions to the clipboard
+hooks/
+  copy-questions.py  Stop hook: copies a turn's numbered questions to the clipboard
+CLAUDE.md            Global rules for every project
 ```
 
 Commands are invoked as `/namespace:command` in Claude Code. All accept arguments for context (e.g., `/pdm:meeting-summary path/to/notes.md`).
@@ -73,7 +77,7 @@ Commands for writing, reviewing, and iterating on PRDs and design documents.
 
 ## warped: Blog writing
 
-Commands for drafting and publishing posts on warpedperspective.com. All follow the voice and style rules in `rules/blog-writing-rules.md`.
+Commands for drafting and publishing posts on warpedvisions.org. All follow the voice and style rules in `skills/blog-writing/`.
 
 | Command | What it does |
 |---------|-------------|
@@ -118,7 +122,16 @@ These define quality standards that the commands reference. Unlike auto-loaded m
 
 - **`skills/product-writing/`** — PRD structure, formatting, anti-patterns, review checklist. Influenced by Paul Graham, John Carmack, and RFC style. Used by prd: and pdm: commands.
 - **`skills/blog-writing/`** — Voice, tone, style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by warped: commands. `reference.md` in the same directory covers themes and post types.
-- **`skills/recipe-writing/`** — Recipe instruction voice for the Obsidian vault: ratios-first, sensory cues over timers, no backstory.
+
+The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude/skills/`. `/mx:content-check` looks there first.
+
+## Multi-agent skills and hooks
+
+- **`skills/commander/`** — The commander (team lead) pattern: one session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. `/commander` sets a project up with `CLAUDE.md` › Sessions, the common files from `templates/` and the commit hook.
+- **`skills/commander/hooks/check-commit-message.sh`** — PreToolUse hook that refuses a commit crediting Claude. This copy is the source of truth: fix it here, then copy it out to the projects that use it.
+- **`skills/agent-map/`** — `/agent-map` copies a map of every running session (who it is, what it works on, who it hands work to) to the clipboard for Space Command.
+- **`hooks/copy-questions.py`** — Stop hook that copies a turn's numbered questions to the clipboard with the ␣⌘ Questions marker, for Space Command's Clipboard tab. Wired in `settings.json`, which isn't tracked: add a Stop hook running `python3 ~/.claude/hooks/copy-questions.py`.
+- **`CLAUDE.md`** — Global rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, and how multi-agent projects run.
 
 ## Setup
 
