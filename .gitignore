@@ -28,3 +28,10 @@ backups/
 mcp-needs-auth-cache.json
 policy-limits.json
 sessions/
+# Runtime state (daemon, jobs, synced and trashed skills)
+daemon/
+daemon.log
+daemon-auth-cooldown
+jobs/
+skills/.trash/
+skills/synced/
