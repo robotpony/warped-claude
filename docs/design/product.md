@@ -132,7 +132,12 @@ From the round 3 work, 2026-12-13. Take, change or drop each.
 Phase 5, asked 2026-12-13. Recommendation first.
 
 23. **Brief past two pages**: review calls it blocking (the brief's limit is hard; the PRD's is soft)? Recommended: yes.
+    Answer: No: score it down past two pages rather than block; some problems need slightly more. (Bruce, 2026-12-13)
 24. **Roadmap cadence**: set with a `Cadence:` line in `roadmap.md`, so it travels with the document? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 25. **Metrics files**: flat `<deliverable>/metrics-<date>.md`, not a folder? Recommended: yes.
+    Answer: Yes, and it can change later. (Bruce, 2026-12-13)
 26. **Status and roadmap**: status ends with a one-line offer to refresh the roadmap when its refresh-by date has passed? Recommended: yes, an offer, never an automatic edit.
+    Answer: Yes. (Bruce, 2026-12-13)
 27. **Next pass**: release plan and retrospective, of the remaining teardown, release plan, release notes and launch, retrospective and one-pager? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)

@@ -71,6 +71,7 @@ Done when: the starting set of skills is drafted, Bruce has marked them up, and 
 - [ ] Bruce marks up the drafts, starting with `lead` (he's editing it); test each on a real project
 - [x] Round 3 changes: PRD soft limit, `Product docs:` line, saved status history, roadmap refresh per sprint or status cycle (`docs/design/product.md` › Questions, round 3)
 - [x] Second pass: research summary and metrics review
+- [ ] Round 4: brief size scored down past two pages, status offers a roadmap refresh, third pass with release plan and retrospective (`docs/design/product.md` › Questions, round 4)
 
 ## Future
 
