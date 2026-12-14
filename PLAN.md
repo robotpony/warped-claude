@@ -35,7 +35,7 @@ Done when: `claude plugin marketplace add` on this folder installs every plugin,
 - [x] Write `install.sh` to add the marketplace, install the plugins and symlink `home/`
 - [x] Write `migrate.sh` to move the old `~/.claude` repo aside on a machine that has it (`docs/design/layout.md` › Cut-over) (`docs/design/layout.md` › Global rules)
 - [x] Update references to old paths in this repo (`docs/design/layout.md` › Paths that change)
-- [ ] Install the plugins on this machine and check names and the hook in a new session
+- [ ] Install the plugins on this machine (installed and enabled 2026-12-13) and check names and the hook in a new session
 - [ ] Point projects' `CLAUDE.md` › Sessions at `commander:lead`, with the hook-copy sync (`docs/design/layout.md` › Paths that change)
 
 ## Phase 3 · Cut over
