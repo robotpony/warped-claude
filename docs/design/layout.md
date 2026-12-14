@@ -83,3 +83,8 @@ Phase 1, asked 2026-12-13. Recommendation first.
    Answer: Yes. (Bruce, 2026-12-13)
 6. **Skill names**: accept `/commander:commander` and `/warped:blog-writing`, or put commander in a plugin named so the result reads well? Recommended: accept the prefixes, and update the docs that say `/commander`.
    Answer: Yes, with a note: `/commander:install` might read better for the bootstrap part than a doubled name. Proposed in › Skill names. (Bruce, 2026-12-13)
+
+## Phase 4 decisions
+
+1. **Plugin versions** stay at 1.0.0, with no changelog, until a machine installs from GitHub; directory installs load in place and don't need bumps. (Bruce, 2026-12-13)
+2. **`--check`** doesn't start a headless session to list commands; the in-place check covers it without a model call. (Bruce, 2026-12-13)
