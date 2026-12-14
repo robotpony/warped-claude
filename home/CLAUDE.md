@@ -18,7 +18,7 @@ Every AI-generated image (banners, illustrations, icons, any site or project) is
 When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Space Command's Clipboard tab files it under the right project or site (decided 2026-10-23; spec in `~/projects/utilities/space-command-app/docs/design/clipboard.md` › Scope annotation).
 
 - Questions: `␣⌘ Questions · <session name> · <YYYY-MM-DD> · in <scope>`, then one numbered question per line.
-- Agent map: `␣⌘ Agents · <session name> · <YYYY-MM-DD>`, written by `/agent-map` (the `agent-map` skill), with no scope.
+- Agent map: `␣⌘ Agents · <session name> · <YYYY-MM-DD>`, written by `/space-command:agent-map` (the Space Command plugin's skill), with no scope.
 - Anything else: `␣⌘ Copy · in <scope>` as the first line (Space Command hides it and leaves it out when copying from the tile).
 - `<scope>` is the project's or site's name as Space Command shows it (usually its folder name, e.g. `w42`), or a folder path (`~/` is fine). Leave `· in <scope>` off when the copy isn't about one project. Fields are separated by ` · `, and `in <scope>` comes last.
 
