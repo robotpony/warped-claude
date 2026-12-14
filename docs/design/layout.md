@@ -56,6 +56,14 @@ Phase 2 works on the `plugins` branch. `~/.claude` and the other machine are bot
 
 On each machine: run `install.sh`, check `claude plugin list`, then move `~/.claude/.git` and the tracked files aside (not delete) and check a fresh session loads the commands, skills, rules and hook. Rolling back is moving them back.
 
+`migrate.sh` does this for any machine that still has the old repo in `~/.claude`, so the other machine is one command plus a check (Bruce asked, 2026-12-13). It:
+
+1. Refuses unless `~/.claude` is a clone of robotpony/warped-claude with nothing uncommitted or unpushed, and lists what it would stop it if not.
+2. Dry run by default: prints every move, and changes nothing without `--apply`.
+3. Moves `~/.claude/.git`, `.gitignore`, `README.md`, `commands/`, the repo's `skills/` folders, `hooks/`, `CLAUDE.md` and `rules/` into `~/.claude-repo-<date>/`. It never touches `settings.json`, `projects/`, `plugins/` or other runtime state.
+4. Runs `install.sh`, then prints the checks: `claude plugin list` shows all five enabled and space-command, `~/.claude/CLAUDE.md` is a symlink into `home/`, the commit hook refuses a test trailer.
+5. Prints the rollback: move the folder's contents back.
+
 ## Questions
 
 Phase 1, asked 2026-12-13. Recommendation first.

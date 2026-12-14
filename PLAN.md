@@ -32,7 +32,8 @@ Done when: `claude plugin marketplace add` on this folder installs every plugin,
 - [ ] Decide the commander skill's split (`docs/design/layout.md` › Skill names)
 - [ ] Restructure into plugins (`docs/design/layout.md` › Proposed layout)
 - [x] Move the global rules into `home/`
-- [ ] Write `install.sh` to add the marketplace, install the plugins and symlink `home/` (`docs/design/layout.md` › Global rules)
+- [ ] Write `install.sh` to add the marketplace, install the plugins and symlink `home/`
+- [ ] Write `migrate.sh` to move the old `~/.claude` repo aside on a machine that has it (`docs/design/layout.md` › Cut-over) (`docs/design/layout.md` › Global rules)
 - [ ] Update references to old paths (`docs/design/layout.md` › Paths that change)
 
 ## Phase 3 · Cut over
@@ -41,7 +42,7 @@ Goal: this machine and the other one run from the plugins, and `~/.claude` is no
 Done when: both machines list the plugins as enabled, and `~/.claude` has no `.git`.
 
 - [ ] Merge `plugins` into `main`, then cut over this machine (`docs/design/layout.md` › Cut-over)
-- [ ] Cut over the other machine (`docs/design/layout.md` › Cut-over)
+- [ ] Cut over the other machine with `migrate.sh` (`docs/design/layout.md` › Cut-over)
 
 ## Future
 
