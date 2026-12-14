@@ -104,8 +104,14 @@ The product plugin and its seven skills were drafted 2026-12-13 (`plugins/produc
 Phase 5, asked 2026-12-13. Recommendation first.
 
 17. **Evidence ranks**: rewrite the four definitions in your words? Recommended: yes, they're the heart of "problem first" and mostly filled in.
+    Answer: Bruce edits `lead/SKILL.md` himself. (Bruce, 2026-12-13)
 18. **PRD size**: add a soft limit of about five pages, so review can flag a sprawling PRD? Recommended: yes.
+    Answer: Yes, as a soft rule. (Bruce, 2026-12-13)
 19. **Product folder**: name it with a `Product docs:` line in the project's `CLAUDE.md`? Recommended: yes, since every session reads that file.
+    Answer: Yes. (Bruce, 2026-12-13)
 20. **Status history**: save each update to `status/<date>-<audience>.md` as well as giving the text? Recommended: yes, so "no surprises" can be checked against the last one.
+    Answer: Yes. (Bruce, 2026-12-13)
 21. **Roadmap refresh**: a month by default, changeable per project? Recommended: yes.
+    Answer: No: refresh per sprint, or per status cycle; a month allows too much drift. (Bruce, 2026-12-13)
 22. **Second pass**: research summary and metrics review next? Recommended: yes, they feed the brief's evidence and the "shipping isn't done" check.
+    Answer: Yes. (Bruce, 2026-12-13)
