@@ -142,6 +142,20 @@ Phase 5, asked 2026-12-13. Recommendation first.
 27. **Next pass**: release plan and retrospective, of the remaining teardown, release plan, release notes and launch, retrospective and one-pager? Recommended: yes.
     Answer: Yes. (Bruce, 2026-12-13)
 
+## More suggested changes to `lead` (round 4)
+
+These add to the six above.
+
+7. Opening paragraph: add `/product:release` and `/product:retro` before `/product:review`.
+8. › Altitude and size, the brief bullet: "One brief per deliverable, about two pages. Slightly more is fine when the problem needs it, with a line saying why; review scores it down the further over it runs. Research, facts and detailed requirements live in separate documents the brief links to."
+9. › How the artifacts connect: add "Release plan: what ships together, gates, rollout, rollback; sets the metrics check" and "Retrospective: keep, change, drop, from the period's facts", and add "how it gets to users (release), what we learned (retro)" to the "Pick the artifact" sentence.
+10. › Where artifacts live: add `release-<name>.md` and `retro-<YYYY-MM-DD>.md` under `<deliverable>/`.
+11. › Refuse or call out: "A brief well past two pages with no reason given, or a PRD covering more than one part."
+
+## Review score (round 4)
+
+Starts at 10: -2 per blocking issue, -1 per should-fix, nits free. Size: a brief over 2 pages loses 1 (to 2.5), 2 (to 3), 3 (past 3); a PRD over 5 loses 1 (to 6), 2 (to 7.5), 3 (past 7.5). About 500 words a page, tables and sketches aside. Bands: 9 to 10 ready, 7 to 8 close, 4 to 6 needs work, 0 to 3 rethink. Any blocking issue means not ready, whatever the score.
+
 ## Against the influences
 
 A read of the drafts against the books in `lead` › Influences, 2026-12-13, by the claude-code commander (from memory of the books, not a fresh read).
@@ -164,3 +178,13 @@ Phase 5, asked 2026-12-13. Recommendation first.
 31. **Betting and the circuit breaker**: add a "bet" to `/product:decision` (which briefs get funded this cycle, and that work stops at the appetite unless re-bet)? Recommended: yes.
 32. **Hill charts**: let status show in-flight work as uphill (still figuring it out) or downhill (executing), in text? Recommended: yes, optional, for the engineering audience.
 33. **Bad strategy signs**: add Rumelt's markers (fluff, goals posing as strategy, not facing the challenge) to `lead` › Refuse or call out? Recommended: yes, as a suggested change for your edit.
+
+## Questions, round 6
+
+Phase 5, asked 2026-12-13, from the round 4 drafts. Recommendation first.
+
+34. **Score weights**: -2 per blocking issue, -1 per should-fix? Recommended: keep; "any blocking issue means not ready" covers a high score with blockers.
+35. **Nits**: free? Recommended: yes, so the score stays about substance.
+36. **Release plan size**: two pages, scored like a brief? Recommended: yes.
+37. **Retros**: in the deliverable folder, next to the metrics review? Recommended: yes.
+38. **Retro changes**: retro names each change with its owner but doesn't make it? Recommended: yes; skill and rule changes go through you.
