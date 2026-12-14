@@ -146,4 +146,4 @@ else
 fi
 say "  claude plugin list      shows the five @$MARKETPLACE plugins enabled"
 say "  ls -l $CLAUDE_DIR/CLAUDE.md $CLAUDE_DIR/rules"
-say "  start a new session: /mx:bug, /warped:draft and /commander:commander are listed"
+say "  start a new session: /mx:bug, /warped:draft, /commander:install and /commander:lead are listed"

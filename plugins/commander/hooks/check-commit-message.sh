@@ -8,7 +8,7 @@
 #
 # Source of truth: plugins/commander/hooks/check-commit-message.sh in the
 # warped-claude repo. The commander plugin runs it on every Bash call
-# (hooks/hooks.json), and /commander copies it into a project's
+# (hooks/hooks.json), and /commander:install copies it into a project's
 # .claude/hooks/ so the rule holds where the plugin isn't installed. Fix it
 # there, then copy it out to the projects that use it.
 #

@@ -149,7 +149,7 @@ Checks:
   the commit hook denies a Claude trailer (prints "permissionDecision": "deny"):
     jq -n '{tool_input:{command:"git commit -m \"x\n\nCo-Authored-By: Claude <noreply@anthropic.com>\""}}' \\
       | sh "$REPO_DIR/plugins/commander/hooks/check-commit-message.sh"
-  a new session lists /mx:bug, /warped:draft and /commander:commander
+  a new session lists /mx:bug, /warped:draft, /commander:install and /commander:lead
 EOF
 )
 

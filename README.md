@@ -11,7 +11,7 @@ plugins/
   mx/          Software engineering commands, with the product-writing skill
   vault/       Obsidian vault utilities
   eat/         Recipe vault helpers
-  commander/   The commander pattern for multi-agent projects, and the commit hook
+  commander/   The commander pattern for multi-agent projects (install, lead), and the commit hook
 home/
   CLAUDE.md               my global rules, linked to ~/.claude/CLAUDE.md
   rules/                  more global rules (site ports), linked to ~/.claude/rules
@@ -20,7 +20,7 @@ install.sh     adds the marketplace, installs the plugins, makes the links
 migrate.sh     moves the old repo out of ~/.claude, then runs install.sh
 ```
 
-Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. Skills take the plugin's name as a prefix too: `/warped:blog-writing`, `/mx:product-writing`, `/commander:commander`. Skills also load on their own when a task matches them.
+Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. Skills take the plugin's name as a prefix too: `/warped:blog-writing`, `/mx:product-writing`, `/commander:lead`. Skills also load on their own when a task matches them.
 
 `~/.claude` keeps only Claude Code's own state (settings, history, installed plugins) and the two links into `home/`. Editing the global rules from any session changes them here.
 
@@ -112,7 +112,10 @@ The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude
 
 ## commander: Multi-agent projects
 
-- **`/commander:commander`**: The commander (team lead) pattern. One session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. It sets a project up with `CLAUDE.md` › Sessions, the common files from its `templates/` and a copy of the commit hook.
+The commander (team lead) pattern: one session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work.
+
+- **`/commander:install`**: sets a project up for it, with `CLAUDE.md` › Sessions, the common files from its `templates/`, the settings snippet and a copy of the commit hook.
+- **`/commander:lead`**: runs a project as its commander: roles and lanes, goals, how agents run, questions, briefing and reviewing agents, and lessons learned.
 - **The commit hook** (`plugins/commander/hooks/check-commit-message.sh`): refuses a commit whose message credits Claude. The plugin runs it on every Bash call in every project. This copy is the source: fix it here, then copy it out to the projects that keep their own (`home/CLAUDE.md` › Multi-agent projects says how to find them).
 
 ## Global rules

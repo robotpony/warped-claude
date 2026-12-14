@@ -1,6 +1,6 @@
 ---
-name: commander
-description: Set up or run the commander (team lead) pattern for a multi-agent project, where one session manages the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. Use when invoked via /commander, when starting a project that will have several agents, when the user asks to set up lanes, a commander or a team lead, or when acting as a project's commander and unsure how to set goals, brief, review or coordinate agents.
+name: lead
+description: Run a multi-agent project as its commander (team lead), where one session manages the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. Use when invoked via /commander:lead, when starting or resuming as a project's commander or team lead, or when acting as one and unsure how to set goals, brief, review or coordinate agents. To set a project up for the pattern, use /commander:install.
 ---
 
 # The commander pattern
@@ -11,8 +11,7 @@ This skill is the general form. A project's own `CLAUDE.md` › Sessions is its 
 
 ## Using this skill
 
-- **Setting up a project** (`/commander` in a project without a Sessions section): follow › Setting up a project.
-- **Adding to a project that has some of it**: the same steps, writing only what's missing. Never overwrite a file that exists; show the user what you'd add and where.
+- **Setting up a project** (one without a Sessions section, or with only some of the pattern): run `/commander:install`, which writes only what's missing.
 - **Starting or resuming as commander**: follow › Resuming, then read › Roles, › Goals, › How agents run, › Briefing an agent and › Reviewing what comes back.
 
 ## Roles
@@ -126,7 +125,7 @@ Anything that needs the user's eyes (a mock, a preview of the site, a screenshot
 
 ## Source control
 
-Put these rules in the project's `CLAUDE.md` (the template has them) and install the hook.
+Put these rules in the project's `CLAUDE.md` (the template has them) and install the hook (`/commander:install` does both).
 
 - **Never `git add -A` or `git add .`.**
 - **Commit only the files you touched, by naming them**: `git commit <files> -m "…"`. Every session shares one git index, so this leaves anything another agent has staged alone.
@@ -140,7 +139,7 @@ A project can add its own hooks (a version-bump check for a plugin, say) beside 
 
 ## Common files
 
-Starter templates are in `templates/`. Each says at the top which lane owns it. Offer only what the project needs: a small project might want just `CLAUDE.md`, `PLAN.md` and `CHANGELOG.md`.
+Starter templates are in the install skill's `templates/` (`/commander:install` copies them). Each says at the top which lane owns it. Offer only what the project needs: a small project might want just `CLAUDE.md`, `PLAN.md` and `CHANGELOG.md`.
 
 | File | Template | Purpose | Owner |
 |---|---|---|---|
@@ -163,19 +162,6 @@ Writing rules the templates follow:
 - **Decisions carry a date and who made them**: "(<who>, <YYYY-MM-DD>)", where `<who>` is the person who decided.
 - **User-facing docs (changelog, help, README) hold no provenance**: no question or test numbers, no design-log paths, no "via the commander". Those go in commit messages.
 - **Optional: if a tool scans the repo for tags** (a task app reading `#todo` and the like), write tags you mean as words in backticks (`` `#todo` ``) in prose. A bare tag can make the paragraph a task, and a tick from the tool rewrites it.
-
-## Setting up a project
-
-1. **Read what's there**: `CLAUDE.md`, `README.md`, `.claude/settings.json`, `.claude/hooks/`, and which of the common files exist.
-2. **Ask the user** (AskUserQuestion, one round): the goal and what done looks like, any dates, what's out of scope, which lanes, which common files, design log or decision log, and shared checkout or worktrees. Recommend from the project's shape: a library needs no web lane; a site-only project needs no builder lane.
-3. **Write only what's missing**:
-   - Add the Sessions section from `templates/CLAUDE-sessions.md` to `CLAUDE.md`, filling in the lanes table with real paths. Don't duplicate rules the file already has; point to them.
-   - Copy the chosen templates, replacing `<Project>`, `<who>` (the user's name, from `git config user.name`, or ask) and the example lines. Fill the top of `PLAN.md` from the goal answers.
-   - Copy the commander plugin's hook, `${CLAUDE_PLUGIN_ROOT}/hooks/check-commit-message.sh`, to `.claude/hooks/` (`chmod +x`).
-   - Merge `settings-snippet.json` into `.claude/settings.json` with `jq`, keeping every existing entry: append to `permissions.deny` and to the Bash `PreToolUse` hooks, without duplicates. Show the user the merged file before writing it if it had hooks already.
-4. **Check the hook**: pipe a test command with a Claude trailer through it and confirm it denies.
-5. **Commit by name and push** (if the project has a remote and the user works that way), listing what was added.
-6. **Report**: the goal as written, the lanes, the files added, and anything left to fill in.
 
 ## Briefing an agent
 
@@ -207,7 +193,7 @@ Before reporting to the user:
 
 ## Keeping this skill current
 
-When a project teaches something that would hold on other projects, the commander adds it to › Lessons learned below, dated, and says so in its report. A lesson that changes a rule above (how agents run, source control, a template) is proposed to the user first, as a numbered question, and written on their yes. Project-only rules go in that project's `CLAUDE.md`, not here. The hook's source is `plugins/commander/hooks/check-commit-message.sh` in the warped-claude repo (installed, the plugin runs it from `${CLAUDE_PLUGIN_ROOT}/hooks/`): fix it there, then copy it out to the projects that use it.
+When a project teaches something that would hold on other projects, the commander adds it to › Lessons learned below (or, for setting a project up, to the install skill), dated, and says so in its report. A lesson that changes a rule above (how agents run, source control, a template) is proposed to the user first, as a numbered question, and written on their yes. Project-only rules go in that project's `CLAUDE.md`, not here. The hook's source is `plugins/commander/hooks/check-commit-message.sh` in the warped-claude repo (installed, the plugin runs it from `${CLAUDE_PLUGIN_ROOT}/hooks/`): fix it there, then copy it out to the projects that use it.
 
 ## Lessons learned
 

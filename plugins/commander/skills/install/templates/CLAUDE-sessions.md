@@ -2,7 +2,7 @@
 
 ## Sessions
 
-From <YYYY-MM-DD> (<who>), the **<project> commander** session runs the work: it keeps the docs and starts a background agent (the Agent tool) for each task, one lane per main component and one per distinct function where needed. The user talks to the commander, which briefs each agent, reviews what comes back and reports. The pattern is the `commander` skill (from the commander plugin); this section is its form here, and wins where they differ.
+From <YYYY-MM-DD> (<who>), the **<project> commander** session runs the work: it keeps the docs and starts a background agent (the Agent tool) for each task, one lane per main component and one per distinct function where needed. The user talks to the commander, which briefs each agent, reviews what comes back and reports. The pattern is the `commander:lead` skill (from the commander plugin); this section is its form here, and wins where they differ.
 
 How agents run:
 
