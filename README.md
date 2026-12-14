@@ -36,7 +36,6 @@ home/
   rules/                  more global rules (site ports), linked to ~/.claude/rules
   settings.example.json   a starting point for ~/.claude/settings.json
 install.sh     sets up, checks, repairs or removes all of this
-migrate.sh     moves the old repo out of ~/.claude (install.sh runs it when needed)
 ```
 
 Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. Skills take the plugin's name as a prefix too: `/warped:blog-writing`, `/mx:product-writing`, `/commander:lead`. Skills also load on their own when a task matches them.
@@ -60,7 +59,7 @@ The marketplace is this folder, so the plugins load in place from `plugins/`. An
 
 ## Check, settings and repair
 
-- `./install.sh --check` checks that the five plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, the commit hook refuses a Claude trailer, and `settings.json` has no hook left from the old layout. It exits non-zero if any check fails, and only warns if Space Command is missing.
+- `./install.sh --check` checks that the five plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, and the commit hook refuses a Claude trailer. It exits non-zero if any check fails, and only warns if Space Command is missing.
 - `./install.sh --settings` merges `home/settings.example.json`'s attribution, force-push denies and plugin list into `~/.claude/settings.json`. It only adds: an existing value stays, even where the example differs. The dry run prints the diff; `--apply` backs the file up first, or creates it if it's missing.
 - To repair, run `./install.sh --apply` again. It redoes only what's missing.
 

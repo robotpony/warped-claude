@@ -5,9 +5,9 @@
 #       Adds this folder (or the GitHub repo, with --github) as the
 #       warped-claude plugin marketplace, installs and enables the five
 #       plugins at user scope, and symlinks home/CLAUDE.md and home/rules
-#       into ~/.claude. If ~/.claude is still the old repo, hands off to
-#       migrate.sh instead. --with-space-command also adds the Space Command
-#       marketplace from GitHub and installs its plugin.
+#       into ~/.claude. Refuses if ~/.claude is a git repo.
+#       --with-space-command also adds the Space Command marketplace from
+#       GitHub and installs its plugin.
 #   install.sh --check
 #       Checks the setup; exits non-zero if anything fails.
 #   install.sh --settings [--apply]
@@ -112,15 +112,9 @@ $t\"" '{tool_name:"Bash",tool_input:{command:$cmd}}' | sh "$HOOK" 2>/dev/null) |
 
 # --------------------------------------------------------------------------
 do_install() {
-    if [ -d "$CLAUDE_DIR/.git" ] && [ -z "${WARPED_CLAUDE_MIGRATING:-}" ]; then
-        say "$CLAUDE_DIR is still the old warped-claude repo: handing off to migrate.sh,"
-        say "which moves it aside and then runs this script again."
-        say ""
-        local args=()
-        [ "$APPLY" -eq 1 ] && args+=(--apply)
-        [ "$SOURCE" = "$GITHUB_REPO" ] && args+=(--github)
-        [ "$WITH_SC" -eq 1 ] && args+=(--with-space-command)
-        exec "$REPO_DIR/migrate.sh" "${args[@]+"${args[@]}"}"
+    if [ -e "$CLAUDE_DIR/.git" ]; then
+        echo "install.sh: $CLAUDE_DIR is a git repo; move it (or its .git) aside first, then run this again." >&2
+        exit 1
     fi
 
     header "Installing warped-claude"
@@ -173,32 +167,28 @@ do_install() {
     say ""
 
     say "Global rules (symlinks into $CLAUDE_DIR)"
-    if [ -d "$CLAUDE_DIR/.git" ]; then
-        say "  later: migrate.sh makes these links once it has moved $CLAUDE_DIR/.git aside"
-    else
-        [ -d "$CLAUDE_DIR" ] || act "create $CLAUDE_DIR" mkdir -p "$CLAUDE_DIR"
-        local name src dst target
-        for name in "${LINKS[@]}"; do
-            src="$REPO_DIR/home/$name"
-            dst="$CLAUDE_DIR/$name"
-            [ -e "$src" ] || { say "  error: $src is missing" >&2; exit 1; }
-            if [ -L "$dst" ]; then
-                target=$(readlink "$dst")
-                if [ "$target" = "$src" ]; then
-                    say "  ok: $dst -> $src"
-                    continue
-                fi
-                act "move symlink $dst (-> $target) to $dst.backup-$STAMP" mv "$dst" "$dst.backup-$STAMP"
-            elif [ -e "$dst" ]; then
-                if diff -r "$src" "$dst" >/dev/null 2>&1; then
-                    act "remove $dst (identical to $src)" rm -rf "$dst"
-                else
-                    act "back up $dst to $dst.backup-$STAMP (it differs from $src)" mv "$dst" "$dst.backup-$STAMP"
-                fi
+    [ -d "$CLAUDE_DIR" ] || act "create $CLAUDE_DIR" mkdir -p "$CLAUDE_DIR"
+    local name src dst target
+    for name in "${LINKS[@]}"; do
+        src="$REPO_DIR/home/$name"
+        dst="$CLAUDE_DIR/$name"
+        [ -e "$src" ] || { say "  error: $src is missing" >&2; exit 1; }
+        if [ -L "$dst" ]; then
+            target=$(readlink "$dst")
+            if [ "$target" = "$src" ]; then
+                say "  ok: $dst -> $src"
+                continue
             fi
-            act "link $dst -> $src" ln -s "$src" "$dst"
-        done
-    fi
+            act "move symlink $dst (-> $target) to $dst.backup-$STAMP" mv "$dst" "$dst.backup-$STAMP"
+        elif [ -e "$dst" ]; then
+            if diff -r "$src" "$dst" >/dev/null 2>&1; then
+                act "remove $dst (identical to $src)" rm -rf "$dst"
+            else
+                act "back up $dst to $dst.backup-$STAMP (it differs from $src)" mv "$dst" "$dst.backup-$STAMP"
+            fi
+        fi
+        act "link $dst -> $src" ln -s "$src" "$dst"
+    done
     say ""
 
     if [ "$APPLY" -eq 1 ]; then say "Done. Run install.sh --check, then start a new session."
@@ -252,7 +242,7 @@ do_check() {
         fi
     done
 
-    if [ -e "$CLAUDE_DIR/.git" ]; then fail "$CLAUDE_DIR/.git exists: still the old layout (install.sh --apply migrates it)"
+    if [ -e "$CLAUDE_DIR/.git" ]; then fail "$CLAUDE_DIR/.git exists: $CLAUDE_DIR is a git repo (move it aside)"
     else pass "no $CLAUDE_DIR/.git"; fi
 
     if hook_denies; then pass "the commit hook denies a Claude trailer"
@@ -262,10 +252,8 @@ do_check() {
         warn "no $SETTINGS (install.sh --settings --apply makes one)"
     elif ! jq empty "$SETTINGS" 2>/dev/null; then
         fail "$SETTINGS is not valid JSON"
-    elif jq -e '(.hooks // {}) | tostring | test("\\.claude/skills/")' "$SETTINGS" >/dev/null; then
-        fail "$SETTINGS has a hook pointing under ~/.claude/skills/ (left from the old layout; remove it by hand)"
     else
-        pass "no hooks in settings.json point under ~/.claude/skills/"
+        pass "$SETTINGS is valid JSON"
     fi
 
     say ""
