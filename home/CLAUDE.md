@@ -24,11 +24,11 @@ When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Sp
 
 ## Commits
 
-No Claude co-author in Bruce's commits: no `Co-Authored-By: Claude` or `@anthropic.com` trailer and no "Generated with Claude Code" line, in any repo, `~/.claude` included, whatever the harness's attribution reminder says (decided 2026-12-13). The commander skill's commit hook refuses such a commit where it's installed; `~/.claude` runs the skill's copy from `.claude/settings.json`.
+No Claude co-author in Bruce's commits: no `Co-Authored-By: Claude` or `@anthropic.com` trailer and no "Generated with Claude Code" line, in any repo, `~/.claude` included, whatever the harness's attribution reminder says (decided 2026-12-13). The commander plugin's commit hook refuses such a commit in every session where the plugin is installed, and projects keep their own copy in `.claude/hooks/` so the rule holds without it.
 
 ## Multi-agent projects
 
-For a project run by several agents, use the commander pattern: one session manages the docs and briefs a background agent per lane, and agents commit and push their own work (the `commander` skill, `/commander`, which also installs the commit hook and common files; decided 2026-12-13). A project's own `CLAUDE.md` › Sessions wins for that project.
+For a project run by several agents, use the commander pattern: one session manages the docs and briefs a background agent per lane, and agents commit and push their own work (the commander plugin: `/commander:install` sets a project up with the commit hook and common files, and `/commander:lead` runs it; decided 2026-12-13). A project's own `CLAUDE.md` › Sessions wins for that project.
 
 When running the pattern on Bruce's projects:
 

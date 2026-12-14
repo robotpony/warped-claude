@@ -6,7 +6,7 @@ Until the move is done, the live copy is still `~/.claude` (robotpony/warped-cla
 
 ## Sessions
 
-From 2026-12-13 (Bruce), the **claude-code commander** session runs the work: it keeps the docs and starts a background agent (the Agent tool) for each task. Bruce talks to the commander, which briefs each agent, reviews what comes back and reports. The pattern is the `commander` skill; this section is its form here, and wins where they differ.
+From 2026-12-13 (Bruce), the **claude-code commander** session runs the work: it keeps the docs and starts a background agent (the Agent tool) for each task. Bruce talks to the commander, which briefs each agent, reviews what comes back and reports. The pattern is the `commander:lead` skill; this section is its form here, and wins where they differ.
 
 How agents run:
 

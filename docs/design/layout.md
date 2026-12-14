@@ -15,7 +15,8 @@ plugins/
   mx/          commands/ (architect, bug, feature, …) + skills/product-writing/
   vault/       commands/cleanup.md
   eat/         commands/ (recipize, organize, summarize)
-  commander/   skills/commander/ (SKILL.md, mocks.md, templates/, settings-snippet.json)
+  commander/   skills/install/ (SKILL.md, templates/, settings-snippet.json)
+               skills/lead/ (SKILL.md, mocks.md)
                hooks/hooks.json + hooks/check-commit-message.sh (the source of truth)
 home/
   CLAUDE.md    the global rules, symlinked to ~/.claude/CLAUDE.md
@@ -28,7 +29,7 @@ Each plugin has `.claude-plugin/plugin.json` with a name and version, like Space
 
 ## Names
 
-A plugin's commands are named `<plugin>:<command>`, so `warped`, `mx`, `vault` and `eat` keep today's names (`/warped:draft`, `/mx:bug`). Skills in a plugin get the plugin's prefix too: `/commander` would become `/commander:commander`, and `/blog-writing` `/warped:blog-writing`. Skills that load from context (blog-writing, product-writing) still load the same way.
+A plugin's commands are named `<plugin>:<command>`, so `warped`, `mx`, `vault` and `eat` keep today's names (`/warped:draft`, `/mx:bug`). Skills in a plugin get the plugin's prefix too: `/blog-writing` becomes `/warped:blog-writing`, and `/commander` splits into `/commander:install` and `/commander:lead` (› Skill names). Skills that load from context (blog-writing, product-writing) still load the same way.
 
 ## Global rules
 
@@ -51,7 +52,7 @@ Phase 2 works on the `plugins` branch. `~/.claude` and the other machine are bot
 ## Paths that change
 
 - `~/.claude/skills/commander/...` in the global `CLAUDE.md`, the skill itself, the hook's header comment, the Sessions template, and every project's `CLAUDE.md` › Sessions that points to it.
-- `/commander` in the global `CLAUDE.md` and project docs, if the skill's name changes (› Names).
+- `/commander` in the global `CLAUDE.md` and project docs, now `/commander:install` or `/commander:lead`. Done in this repo; projects' `CLAUDE.md` › Sessions still say "the `commander` skill (`~/.claude/skills/commander/SKILL.md`)" (`grep -rl 'skills/commander' ~/projects ~/writing`).
 - The README's setup section.
 
 ## Cut-over

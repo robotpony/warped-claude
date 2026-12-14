@@ -30,11 +30,13 @@ Goal: the new layout works on this machine before anything in `~/.claude` change
 Done when: `claude plugin marketplace add` on this folder installs every plugin, each command and skill loads under its expected name, and the commit hook refuses a Claude trailer.
 
 - [x] Decide the commander skill's split: `install` and `lead` (Bruce, 2026-12-13) (`docs/design/layout.md` › Skill names)
-- [ ] Restructure into plugins, splitting commander into `install` and `lead` (`docs/design/layout.md` › Proposed layout)
+- [x] Restructure into plugins, splitting commander into `install` and `lead` (`docs/design/layout.md` › Proposed layout)
 - [x] Move the global rules into `home/`
-- [ ] Write `install.sh` to add the marketplace, install the plugins and symlink `home/`
-- [ ] Write `migrate.sh` to move the old `~/.claude` repo aside on a machine that has it (`docs/design/layout.md` › Cut-over) (`docs/design/layout.md` › Global rules)
-- [ ] Update references to old paths (`docs/design/layout.md` › Paths that change)
+- [x] Write `install.sh` to add the marketplace, install the plugins and symlink `home/`
+- [x] Write `migrate.sh` to move the old `~/.claude` repo aside on a machine that has it (`docs/design/layout.md` › Cut-over) (`docs/design/layout.md` › Global rules)
+- [x] Update references to old paths in this repo (`docs/design/layout.md` › Paths that change)
+- [ ] Install the plugins on this machine and check names and the hook in a new session
+- [ ] Point projects' `CLAUDE.md` › Sessions at `commander:lead`, with the hook-copy sync (`docs/design/layout.md` › Paths that change)
 
 ## Phase 3 · Cut over
 
