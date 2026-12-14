@@ -173,18 +173,34 @@ A read of the drafts against the books in `lead` › Influences, 2026-12-13, by 
 Phase 5, asked 2026-12-13. Recommendation first.
 
 28. **Strategy**: add `/product:strategy`, built on Rumelt's kernel (diagnosis, guiding policy, coherent actions), with Cagan's vision and Perri's strategic intents, sitting above the roadmap? Recommended: yes. It's the biggest gap: the roadmap has nothing to answer to.
+    Answer: Yes. (Bruce, 2026-12-13)
 29. **Four risks**: add a short risks section to the brief (value, usability, feasibility, viability), with rabbit holes as the feasibility part? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 30. **Discovery**: add an opportunity solution tree and assumption tests, folded into `/product:research` rather than a new skill, so conjecture has a way to become fact? Recommended: yes, folded in.
+    Answer: Yes. (Bruce, 2026-12-13)
 31. **Betting and the circuit breaker**: add a "bet" to `/product:decision` (which briefs get funded this cycle, and that work stops at the appetite unless re-bet)? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 32. **Hill charts**: let status show in-flight work as uphill (still figuring it out) or downhill (executing), in text? Recommended: yes, optional, for the engineering audience.
+    Answer: Yes. (Bruce, 2026-12-13)
 33. **Bad strategy signs**: add Rumelt's markers (fluff, goals posing as strategy, not facing the challenge) to `lead` › Refuse or call out? Recommended: yes, as a suggested change for your edit.
+    Answer: Yes. (Bruce, 2026-12-13)
 
 ## Questions, round 6
 
 Phase 5, asked 2026-12-13, from the round 4 drafts. Recommendation first.
 
 34. **Score weights**: -2 per blocking issue, -1 per should-fix? Recommended: keep; "any blocking issue means not ready" covers a high score with blockers.
+    Answer: Yes. (Bruce, 2026-12-13)
 35. **Nits**: free? Recommended: yes, so the score stays about substance.
+    Answer: Yes. (Bruce, 2026-12-13)
 36. **Release plan size**: two pages, scored like a brief? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 37. **Retros**: in the deliverable folder, next to the metrics review? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 38. **Retro changes**: retro names each change with its owner but doesn't make it? Recommended: yes; skill and rule changes go through you.
+    Answer: Yes. (Bruce, 2026-12-13)
+
+## More suggested changes to `lead` (round 5)
+
+12. › Refuse or call out: add "Bad strategy: fluff in place of a diagnosis, goals posing as strategy, or a plan that doesn't face the hard part of the problem (Rumelt)."
+13. Opening paragraph and › How the artifacts connect: add `/product:strategy` above the roadmap ("Strategy: diagnosis, guiding policy, coherent actions; the roadmap answers to it"), and "what we're betting on and why (strategy)" to the "Pick the artifact" sentence.
