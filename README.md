@@ -15,8 +15,8 @@ skills/
   blog-writing/      Voice, tone, style for blog posts (+ reference.md for themes/types)
   commander/         The commander pattern for multi-agent projects (+ commit hook, templates)
   agent-map/         Copies a map of running sessions to the clipboard
-hooks/
-  copy-questions.py  Stop hook: copies a turn's numbered questions to the clipboard
+rules/
+  site-ports.md      One fixed dev-server port per site
 CLAUDE.md            My global rules for every project
 ```
 
@@ -92,7 +92,8 @@ The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude
 - **`skills/commander/`**: The commander (team lead) pattern. One session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. `/commander` sets a project up with `CLAUDE.md` › Sessions, the common files from `templates/` and the commit hook.
 - **`skills/commander/hooks/check-commit-message.sh`**: PreToolUse hook that refuses a commit crediting Claude. This copy is the source of truth: fix it here, then copy it out to the projects that use it (`CLAUDE.md` › Multi-agent projects says how to find them).
 - **`skills/agent-map/`**: `/agent-map` copies a map of every running session (who it is, what it works on, who it hands work to) to the clipboard for Space Command.
-- **`hooks/copy-questions.py`**: Stop hook that copies a turn's numbered questions to the clipboard with the ␣⌘ Questions marker, for Space Command's Clipboard tab. Wired in `settings.json`, which isn't tracked (it holds machine-specific paths and permissions): add a Stop hook running `python3 ~/.claude/hooks/copy-questions.py`.
+- **Questions to the clipboard**: the Space Command plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions with the ␣⌘ Questions marker, through its own hooks. Install and enable it on each machine. `settings.json` isn't tracked, because it holds machine-specific paths and permissions.
+- **`rules/site-ports.md`**: One fixed dev-server port per site, so previews don't stop each other. Loaded in every session, like `CLAUDE.md`.
 - **`CLAUDE.md`**: Global rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, commits, and how multi-agent projects run.
 
 ## Setup
