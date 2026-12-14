@@ -11,11 +11,11 @@ The first page of any deliverable: whether it's worth doing, and in what shape. 
 
 1. **Find the folder**: the `Product docs:` line in the project's `CLAUDE.md`, or `docs/product/` (`/product:lead` › Where artifacts live). Check for an existing brief on this deliverable; if there is one, update it rather than start another.
 2. **Get the problem before the solution.** Ask what's broken or missing, for whom, and what happens if nothing changes. If the user starts with a solution, ask what problem it solves, and write that first.
-3. **Gather the evidence.** Read what the user points to (research notes, data, tickets, pasted feedback). Give each item its rank: truth, fact, conjecture or idea. Note where the evidence comes from a narrow group.
+3. **Gather the evidence.** Read what the user points to (research notes, data, tickets, pasted feedback). Give each item its rank: truth, fact, conjecture or idea. Note where the evidence comes from a narrow group. For a pile of raw sources, run `/product:research` first and take its findings.
 4. **Set the appetite** with the user: how much time this is worth (Shape Up's small batch of a week or two, or big batch of about six weeks, or the team's own cycle). Appetite is a budget that shapes the solution, not an estimate of it.
 5. **Outline the solution** at a rough level: the main pieces and how they connect, enough to show it fits the appetite. Leave detail to the PRDs. An ASCII sketch only if it helps.
 6. **Name rabbit holes and no-gos**: the risky unknowns to settle or avoid, and what's deliberately out.
-7. **Set goals and measures**: what changes for users and the business, measured as time-to-value or amount-of-value. Say when the measures get checked after launch.
+7. **Set goals and measures**: what changes for users and the business, measured as time-to-value or amount-of-value. Say when the measures get checked after launch; `/product:metrics` does that check.
 8. **Draft**, then check against › Done when. Ask the user the open questions as numbered questions, each with a recommendation.
 
 ## Two pages, no more
