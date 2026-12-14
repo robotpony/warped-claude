@@ -15,7 +15,7 @@ Every AI-generated image (banners, illustrations, icons, any site or project) is
 
 ## Clipboard handoffs
 
-When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Space Command's Clipboard tab files it under the right project or site (decided 2026-10-23; spec in `~/projects/utilities/warped-space-command/docs/design/clipboard.md` › Scope annotation).
+When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Space Command's Clipboard tab files it under the right project or site (decided 2026-10-23; spec in `~/projects/utilities/space-command-app/docs/design/clipboard.md` › Scope annotation).
 
 - Questions: `␣⌘ Questions · <session name> · <YYYY-MM-DD> · in <scope>`, then one numbered question per line.
 - Agent map: `␣⌘ Agents · <session name> · <YYYY-MM-DD>`, written by `/agent-map` (the `agent-map` skill), with no scope.

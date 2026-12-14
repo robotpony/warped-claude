@@ -17,10 +17,12 @@ skills/
   agent-map/         Copies a map of running sessions to the clipboard
 hooks/
   copy-questions.py  Stop hook: copies a turn's numbered questions to the clipboard
-CLAUDE.md            Global rules for every project
+CLAUDE.md            My global rules for every project
 ```
 
 Commands are invoked as `/namespace:command` in Claude Code. All accept arguments for context (e.g., `/mx:bug the export drops the last row`).
+
+Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project.
 
 ## warped: Blog writing
 
@@ -37,26 +39,26 @@ Commands for drafting and publishing posts on warpedvisions.org. All follow the 
 
 ### Typical flow
 
-Idea to publish: `/warped:new-outline` > iterate > `/warped:draft` > `/warped:review-draft` > revise > `/warped:post-checklist` > `/warped:socialize-post`
+Idea to publish: `/warped:new-outline` > iterate > `/warped:draft` > `/warped:review-draft` > revise > `/warped:post-checklist` > `/warped:banner-image` > `/warped:socialize-post`
 
 ## mx: Software engineering
 
 Lightweight development commands for side projects. Not domain-specific.
 
-| Command | What it does |
-|---------|-------------|
-| `/mx:architect` | Analyze a problem, produce architecture artefacts. |
-| `/mx:research` | Research components, tools, or approaches. |
-| `/mx:ideate` | Brainstorm and explore a problem space. |
-| `/mx:feature` | Implement a feature, update version/changelog/readme. |
-| `/mx:bug` | Reproduce, root cause, fix, and regression check. |
-| `/mx:nit` | Minor quality improvements: naming, style, small refactors. |
-| `/mx:cleanup` | Review and clean up code, docs, unused files. |
-| `/mx:iterate` | Review user feedback and iterate on work in progress. |
-| `/mx:polish` | A visual or UX polish improvement, with a patch version bump. |
-| `/mx:finish` | Finalize: version bump, build, changelog, readme, commit message. |
-| `/mx:content-check` | Audits Markdown docs against the writing rules and reports a punch list. |
-| `/mx:weekly-changelog` | Summarizes the project's changelog for a given week. |
+| Phase | Command | What it does |
+|-------|---------|-------------|
+| Think | `/mx:architect` | Analyze a problem, produce architecture artefacts. |
+| | `/mx:research` | Research components, tools, or approaches. |
+| | `/mx:ideate` | Brainstorm and explore a problem space. |
+| Build | `/mx:feature` | Implement a feature, update version/changelog/readme. |
+| | `/mx:bug` | Reproduce, root cause, fix, and regression check. |
+| | `/mx:nit` | A small quality-of-life change (naming, style, small refactors), with a minor version bump. |
+| | `/mx:polish` | A visual or UX change, with a patch version bump. |
+| | `/mx:cleanup` | Review and clean up code, docs, unused files. |
+| | `/mx:iterate` | Review user feedback and iterate on work in progress. |
+| Ship | `/mx:finish` | Finalize: version bump, build, changelog, readme, commit message. |
+| | `/mx:weekly-changelog` | Summarizes the project's changelog for a given week. |
+| Docs | `/mx:content-check` | Audits Markdown docs against the writing rules and reports a punch list. |
 
 ## vault: Obsidian vault utilities
 
@@ -78,27 +80,27 @@ Commands for a recipe vault. Recipe voice rules live in the cookbook repo's reci
 
 ## Writing skills
 
-These define quality standards that the commands reference. Unlike auto-loaded memory, skills load on demand — invoked explicitly (`/blog-writing`), pulled in by a command, or triggered by relevant context.
+These define the quality standards the commands reference. Skills load on demand: invoked directly (`/blog-writing`), pulled in by a command, or picked up from context.
 
-- **`skills/product-writing/`** — PRD structure, formatting, anti-patterns, review checklist. Influenced by Paul Graham, John Carmack, and RFC style.
-- **`skills/blog-writing/`** — Voice, tone, style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by warped: commands. `reference.md` in the same directory covers themes and post types.
+- **`skills/product-writing/`**: Rules for product briefs, PRDs, analyses, decision docs, RFCs, and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack, and RFC style. Used by `/mx:content-check` and `/mx:research`.
+- **`skills/blog-writing/`**: Voice, tone, style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by warped: commands. `reference.md` in the same directory covers themes and post types.
 
 The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude/skills/`. `/mx:content-check` looks there first.
 
 ## Multi-agent skills and hooks
 
-- **`skills/commander/`** — The commander (team lead) pattern: one session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. `/commander` sets a project up with `CLAUDE.md` › Sessions, the common files from `templates/` and the commit hook.
-- **`skills/commander/hooks/check-commit-message.sh`** — PreToolUse hook that refuses a commit crediting Claude. This copy is the source of truth: fix it here, then copy it out to the projects that use it.
-- **`skills/agent-map/`** — `/agent-map` copies a map of every running session (who it is, what it works on, who it hands work to) to the clipboard for Space Command.
-- **`hooks/copy-questions.py`** — Stop hook that copies a turn's numbered questions to the clipboard with the ␣⌘ Questions marker, for Space Command's Clipboard tab. Wired in `settings.json`, which isn't tracked (it holds machine-specific paths and permissions): add a Stop hook running `python3 ~/.claude/hooks/copy-questions.py`.
-- **`CLAUDE.md`** — Global rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, and how multi-agent projects run.
+- **`skills/commander/`**: The commander (team lead) pattern. One session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. `/commander` sets a project up with `CLAUDE.md` › Sessions, the common files from `templates/` and the commit hook.
+- **`skills/commander/hooks/check-commit-message.sh`**: PreToolUse hook that refuses a commit crediting Claude. This copy is the source of truth: fix it here, then copy it out to the projects that use it (`CLAUDE.md` › Multi-agent projects says how to find them).
+- **`skills/agent-map/`**: `/agent-map` copies a map of every running session (who it is, what it works on, who it hands work to) to the clipboard for Space Command.
+- **`hooks/copy-questions.py`**: Stop hook that copies a turn's numbered questions to the clipboard with the ␣⌘ Questions marker, for Space Command's Clipboard tab. Wired in `settings.json`, which isn't tracked (it holds machine-specific paths and permissions): add a Stop hook running `python3 ~/.claude/hooks/copy-questions.py`.
+- **`CLAUDE.md`**: Global rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, commits, and how multi-agent projects run.
 
 ## Setup
 
-These files live in `~/.claude/` and are picked up automatically by Claude Code. To use them:
+Claude Code reads commands, skills and hooks from `~/.claude/`. Don't clone this repo over an existing `~/.claude/`, as that replaces your own settings and history. Instead:
 
-1. Clone this repo into your `~/.claude/` directory (or symlink)
-2. Commands appear as `/namespace:command` in Claude Code
-3. Skills appear as `/skill-name` and load on demand
+1. Clone it somewhere else, e.g. `~/src/warped-claude`.
+2. Copy or symlink the folders you want into `~/.claude/` (`commands/warped`, `skills/blog-writing`, and so on).
+3. Treat `CLAUDE.md` as an example to adapt. It's full of my own rules, names and sites.
 
 The vault: and eat: commands expect an Obsidian vault. The warped: and mx: commands work anywhere.

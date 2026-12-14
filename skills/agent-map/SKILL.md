@@ -5,7 +5,7 @@ description: "Copy a map of every running Claude Code session (who each is, what
 
 # Agent map
 
-Copy a summary of every running Claude Code session, grouped by place, so Bruce can save it on Space Command's Clipboard tab and look up who's who. Spec: `~/projects/utilities/warped-space-command/docs/design/clipboard.md` › Agent map copies.
+Copy a summary of every running Claude Code session, grouped by place, so Bruce can save it on Space Command's Clipboard tab and look up who's who. Spec: `~/projects/utilities/space-command-app/docs/design/clipboard.md` › Agent map copies.
 
 ## Steps
 
