@@ -14,7 +14,7 @@ skills/
   product-writing/   Product and engineering docs: structure, formatting, anti-patterns
   blog-writing/      Voice, tone, style for blog posts (+ reference.md for themes/types)
   commander/         The commander pattern for multi-agent projects (+ commit hook, templates)
-  agent-map/         Copies a map of running sessions to the clipboard
+  agent-map/         Fallback copy of the Space Command plugin's agent map
 rules/
   site-ports.md      One fixed dev-server port per site
 CLAUDE.md            My global rules for every project
@@ -91,10 +91,28 @@ The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude
 
 - **`skills/commander/`**: The commander (team lead) pattern. One session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. `/commander` sets a project up with `CLAUDE.md` › Sessions, the common files from `templates/` and the commit hook.
 - **`skills/commander/hooks/check-commit-message.sh`**: PreToolUse hook that refuses a commit crediting Claude. This copy is the source of truth: fix it here, then copy it out to the projects that use it (`CLAUDE.md` › Multi-agent projects says how to find them).
-- **`skills/agent-map/`**: `/agent-map` copies a map of every running session (who it is, what it works on, who it hands work to) to the clipboard for Space Command.
-- **Questions to the clipboard**: the Space Command plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions with the ␣⌘ Questions marker, through its own hooks. Install and enable it on each machine. `settings.json` isn't tracked, because it holds machine-specific paths and permissions.
+- **`skills/agent-map/`**: an older loose copy of the Space Command plugin's `/space-command:agent-map`. Keep it only as a fallback for a machine without the plugin.
+- **Questions to the clipboard**: the Space Command plugin copies a turn's numbered questions with the ␣⌘ Questions marker, through its own hooks (see below). Don't also wire a loose copy-questions Stop hook in `settings.json`, or questions get copied twice. `settings.json` isn't tracked, because it holds machine-specific paths and permissions.
 - **`rules/site-ports.md`**: One fixed dev-server port per site, so previews don't stop each other. Loaded in every session, like `CLAUDE.md`.
 - **`CLAUDE.md`**: Global rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, commits, and how multi-agent projects run.
+
+## Space Command plugin
+
+The [Space Command](https://space-command.ca) plugin for Claude Code is part of the standard setup. It comes from the marketplace in the app's repo (`.claude-plugin/marketplace.json` in space-command-app). Install and enable it at user scope on each machine:
+
+```
+claude plugin marketplace add ~/projects/utilities/space-command-app
+claude plugin install space-command@space-command
+```
+
+It provides:
+
+- **copy-questions**: a Stop hook (plus a `--turn-start` UserPromptSubmit hook) that copies a turn's numbered questions with the ␣⌘ Questions marker for the Clipboard tab.
+- **`sc writes`**: at session start, tells the session which changes you made from Space Command in the last hour.
+- **`sc answers`**: at session start and on each prompt, delivers the answers sent with the app's Send to Session.
+- **`/space-command:agent-map`**: copies a map of the running sessions.
+
+Without the plugin, Send to Session never delivers: the answer files pile up in `~/Library/Application Support/Space Command/answers/`. A quick check: if that folder holds files older than a few minutes while sessions are active, the plugin isn't loaded (see `/plugin`, or `~/.claude/plugins/installed_plugins.json`).
 
 ## Setup
 
