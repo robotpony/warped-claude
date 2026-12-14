@@ -24,7 +24,14 @@ Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. S
 
 `~/.claude` keeps only Claude Code's own state (settings, history, installed plugins) and the two links into `home/`. Editing the global rules from any session changes them here.
 
-Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project. Its own plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions and maps running sessions with `/space-command:agent-map`; install it beside these.
+Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project. Its own plugin, `space-command@space-command`, is part of the standard setup: `./install.sh --apply --with-space-command` installs it from the space-command-app repo. It provides:
+
+- **copy-questions**: hooks that copy a turn's numbered questions with the ␣⌘ Questions marker for the Clipboard tab. Don't also wire a copy-questions hook in `settings.json`, or questions get copied twice.
+- **`sc writes`**: at session start, tells the session which changes you made from Space Command in the last hour.
+- **`sc answers`**: at session start and on each prompt, delivers the answers sent with the app's Send to Session.
+- **`/space-command:agent-map`**: copies a map of the running sessions.
+
+Without the plugin, Send to Session never delivers, and the answer files pile up in `~/Library/Application Support/Space Command/answers/`. If that folder holds files older than a few minutes while sessions are active, the plugin isn't loaded: `./install.sh --check` warns when it's missing.
 
 ## Setup
 
