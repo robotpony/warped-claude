@@ -21,10 +21,6 @@ Clone anywhere outside `~/.claude`. `install.sh` adds this folder as the `warped
 
 `settings.json` stays per machine; `./install.sh --settings` fills in the defaults (see Check, settings and repair). `home/CLAUDE.md` is full of my own rules, names and sites, so adapt it before using it yourself.
 
-### From the old layout
-
-This repo used to be cloned straight into `~/.claude`. On a machine still set up that way, run the same steps: `install.sh` sees `~/.claude/.git` and hands off to `migrate.sh`. That stops if `~/.claude` has uncommitted or unpushed work, moves the old repo's tracked files and `.git` into `~/.claude-repo-<date>/`, leaves `settings.json` and the rest of Claude Code's state alone, then finishes the install. It ends with how to roll back. Don't `git pull` in the old `~/.claude` first.
-
 ## How it's organized
 
 ```
