@@ -115,3 +115,24 @@ Phase 5, asked 2026-12-13. Recommendation first.
     Answer: No: refresh per sprint, or per status cycle; a month allows too much drift. (Bruce, 2026-12-13)
 22. **Second pass**: research summary and metrics review next? Recommended: yes, they feed the brief's evidence and the "shipping isn't done" check.
     Answer: Yes. (Bruce, 2026-12-13)
+
+## Suggested changes to `lead` (for Bruce, who's editing it)
+
+From the round 3 work, 2026-12-13. Take, change or drop each.
+
+1. Opening paragraph: list all the artifact skills: `/product:brief`, `/product:prd`, `/product:decision`, `/product:roadmap`, `/product:status`, `/product:research`, `/product:metrics`, `/product:review`.
+2. › Altitude and size, the PRD bullet: "each covering one part at a size one team can build in one cycle, and about five pages at most. Past that, split it; the limit is soft."
+3. › How the artifacts connect: add to the diagram "Research summary: ranked findings that feed the brief's evidence" and "Metrics review: after launch, the brief's goals against actuals". Change the sentence to: "Pick the artifact by the question: what the evidence says (research), whether to do it (brief), what exactly to build (PRD), who decided what and why (decision), where we're going (roadmap), how it's going (status), whether it worked (metrics)."
+4. › Measures, "Shipping isn't done": append "`/product:metrics` is that check."
+5. › Where artifacts live: add `research/<slug>.md` and `metrics-<YYYY-MM-DD>.md` under `<deliverable>/`, and note after `roadmap.md` that its `Cadence:` line sets how often it's refreshed.
+6. › Refuse or call out, the roadmap line: "A roadmap that's stale (not refreshed this sprint or status cycle), or worded so stakeholders and builders read it differently."
+
+## Questions, round 4
+
+Phase 5, asked 2026-12-13. Recommendation first.
+
+23. **Brief past two pages**: review calls it blocking (the brief's limit is hard; the PRD's is soft)? Recommended: yes.
+24. **Roadmap cadence**: set with a `Cadence:` line in `roadmap.md`, so it travels with the document? Recommended: yes.
+25. **Metrics files**: flat `<deliverable>/metrics-<date>.md`, not a folder? Recommended: yes.
+26. **Status and roadmap**: status ends with a one-line offer to refresh the roadmap when its refresh-by date has passed? Recommended: yes, an offer, never an automatic edit.
+27. **Next pass**: release plan and retrospective, of the remaining teardown, release plan, release notes and launch, retrospective and one-pager? Recommended: yes.

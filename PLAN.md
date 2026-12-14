@@ -69,8 +69,8 @@ Done when: the starting set of skills is drafted, Bruce has marked them up, and 
 - [x] Make the `product` plugin and move `product-writing` into it from mx
 - [x] Draft `/product:lead` and the starting six: brief, PRD, decision record, roadmap, status update, review (`docs/design/product.md` › Proposed artifacts)
 - [ ] Bruce marks up the drafts, starting with `lead` (he's editing it); test each on a real project
-- [ ] Round 3 changes: PRD soft limit, `Product docs:` line, saved status history, roadmap refresh per sprint or status cycle (`docs/design/product.md` › Questions, round 3)
-- [ ] Second pass: research summary and metrics review
+- [x] Round 3 changes: PRD soft limit, `Product docs:` line, saved status history, roadmap refresh per sprint or status cycle (`docs/design/product.md` › Questions, round 3)
+- [x] Second pass: research summary and metrics review
 
 ## Future
 
