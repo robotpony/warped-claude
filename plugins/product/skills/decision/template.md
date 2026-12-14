@@ -25,6 +25,20 @@
 
 ---
 
+# Bet: <cycle> (bets/<cycle>.md)
+
+Placed by <who>, <YYYY-MM-DD>. Cycle: <from> to <to>.
+
+| Brief | Appetite | Bet by |
+|---|---|---|
+| <link> | <small batch / big batch / weeks> | <name> |
+
+**Circuit breaker**: work stops at its appetite unless it's bet on again. No automatic extension.
+
+**Not bet on**: <brief>, back to reshape / dropped. Nothing is queued.
+
+---
+
 # Responsibility matrix (responsibilities.md)
 
 Who decides each kind of call on <project>. Set (<who>, <YYYY-MM-DD>).

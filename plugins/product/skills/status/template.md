@@ -30,6 +30,14 @@
 - **In discovery**: <what's still open>.
 - **Dependencies**: <dependency>, owner <name>, needed by <date>.
 - **Priority calls**: <trade-offs decided this period, and why>.
+- **Hill chart** (optional):
+
+  ```
+  Uphill (figuring it out)        Downhill (executing)
+    <scope> ..........              <scope> ..........
+    <scope> ..........              <scope> ..........
+  Moved: <scope> went over the top; <scope> slipped back uphill.
+  ```
 
 ## Go-to-market
 

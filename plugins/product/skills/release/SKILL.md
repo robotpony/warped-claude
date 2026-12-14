@@ -27,4 +27,4 @@ How a set of work gets to users safely, and how we'll know it worked. Follow `/p
 5. Rollback says what triggers it, who calls it, how, and what's one-way.
 6. Comms say what changes for users in plain English, with dates and enablement readiness.
 7. The metrics check has a date and the data it needs is being collected from launch.
-8. It fits on two pages.
+8. It's about two pages; review scores it down past that, like a brief.

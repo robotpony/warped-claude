@@ -1,6 +1,6 @@
 ---
 name: decision
-description: Record a product decision (context, options, the call, who decided and when, whether it's reversible, who disagreed and committed, links), as a section in a brief or PRD or as a standalone record, and optionally set up a project's responsibility matrix for who decides what. Use when invoked via /product:decision, or when asked to "record this decision", "write up the call on…", "who decides what on this project", or after a call gets made in discussion.
+description: Record a product decision (context, options, the call, who decided and when, whether it's reversible, who disagreed and committed, links), as a section in a brief or PRD or as a standalone record, and record a bet on which briefs get funded this cycle, or set up a project's responsibility matrix for who decides what. Use when invoked via /product:decision, or when asked to "record this decision", "write up the call on…", "who decides what on this project", "which briefs are we betting on", or after a call gets made in discussion.
 ---
 
 # Decision record
@@ -20,6 +20,10 @@ One decision: what was decided, why, by whom, and how hard it is to undo. Follow
 3. Fill the record: context, options, the call, reversibility, who disagreed and committed, links. Keep it under a page.
 4. Update the brief or PRD section to link to it. If the call changes an earlier decision, edit that one in place with the new date, and note the old call in a line if it still explains something.
 
+## Bet
+
+A bet decides which shaped briefs get funded this cycle (Shape Up's betting table). Save it as `bets/<cycle>.md` at the top of the folder, from the bet part of `template.md`. For each brief bet on: its appetite and who placed the bet. The **circuit breaker** holds: work stops when it reaches its appetite unless someone bets on it again. There's no automatic extension. Briefs not bet on aren't queued: there's no backlog. They go back to be reshaped or are dropped, and can be pitched again in a later cycle. Each brief that's bet on links to the bet.
+
 ## Responsibility matrix
 
 Optional, one per project, in `responsibilities.md`. It sets who decides each kind of call before the calls come up. Start from the default split, product owning the why and priority trade-offs and engineering owning implementation trade-offs, and adjust with the user. The table is in `template.md`.
@@ -34,3 +38,4 @@ Optional, one per project, in `responsibilities.md`. It sets who decides each ki
 6. Anyone who disagreed and committed is named, with their view in a line.
 7. It links to the discussion and the documents it affects, and they link back.
 8. It's under a page.
+9. A bet names each funded brief with its appetite and who bet, states the circuit breaker, and says what happens to the briefs left out (reshape or drop, not queue).

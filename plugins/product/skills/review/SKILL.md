@@ -10,14 +10,14 @@ Reviews one product document for whether it's ready for its readers. Weigh findi
 ## Input
 
 - A file path, a folder, or a document pasted in the conversation. Nothing given and nothing visible: ask for it. Linked documents (the parent brief, PRDs, research) are found in the project's product folder: the `Product docs:` line in its `CLAUDE.md`, or `docs/product/`.
-- **Find its type** from the file name, its title, or its sections: brief, PRD, decision record, roadmap, status update, research summary, metrics review, release plan, retrospective. Anything else (an RFC, an analysis) gets only the product-writing checks. Unsure: ask.
+- **Find its type** from the file name, its title, or its sections: brief, PRD, decision record or bet, roadmap, status update, research summary, metrics review, release plan, retrospective. Anything else (an RFC, an analysis) gets only the product-writing checks. Unsure: ask.
 - **Load the standard**: that type's skill (`/product:brief`, `/product:prd`, `/product:decision`, `/product:roadmap`, `/product:status`, `/product:research`, `/product:metrics`, `/product:release`, `/product:retro`) for its › Done when and template, `product-writing` for its anti-patterns and review checklist, and `/product:lead` for the principles.
 - **Last pass**: if an earlier review of this document is in the conversation, or the user points to one, compare against it. If the document is in git, its log and diff since then show what changed.
 
 ## Checks
 
 1. **Done when**: each item of the type's check, passed or not. A missing required section is blocking.
-2. **Altitude and size**: right for its readers and its type. Size is never blocking. A brief past about two pages, or a PRD past about five, loses points by how far over (› Score), with a suggested split. A PRD covering more than one part is "should fix". A status runs a page per audience. Too large is the usual failure.
+2. **Altitude and size**: right for its readers and its type. Size is never blocking. A brief or release plan past about two pages, or a PRD past about five, loses points by how far over (› Score), with a suggested split. A PRD covering more than one part is "should fix". A status runs a page per audience. Too large is the usual failure.
 3. **Evidence and measures**: evidence carries its rank (truth, fact, conjecture, idea); measures are real value (time-to-value, amount-of-value), not theatre; PRD measures trace to the brief's goals.
 4. **Decisions**: no two contradict; scope matches the solution; each names who and when; each links to its discussion; reversible calls aren't stuck waiting for consensus.
 5. **Open questions**: each is blocking (answering it changes the design), not blocking, or stale (answered elsewhere in the document: move it to decisions).
@@ -37,6 +37,7 @@ Out of 10, simple enough to explain in a line. Start at 10 and deduct:
 | Nits | none |
 | Brief over two pages: up to 2.5 / up to 3 / past 3 | 1 / 2 / 3 |
 | PRD over five pages: up to 6 / up to 7.5 / past 7.5 | 1 / 2 / 3 |
+| Release plan over two pages: up to 2.5 / up to 3 / past 3 | 1 / 2 / 3 |
 
 A page is about 500 words, tables and sketches aside. Size counts once, in its own row, not again as an issue. The floor is 0.
 

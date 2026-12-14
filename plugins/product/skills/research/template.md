@@ -23,6 +23,23 @@ Question: <what we're trying to learn, in one line>. Deliverable: <link to the b
 
 1. <What the sources can't answer.> Would need: <research>.
 
+## Opportunity solution tree (when exploring)
+
+```
+Outcome: <the desired outcome>
+  Opportunity: <a need or pain, from finding N>
+    Solution: <a candidate>
+      Test: <assumption test>
+    Solution: <a candidate>
+  Opportunity: <a need or pain>
+```
+
+## Assumption tests (when exploring)
+
+| Assumption | Rank now | Cheapest test | Moves up if |
+|---|---|---|---|
+| <what must be true> | conjecture | <test> | <result> |
+
 ## For the brief
 
 | Evidence | Source | Rank |

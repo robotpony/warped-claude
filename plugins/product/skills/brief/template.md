@@ -28,6 +28,15 @@
 
 <The main pieces and how they connect, at a rough level. Detail goes in the PRDs.>
 
+## Risks
+
+| Risk | What we know | How we'd test it |
+|---|---|---|
+| Value: will they want it? | | |
+| Usability: can they use it? | | |
+| Feasibility: can we build it in the appetite? | (detail in Rabbit holes) | |
+| Viability: does it work for the business? | | |
+
 ## Rabbit holes
 
 1. <A risky unknown, and how we'll settle or avoid it.>

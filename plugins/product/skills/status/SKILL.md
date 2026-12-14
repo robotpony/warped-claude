@@ -18,7 +18,7 @@ Factual, clear, with implications. A good update eliminates surprises, surfaces 
    - **Red**: off track; the goal or date will move without action.
 5. **Write the TL;DR**: two sentences, where we stand and what it means. Then the RAG with a line why.
 6. **Say what changed since the last update**: RAG, dates, scope, and each earlier risk and ask (resolved, still open, or worse). **Catch surprises**: anything the last update didn't foreshadow (a new Red, a moved date, a risk never mentioned) goes in the TL;DR, with why it wasn't flagged sooner.
-7. **Write a section for each audience asked for**, from the table. Lead each with implications, not activity.
+7. **Write a section for each audience asked for**, from the table. Lead each with implications, not activity. For engineering and design leads, optionally add a **hill chart** (Shape Up) for in-flight work: each scope is uphill (still figuring it out) or downhill (executing), shown as text, with which scopes moved since the last update. A scope stuck uphill across updates is a risk.
 8. **Risks and asks come early.** A risk known now goes in now, with its owner. Each ask names who and by when.
 9. **Save** to `status/<YYYY-MM-DD>-<audience>.md` in the folder, one file per audience, and give the text in the reply, ready to paste.
 10. **Check the roadmap.** If `roadmap.md` has a refresh-by date that has passed, end the reply with a one-line offer to refresh it with `/product:roadmap`. Only offer; never edit the roadmap from here.
