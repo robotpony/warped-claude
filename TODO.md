@@ -4,8 +4,11 @@ The short list: what's next, and what blocks the next milestone in `PLAN.md` ›
 
 ## Next
 
-- [ ] Other machine: `git switch main` in its clone (it was cloned on `plugins`, now merged)
-- [ ] Delete the `plugins` branch on GitHub once both clones are on `main`
-- [ ] Delete `~/.claude-repo-2026-12-13/` on this machine once things have run fine for a while
-- [ ] Check whether the other machine synced the commit hook copies; if not, sync them from `plugins/commander/hooks/`, and point each project's Sessions at `commander:lead` (Bruce, 2026-12-13: catch up later)
+- [x] Other machine on `main` (Bruce, 2026-12-13)
+- [x] Delete the `plugins` branch (2026-12-13)
+- [x] Delete `~/.claude-repo-2026-12-13/` (Bruce, 2026-12-13)
+- [x] Sync the commit hook copies from `plugins/commander/hooks/` into the 11 projects that keep one (2026-12-13); no project Sessions pointed at the old skill path
+- [ ] Push the hook commit in hugo-warped and job-search-tools once their own uncommitted work is committed (both are 1 ahead; the pull was refused)
+- [ ] Bump the hugo-warped submodule in w42, not-a-chef, scorekeep and brucealderson.ca.2025 once hugo-warped is pushed
+- [ ] Copy the hook into fugu's own repo (only its submodule copy in not-a-chef is on disk)
 

@@ -52,7 +52,7 @@ Phase 2 works on the `plugins` branch. `~/.claude` and the other machine are bot
 ## Paths that change
 
 - `~/.claude/skills/commander/...` in the global `CLAUDE.md`, the skill itself, the hook's header comment, the Sessions template, and every project's `CLAUDE.md` › Sessions that points to it.
-- `/commander` in the global `CLAUDE.md` and project docs, now `/commander:install` or `/commander:lead`. Done in this repo; projects' `CLAUDE.md` › Sessions still say "the `commander` skill (`~/.claude/skills/commander/SKILL.md`)" (`grep -rl 'skills/commander' ~/projects ~/writing`).
+- `/commander` in the global `CLAUDE.md` and project docs, now `/commander:install` or `/commander:lead`. Done in this repo. A search of `~/projects` and `~/writing` on 2026-12-13 found no project docs pointing at the old skill path; only the hook copies' header comments did, and the sync replaced them.
 - The README's setup section.
 
 ## Cut-over
