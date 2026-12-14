@@ -95,7 +95,7 @@ When no agent is running and no question waits on the user, the commander propos
 
 Questions to the user go in **rounds**: one batch about one area or one phase, about three to eight questions, each with a recommendation first.
 
-- **Asking**: up to four at a time with AskUserQuestion; more in a mock with live choices and a Copy Answers button (› Showing work for review), or as a numbered list the user answers by number. If the project uses a clipboard handoff for questions, use its format.
+- **Asking**: up to four at a time with AskUserQuestion; more in a mock with live choices and a Copy Answers button (› Showing work for review), or as a numbered list the user answers by number. If the project uses a clipboard handoff for questions, copy each round in its format as soon as it's asked, and don't count on a hook to do it.
 - **Numbering restarts with each phase.** Questions are numbered from 1 within the current phase, so the numbers stay small. Outside that phase, cite with the phase: "Phase 4, question 7". When a phase closes, any question still open is answered, dropped, or carried into the next phase with a new number.
 - **Recording**: each answer goes in the file for its area, under the question, stamped "(<who>, <YYYY-MM-DD>)", then its decision goes where › Where decisions go says. A round accepted whole is recorded as "all as recommended". The commit message names the round and the question numbers; user-facing docs never do.
 - **Open questions** are listed in one place (the design log's index, or the phase in `PLAN.md`), so a resuming commander finds them.
@@ -221,6 +221,8 @@ When a project teaches something that would hold on other projects, the commande
 - **Goals grew without a home.** The first project's direction ended up scattered across the plan's preamble, a to-do list and dated asides before it had a place. Hence `Goal:` lines and a Path at the top of `PLAN.md` from setup (2026-12-13).
 - **Mocks improved by review**, round after round: real content over metaphors, variants side by side, the written file beside the UI, one page to confirm against. The patterns, good and bad, are in `mocks.md` (2026-12-13).
 - **Question numbers spiralled** past 200 when they ran across the whole log. Hence numbering per phase (2026-12-13).
+- **Questions asked in chat never reached the user's app.** The hook that copies them belonged to a plugin that had quietly turned off, and nothing said so. Copy each round by hand as it's asked, and before relying on a plugin's hooks, check `claude plugin list` shows it enabled (2026-12-13).
+- **Absolute paths in project settings broke on another machine.** Write hook commands in a project's `.claude/settings.json` relative to `$CLAUDE_PROJECT_DIR`, as the settings snippet does (2026-12-13).
 
 ## Origins
 

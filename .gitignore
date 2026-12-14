@@ -35,3 +35,6 @@ daemon-auth-cooldown
 jobs/
 skills/.trash/
 skills/synced/
+
+# Skill files that are JSON (the *json rule above would hide them)
+!skills/**/*.json
