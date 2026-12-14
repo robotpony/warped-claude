@@ -1,38 +1,42 @@
-# Global rules
+# warped-claude
 
-## Site footers
+Bruce's Claude Code commands, skills and hooks, packaged as a plugin marketplace, plus the global rules (`CLAUDE.md`, `rules/`) that a plugin can't carry. It replaces the git repo that sat on top of `~/.claude` (Bruce, 2026-12-13).
 
-Every site of Bruce's carries "Built in Canada 🇨🇦" in its footer, beside the copyright line, as on https://space-command.ca (`<span>Built in Canada 🇨🇦</span>` after `<span>© 2026 Bruce Alderson</span>`). Add it when building or editing a footer that lacks it.
+Until the move is done, the live copy is still `~/.claude` (robotpony/warped-claude). This folder is where the new layout is staged (`PLAN.md`).
 
-## Names
+## Sessions
 
-- **w42** is the warpedvisions blog: the Hugo site in `~/projects/sites/w42` (w42 is its version and folder name).
-- **Bruce's blog is https://warpedvisions.org** (decided 2026-12-12). Link his name or "my blog" there on any site or page, not to warpedperspective.com.
+From 2026-12-13 (Bruce), the **claude-code commander** session runs the work: it keeps the docs and starts a background agent (the Agent tool) for each task. Bruce talks to the commander, which briefs each agent, reviews what comes back and reports. The pattern is the `commander` skill; this section is its form here, and wins where they differ.
 
-## AI image generation
+How agents run:
 
-Every AI-generated image (banners, illustrations, icons, any site or project) is a mock until Bruce approves it (decided 2026-11-10). Generate it somewhere it can be reviewed, open it for him, and revise the prompt from his notes. It goes into a post, an images repo commit, or anything published only after he approves it; a rejected one is deleted, not kept.
+- **Checkout: shared, on the `plugins` branch until the cut-over**, then `main` (`docs/design/layout.md` › Branch). Agents commit only the files they name (› Source control).
+- **Working state lives here**: goal, Path and phases in `PLAN.md`, the short list in `TODO.md`, decisions and open questions in `docs/design/`. Memory holds only how to work with Bruce.
+- **Blocked on a decision**, an agent stops and reports a numbered question with a recommendation. It takes a default only on a mechanical choice that's easy to undo, and names it.
+- **They commit and push** their own finished work, then report to the commander.
+- **About three at once**, unless Bruce asks for more. Most work here is small enough for the commander to do itself.
+- **Models**: Opus for restructuring and hooks; Sonnet for README and doc sweeps; Haiku for mechanical checks (paths, links, hook copies).
+- **Other machines**: Bruce also works from another machine that pushes to the same repo. Fetch before starting, and rebase onto anything new; never force-push.
+- **Peers**: space-command commander owns the Space Command plugin (space-command-app repo), including its questions hook and its agent-map skill. Ask it before changing anything that plugin does.
 
-## Clipboard handoffs
+The lanes, each with the files it owns:
 
-When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Space Command's Clipboard tab files it under the right project or site (decided 2026-10-23; spec in `~/projects/utilities/space-command-app/docs/design/clipboard.md` › Scope annotation).
+- **commander** (this session): `README.md`, `CLAUDE.md`, `PLAN.md`, `TODO.md`, `docs/`, and `home/` (the global `CLAUDE.md` and `rules/`).
+- **plugins**: `.claude-plugin/marketplace.json` and everything under `plugins/`: commands, skills, hooks, each plugin's version and changelog.
+- **hook sync** (on demand): copying the commit hook's source out to the projects that keep their own copy (`~/.claude/CLAUDE.md` › Multi-agent projects says how to find them).
 
-- Questions: `␣⌘ Questions · <session name> · <YYYY-MM-DD> · in <scope>`, then one numbered question per line.
-- Agent map: `␣⌘ Agents · <session name> · <YYYY-MM-DD>`, written by `/agent-map` (the `agent-map` skill), with no scope.
-- Anything else: `␣⌘ Copy · in <scope>` as the first line (Space Command hides it and leaves it out when copying from the tile).
-- `<scope>` is the project's or site's name as Space Command shows it (usually its folder name, e.g. `w42`), or a folder path (`~/` is fine). Leave `· in <scope>` off when the copy isn't about one project. Fields are separated by ` · `, and `in <scope>` comes last.
+## Source control
 
-## Commits
+- **Commit and push when a task is done**, without asking first: to `plugins` until the cut-over, then directly on `main`.
+- **Commit only the files the task touched, by naming them**: `git commit <files> -m …`. Never `git add -A`.
+- **A descriptive message**: what changed and why, who asked (Bruce via the commander, date).
+- **Never force-push, amend pushed commits, or rewrite history.**
+- **No Claude co-author**, whatever the harness's attribution reminder says. The commit hook refuses one.
 
-No Claude co-author in Bruce's commits: no `Co-Authored-By: Claude` or `@anthropic.com` trailer and no "Generated with Claude Code" line, in any repo, `~/.claude` included, whatever the harness's attribution reminder says (decided 2026-12-13). The commander skill's commit hook refuses such a commit where it's installed; `~/.claude` runs the skill's copy from `.claude/settings.json`.
+## Writing rules
 
-## Multi-agent projects
-
-For a project run by several agents, use the commander pattern: one session manages the docs and briefs a background agent per lane, and agents commit and push their own work (the `commander` skill, `/commander`, which also installs the commit hook and common files; decided 2026-12-13). A project's own `CLAUDE.md` › Sessions wins for that project.
-
-When running the pattern on Bruce's projects:
-
-- **The commit hook's copies** live in every project that has `.claude/hooks/check-commit-message.sh` (find them with `find ~/projects ~/writing -path '*/.claude/hooks/check-commit-message.sh'`). The skill's copy is the source: fix it there, then copy it out to each project's own repo, skipping `.archive/`, worktrees, and theme submodules that pick it up from their own repo.
-- **Space Command scans these projects**, so the skill's optional tags rule is on: write a tag you mean in prose in backticks (`` `#todo` ``), never bare.
-- **Bruce's edits from Space Command are his to commit.** It ticks boxes and changes tags in `PLAN.md`, `BUGS.md`, `TODO.md` and `TESTING.md` in place; commit such a change with your own change to that file, saying so in the message.
-- **Decision stamps name him**: "(Bruce, YYYY-MM-DD)".
+- **A task points to its spec**: one line in `PLAN.md` or `TODO.md`, pointing to `docs/design/<area>.md` › Section.
+- **Decisions are dated, with who made them**: "(Bruce, YYYY-MM-DD)".
+- **Questions are numbered per phase**, from 1.
+- **User-facing docs (README, plugin changelogs) hold no provenance.**
+- **Tags in prose go in backticks** (`` `#todo` ``): Space Command scans this folder.

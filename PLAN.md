@@ -1,0 +1,48 @@
+# Plan
+
+Goal: Bruce's commands, skills and hooks install on any machine as Claude Code plugins from one repo, and `~/.claude` holds only Claude Code's own state plus symlinks to the global rules, so a re-clone or a lost `settings.json` can't take anything down with it. (Bruce, 2026-12-13)
+
+## Path
+
+1. The layout is decided (Phase 1).
+2. The repo is restructured here, and installs cleanly on this machine alongside the old `~/.claude` repo (Phase 2).
+3. The cut-over: `~/.claude` stops being a git repo, the plugins and symlinks replace it, and the other machine follows (Phase 3).
+
+## Non-goals
+
+- Tracking `settings.json`. It stays per machine; the repo keeps an example copy only. (Bruce, 2026-12-13)
+- Publishing the plugins for other people. The marketplace is for Bruce's machines, though nothing stops it being shared later.
+
+## How to read this plan
+
+Each phase opens with its goal and when it's done, then its items. Each item is one line pointing to where its detail lives. The commander proposes the next phase's goal for Bruce to decide.
+
+## Phase 1 · Decide the layout
+
+Goal: Bruce agrees how the plugins are split, where the global rules live, and what happens to the repo and its history. (Bruce, 2026-12-13)
+Done when: the questions in `docs/design/layout.md` are answered and recorded. Done 2026-12-13.
+
+- [x] Answer the layout round: all as recommended (Bruce, 2026-12-13) (`docs/design/layout.md` › Questions)
+
+## Phase 2 · Build it here
+
+Goal: the new layout works on this machine before anything in `~/.claude` changes. (Bruce, 2026-12-13) Work is on the `plugins` branch (`docs/design/layout.md` › Branch).
+Done when: `claude plugin marketplace add` on this folder installs every plugin, each command and skill loads under its expected name, and the commit hook refuses a Claude trailer.
+
+- [ ] Decide the commander skill's split (`docs/design/layout.md` › Skill names)
+- [ ] Restructure into plugins (`docs/design/layout.md` › Proposed layout)
+- [x] Move the global rules into `home/`
+- [ ] Write `install.sh` to add the marketplace, install the plugins and symlink `home/` (`docs/design/layout.md` › Global rules)
+- [ ] Update references to old paths (`docs/design/layout.md` › Paths that change)
+
+## Phase 3 · Cut over
+
+Goal: this machine and the other one run from the plugins, and `~/.claude` is no longer a repo.
+Done when: both machines list the plugins as enabled, and `~/.claude` has no `.git`.
+
+- [ ] Merge `plugins` into `main`, then cut over this machine (`docs/design/layout.md` › Cut-over)
+- [ ] Cut over the other machine (`docs/design/layout.md` › Cut-over)
+
+## Future
+
+- Copy the commit hook source out to the 17 project copies; Bruce thinks the other machine did it (`TODO.md`)
