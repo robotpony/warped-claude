@@ -5,7 +5,7 @@ A `product` plugin of skills for product management work, each producing one cle
 ## Where it starts from
 
 - **The commander skills** already cover running the work: goals and the Path in `PLAN.md`, `TODO.md`, the design log, decisions, questions, mocks, `BUGS.md`, testing, the changelog. The product plugin covers the *what and why* upstream of that, plus the artifacts that go to people outside the team.
-- **`product-writing`** (now in the mx plugin): voice, structure, RFC 2119 language, document types, anti-patterns, a review checklist.
+- **`product-writing`** (in the mx plugin until 2026-12-13, now in product): voice, structure, RFC 2119 language, document types, anti-patterns, a review checklist.
 - **Earlier work commands**, kept in an older clone at `~/projects/sites/warped-claude` (not in this repo's history):
   - `prd-writer`: four phases (orient, research, scope, draft), a PRD template, a quality rubric, MVP options, a calibration guide.
   - `prd:review`: a seven-point review (structure, decisions coherence, open questions, phase plan, spec and wireframe consistency, copy), with a verdict and changes since the last pass.
@@ -84,3 +84,28 @@ Phase 5, round 2, asked 2026-12-13. Open questions: answers in Bruce's words bec
 14. **Measuring**: briefs outline high-level metrics and goals; PRDs help implement them. The best measures are real (signups that use the platform daily and trigger its core feature, not signups). Theatre numbers are easy (signups, weekly sign-ins). We're looking for time-to-value and amount-of-value.
 15. **Anti-patterns**: product owns most of the "why" and the priority trade-offs; engineering owns implementation trade-offs. Product does more than prioritize tickets: it plays a strategy role. Consensus and alignment differ: you can disagree and still commit, especially on reversible decisions. Shipping without measuring is dangerous: you feel successful but have no proof (and when is software done on shipping?).
 16. **Influences**: Shape Up is the go-to. Also *Inspired* (Marty Cagan), *Continuous Discovery Habits* (Teresa Torres), *Escaping the Build Trap* (Melissa Perri), *Good Strategy Bad Strategy* (Richard Rumelt), *Empowered* (Cagan).
+
+## Drafts
+
+The product plugin and its seven skills were drafted 2026-12-13 (`plugins/product/skills/`): lead, brief, prd, decision, roadmap, status, review. Gaps filled where the answers were silent, for Bruce to mark up first:
+
+1. Definitions for each evidence rank (truth, fact, conjecture, idea), in `lead`.
+2. PRD size: "one part, what one team builds in one cycle", with no page number.
+3. The brief's limit as about 1,000 words.
+4. Appetite sizes from Shape Up (a week or two, or about six weeks).
+5. The responsibility matrix's default rows, and "when a call isn't in the table, the PM decides".
+6. RAG definitions.
+7. A one-month roadmap refresh default, and the language check's starter terms.
+8. The "refuse or call out" list in `lead`.
+9. The review's eight checks.
+
+## Questions, round 3
+
+Phase 5, asked 2026-12-13. Recommendation first.
+
+17. **Evidence ranks**: rewrite the four definitions in your words? Recommended: yes, they're the heart of "problem first" and mostly filled in.
+18. **PRD size**: add a soft limit of about five pages, so review can flag a sprawling PRD? Recommended: yes.
+19. **Product folder**: name it with a `Product docs:` line in the project's `CLAUDE.md`? Recommended: yes, since every session reads that file.
+20. **Status history**: save each update to `status/<date>-<audience>.md` as well as giving the text? Recommended: yes, so "no surprises" can be checked against the last one.
+21. **Roadmap refresh**: a month by default, changeable per project? Recommended: yes.
+22. **Second pass**: research summary and metrics review next? Recommended: yes, they feed the brief's evidence and the "shipping isn't done" check.
