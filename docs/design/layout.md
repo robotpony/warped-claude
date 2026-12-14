@@ -40,7 +40,9 @@ The commander plugin's `hooks/hooks.json` runs `check-commit-message.sh` on ever
 
 ## Skill names
 
-Bruce's note on question 6: `/commander:install` reads better than `/commander:commander` for setting a project up. Proposed: split the skill in two inside the commander plugin. `install` holds › Setting up a project, the templates, the hook and the settings snippet. `lead` holds the rest (roles, goals, how agents run, questions, briefing, reviewing, lessons), so a running commander loads `/commander:lead`. Open as Phase 2, question 1.
+Bruce's note on question 6: `/commander:install` reads better than `/commander:commander` for setting a project up. Proposed: split the skill in two inside the commander plugin. `install` holds › Setting up a project, the templates, the hook and the settings snippet. `lead` holds the rest (roles, goals, how agents run, questions, briefing, reviewing, lessons), so a running commander loads `/commander:lead`.
+
+Phase 2, question 1: split the skill this way? Answer: yes, `install` and `lead`. `lead` reads as "take the team lead role here": run it to start or resume as a project's commander. (Bruce, 2026-12-13)
 
 ## Branch
 
