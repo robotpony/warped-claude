@@ -10,15 +10,17 @@ Factual, clear, with implications. A good update eliminates surprises, surfaces 
 ## Steps
 
 1. **Ask who it's for**, unless the request says: one audience or several, from the table below. Ask the period it covers if it isn't obvious.
-2. **Gather the facts** from files, not memory: the briefs' goals and measures, the roadmap, and in a commander-run project `PLAN.md`, `TODO.md`, `BUGS.md`, the changelog and `git log` for the period. Use what the user pastes. Mark anything you couldn't confirm.
-3. **Set the RAG status** against the goal and date:
+2. **Find the folder**: the `Product docs:` line in the project's `CLAUDE.md`, or `docs/product/` (`/product:lead` › Where artifacts live). **Read the previous update for this audience**, the newest `status/*-<audience>.md`. Keep its risks, dates and asks in hand.
+3. **Gather the facts** from files, not memory: the briefs' goals and measures, the roadmap, and in a commander-run project `PLAN.md`, `TODO.md`, `BUGS.md`, the changelog and `git log` for the period. Use what the user pastes. Mark anything you couldn't confirm.
+4. **Set the RAG status** against the goal and date:
    - **Green**: on track for the goal and date.
    - **Amber**: at risk; a named risk or decision could move the goal or date.
    - **Red**: off track; the goal or date will move without action.
-4. **Write the TL;DR**: two sentences, where we stand and what it means. Then the RAG with a line why.
-5. **Write a section for each audience asked for**, from the table. Lead each with implications, not activity.
-6. **Risks and asks come early.** A risk known now goes in now, with its owner. Each ask names who and by when.
-7. **Save** to `status/<YYYY-MM-DD>-<audience>.md` in the folder (`/product:lead` › Where artifacts live), and give the text in the reply, ready to paste.
+5. **Write the TL;DR**: two sentences, where we stand and what it means. Then the RAG with a line why.
+6. **Say what changed since the last update**: RAG, dates, scope, and each earlier risk and ask (resolved, still open, or worse). **Catch surprises**: anything the last update didn't foreshadow (a new Red, a moved date, a risk never mentioned) goes in the TL;DR, with why it wasn't flagged sooner.
+7. **Write a section for each audience asked for**, from the table. Lead each with implications, not activity.
+8. **Risks and asks come early.** A risk known now goes in now, with its owner. Each ask names who and by when.
+9. **Save** to `status/<YYYY-MM-DD>-<audience>.md` in the folder, one file per audience, and give the text in the reply, ready to paste.
 
 ## Audiences
 
@@ -37,5 +39,5 @@ Factual, clear, with implications. A good update eliminates surprises, surfaces 
 4. Implications are stated, not left to the reader.
 5. Risks appear as soon as they're known, each with an owner.
 6. Decisions or help needed name who and by when, or it says none are needed.
-7. Nothing in it would surprise a reader who read the last update.
+7. It says what changed since the previous update for this audience (or that there wasn't one), and anything that last update didn't foreshadow is called out with why.
 8. It fits on a page per audience.

@@ -4,6 +4,10 @@
 
 **Status**: <Green / Amber / Red>, because <reason in a line>.
 
+## Since last update
+
+<RAG, dates and scope changes since <link to the previous update>; each earlier risk and ask: resolved, open or worse. Leave out on the first update.>
+
 ## Decisions and help needed
 
 1. <What's needed>, from <who>, by <date>.

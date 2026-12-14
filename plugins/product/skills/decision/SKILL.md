@@ -15,7 +15,7 @@ One decision: what was decided, why, by whom, and how hard it is to undo. Follow
 
 ## Steps
 
-1. Find the folder (`/product:lead` › Where artifacts live) and the documents the decision touches.
+1. **Find the folder**: the `Product docs:` line in the project's `CLAUDE.md`, or `docs/product/` (`/product:lead` › Where artifacts live). Find the documents the decision touches.
 2. Get the call, who made it and when. If nobody has decided yet, this isn't a record: write it as an open question with a recommendation, for whoever decides (check the responsibility matrix if there is one).
 3. Fill the record: context, options, the call, reversibility, who disagreed and committed, links. Keep it under a page.
 4. Update the brief or PRD section to link to it. If the call changes an earlier decision, edit that one in place with the new date, and note the old call in a line if it still explains something.

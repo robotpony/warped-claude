@@ -1,6 +1,6 @@
 # <Product>: roadmap
 
-Updated <YYYY-MM-DD>. Refresh by <YYYY-MM-DD>.
+Cadence: <per sprint / per status cycle>. Updated <YYYY-MM-DD>. Refresh by <YYYY-MM-DD>, the end of this <sprint / cycle>.
 
 <One or two sentences: the goal these outcomes serve.>
 

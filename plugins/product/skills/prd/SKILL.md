@@ -9,7 +9,7 @@ Requirements for one part of a brief: what the system does, for whom, and how we
 
 ## 1. Orient
 
-- **Find the folder** (`/product:lead` › Where artifacts live) and the brief this PRD sits under. No brief: offer `/product:brief` first, or ask the user for the problem, evidence and goals in a few lines and note the gap in the PRD.
+- **Find the folder**: the `Product docs:` line in the project's `CLAUDE.md`, or `docs/product/` (`/product:lead` › Where artifacts live). Then find the brief this PRD sits under. No brief: offer `/product:brief` first, or ask the user for the problem, evidence and goals in a few lines and note the gap in the PRD.
 - **Name the part.** One PRD covers one part of the brief. Check the brief's other PRDs so this one doesn't overlap them.
 - **Set the altitude**: who builds it and how (solo with agents, one team, several teams). Ask if it isn't clear.
 - One question at a time.
@@ -49,7 +49,9 @@ End with a recommendation and why; the user picks. Then expand the pick into fiv
 - **Decisions are sections** that link to their discussion log, each stamped "(<who>, <YYYY-MM-DD>)".
 - Mark thin sections where research didn't reach. Check against › Done when before showing the draft, and fix what fails.
 
-After the draft, offer to split it if it covers more than one part, or runs past what one team builds in a cycle.
+## About five pages
+
+A soft limit: about 2,500 words, tables and sketches aside. Past it, or when it covers more than one part or runs past what one team builds in a cycle, suggest a split: which requirements group together, what each part needs from the others, and the order to build them. The user decides; a longer PRD they keep is allowed.
 
 ## Done when
 
@@ -63,4 +65,4 @@ After the draft, offer to split it if it covers more than one part, or runs past
 8. Breaking changes from prior specs are flagged.
 9. Decisions are sections linking to discussion, stamped with who and when.
 10. Open questions are numbered, each with a recommendation, and marked blocking or not.
-11. One team can build it in one cycle; if not, it suggests a split.
+11. It's about five pages or less, and one team can build it in one cycle; if not, it suggests a split.
