@@ -2,6 +2,29 @@
 
 My Claude Code setup for technical writing, blogging, and side projects: commands, skills and a hook, packaged as a plugin marketplace, plus the global rules every session loads.
 
+## Install
+
+You need Claude Code, `git` and `jq`.
+
+```sh
+git clone git@github.com:robotpony/warped-claude.git ~/projects/claude/warped-claude
+cd ~/projects/claude/warped-claude
+./install.sh                              # dry run: shows what it would do
+./install.sh --apply --with-space-command
+./install.sh --check                      # confirms it all works
+```
+
+Clone anywhere outside `~/.claude`. `install.sh` adds this folder as the `warped-claude` marketplace, installs and enables the five plugins for your user, and links `home/CLAUDE.md` and `home/rules` into `~/.claude`. A real file already there is replaced only if it matches; otherwise it's moved to `<name>.backup-<time>` and the script says so. Running it again skips what's done. Every option is a dry run until you add `--apply`.
+
+- `--with-space-command` also installs the Space Command plugin (see Space Command below). Leave it off if you don't use the app.
+- `--github` adds this marketplace from GitHub instead of the folder. Plugins then load from a cached copy, so a change only reaches them after its version in `plugin.json` goes up and `claude plugin update` runs.
+
+`settings.json` stays per machine; `./install.sh --settings` fills in the defaults (see Check, settings and repair). `home/CLAUDE.md` is full of my own rules, names and sites, so adapt it before using it yourself.
+
+### From the old layout
+
+This repo used to be cloned straight into `~/.claude`. On a machine still set up that way, run the same steps: `install.sh` sees `~/.claude/.git` and hands off to `migrate.sh`. That stops if `~/.claude` has uncommitted or unpushed work, moves the old repo's tracked files and `.git` into `~/.claude-repo-<date>/`, leaves `settings.json` and the rest of Claude Code's state alone, then finishes the install. It ends with how to roll back. Don't `git pull` in the old `~/.claude` first.
+
 ## How it's organized
 
 ```
@@ -24,7 +47,9 @@ Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. S
 
 `~/.claude` keeps only Claude Code's own state (settings, history, installed plugins) and the two links into `home/`. Editing the global rules from any session changes them here.
 
-Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project. Its own plugin, `space-command@space-command`, is part of the standard setup: `./install.sh --apply --with-space-command` installs it from the space-command-app repo. It provides:
+## Space Command
+
+[Space Command](https://space-command.ca) is my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project, and several pieces here hand work to it. Its own plugin, `space-command@space-command` (from the space-command-app repo), is part of the standard setup. It provides:
 
 - **copy-questions**: hooks that copy a turn's numbered questions with the ␣⌘ Questions marker for the Clipboard tab. Don't also wire a copy-questions hook in `settings.json`, or questions get copied twice.
 - **`sc writes`**: at session start, tells the session which changes you made from Space Command in the last hour.
@@ -33,32 +58,15 @@ Several pieces hand work to [Space Command](https://space-command.ca), my Mac pa
 
 Without the plugin, Send to Session never delivers, and the answer files pile up in `~/Library/Application Support/Space Command/answers/`. If that folder holds files older than a few minutes while sessions are active, the plugin isn't loaded: `./install.sh --check` warns when it's missing.
 
-## Setup
-
-You need Claude Code and `jq`. On any machine, new or still on the old layout:
-
-1. Clone this repo somewhere outside `~/.claude`, say `~/projects/claude/warped-claude`.
-2. Run `./install.sh` to see what it would do.
-3. Run `./install.sh --apply`.
-
-`install.sh` adds this folder as the `warped-claude` marketplace, installs and enables the five plugins for your user, and links `home/CLAUDE.md` and `home/rules` into `~/.claude`. A real file already there is replaced only if it matches; otherwise it's moved to `<name>.backup-<time>` and the script says so. Running it again skips what's done. Every option is a dry run until you add `--apply`.
-
-- `--with-space-command` also adds the Space Command marketplace from GitHub and installs its plugin.
-- `--github` adds this marketplace from GitHub (robotpony/warped-claude) instead of the folder. Plugins then load from a cached copy, so a change only reaches them after its version in `plugin.json` goes up and `claude plugin update` runs.
-
-If `~/.claude` is still a clone of this repo (the old layout), `install.sh` hands off to `migrate.sh`. That stops if `~/.claude` has uncommitted or unpushed work, moves the old repo's tracked files and `.git` into `~/.claude-repo-<date>/`, leaves `settings.json` and the rest of Claude Code's state alone, then runs `install.sh` again. It ends with how to roll back.
-
 ## Editing the plugins
 
-The marketplace is this folder, so the plugins load in place from `plugins/`. An edit here shows up in the next session, or after `/reload-plugins` in a running one, with no install step or version bump.
+The marketplace is this folder, so the plugins load in place from `plugins/`. An edit here shows up in the next session, or after `/reload-plugins` in a running one, with no install step or version bump. Pull in this folder to pick up changes made on another machine.
 
 ## Check, settings and repair
 
 - `./install.sh --check` checks that the five plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, the commit hook refuses a Claude trailer, and `settings.json` has no hook left from the old layout. It exits non-zero if any check fails, and only warns if Space Command is missing.
 - `./install.sh --settings` merges `home/settings.example.json`'s attribution, force-push denies and plugin list into `~/.claude/settings.json`. It only adds: an existing value stays, even where the example differs. The dry run prints the diff; `--apply` backs the file up first, or creates it if it's missing.
 - To repair, run `./install.sh --apply` again. It redoes only what's missing.
-
-`settings.json` stays per machine. `home/CLAUDE.md` is full of my own rules, names and sites, so adapt it before using it yourself.
 
 ## Remove
 
