@@ -52,12 +52,12 @@ Done when: both machines list the plugins as enabled, and `~/.claude` has no `.g
 Goal: one command sets up, checks or repairs any machine, and editing a plugin here behaves as the README says. (Bruce, 2026-12-13)
 Done when: the six items below are in `install.sh` and the README, each tested, with `--check` passing on this machine.
 
-- [ ] Find out whether plugin edits here load live or need `claude plugin update`, and fix the README to match (add `--update` if needed)
-- [ ] `install.sh` hands off to `migrate.sh` when it finds the old layout
-- [ ] `install.sh --check`: plugins, links, hook, stale settings entries, cache against repo
-- [ ] `install.sh --settings`: merge the example's attribution, denies and plugins into `settings.json`, never overwriting the rest
-- [ ] `install.sh --with-space-command`: add that marketplace and plugin
-- [ ] `install.sh --remove`: take out the links and the plugins
+- [x] Find out whether plugin edits here load live or need `claude plugin update`, and fix the README to match: live, at the next session or `/reload-plugins` (tested 2026-12-13)
+- [x] `install.sh` hands off to `migrate.sh` when it finds the old layout
+- [x] `install.sh --check`: plugins, links, hook, stale settings entries, cache against repo
+- [x] `install.sh --settings`: merge the example's attribution, denies and plugins into `settings.json`, never overwriting the rest
+- [x] `install.sh --with-space-command`: add that marketplace and plugin
+- [x] `install.sh --remove`: take out the links and the plugins
 
 ## Future
 
