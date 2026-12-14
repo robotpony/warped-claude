@@ -59,6 +59,13 @@ Done when: the six items below are in `install.sh` and the README, each tested, 
 - [x] `install.sh --with-space-command`: add that marketplace and plugin
 - [x] `install.sh --remove`: take out the links and the plugins
 
+## Phase 5 · Product management plugin
+
+Goal: a `product` plugin with clear artifacts for product work (brief, PRD, decisions, roadmap, status, review and more), in Bruce's own take from his roles, not any one company's process. (Bruce, 2026-12-13)
+Done when: the starting set of skills is drafted, Bruce has marked them up, and each produces its artifact in a test run.
+
+- [ ] Answer the first round (`docs/design/product.md` › Questions)
+
 ## Future
 
 - Copy the commit hook source out to the 17 project copies; Bruce thinks the other machine did it (`TODO.md`)
