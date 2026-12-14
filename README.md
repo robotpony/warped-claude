@@ -111,18 +111,20 @@ Skills for product work, each producing one artifact with a template and a "Done
 | Skill | What it does |
 |-------|-------------|
 | `/product:lead` | The principles, how the artifacts connect, where they live, and how they fit the commander's files. |
-| `/product:brief` | A brief for one deliverable, at most two pages: problem, evidence, why now, appetite, solution outline, rabbit holes, no-gos, goals. |
+| `/product:brief` | A brief for one deliverable, about two pages: problem, evidence, why now, appetite, solution outline, rabbit holes, no-gos, goals. |
 | `/product:prd` | Requirements for one part of a brief: research, MVP options, RFC 2119 requirements, phases, measures. |
 | `/product:decision` | A decision record, and an optional responsibility matrix for who decides what. |
 | `/product:roadmap` | Now, next and later by outcome, with a language check, refreshed each sprint or status cycle. |
 | `/product:status` | A status update: TL;DR and RAG first, what changed since the last one, then a section per audience. |
 | `/product:research` | A research summary: findings ranked truth, fact, conjecture or idea, with quotes and sources, ready for a brief. |
 | `/product:metrics` | A metrics review after launch: measures against actuals, real value apart from theatre numbers, and keep, change or drop. |
-| `/product:review` | Reviews any of the above against its own check and the writing rules: a verdict, ranked issues, and changes since the last pass. |
+| `/product:release` | A release plan: what ships, gates and sign-off, risks, rollout, rollback, comms, and the metrics check date. |
+| `/product:retro` | A short retrospective: keep, change and drop, grounded in the period's facts, each change with an owner. |
+| `/product:review` | Reviews any of the above against its own check and the writing rules: a verdict, a score out of 10, ranked issues, and changes since the last pass. |
 
 ### Typical flow
 
-`/product:research` > `/product:brief` > `/product:prd` for each part > `/product:review` > revise > build and ship > `/product:metrics`. `/product:decision` as calls get made; `/product:roadmap` and `/product:status` on top.
+`/product:research` > `/product:brief` > `/product:prd` for each part > `/product:review` > revise > build > `/product:release` > ship > `/product:metrics` > `/product:retro`. `/product:decision` as calls get made; `/product:roadmap` and `/product:status` on top.
 
 ## vault: Obsidian vault utilities
 

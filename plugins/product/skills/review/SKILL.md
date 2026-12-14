@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a product document (brief, PRD, decision record, roadmap, status update, research summary or metrics review) against its skill's "Done when" check and the product-writing checklist, and give a verdict, a score out of 10 with its deductions, the issues ranked by severity, and what changed since the last pass. Use when invoked via /product:review, or when asked to "review this brief", "check my PRD", "is this spec ready", or give feedback on a product doc.
+description: Review a product document (brief, PRD, decision record, roadmap, status update, research summary, metrics review, release plan or retrospective) against its skill's "Done when" check and the product-writing checklist, and give a verdict, a score out of 10 with its deductions, the issues ranked by severity, and what changed since the last pass. Use when invoked via /product:review, or when asked to "review this brief", "check my PRD", "is this spec ready", or give feedback on a product doc.
 ---
 
 # Product review
@@ -10,8 +10,8 @@ Reviews one product document for whether it's ready for its readers. Weigh findi
 ## Input
 
 - A file path, a folder, or a document pasted in the conversation. Nothing given and nothing visible: ask for it. Linked documents (the parent brief, PRDs, research) are found in the project's product folder: the `Product docs:` line in its `CLAUDE.md`, or `docs/product/`.
-- **Find its type** from the file name, its title, or its sections: brief, PRD, decision record, roadmap, status update, research summary, metrics review. Anything else (an RFC, an analysis) gets only the product-writing checks. Unsure: ask.
-- **Load the standard**: that type's skill (`/product:brief`, `/product:prd`, `/product:decision`, `/product:roadmap`, `/product:status`, `/product:research`, `/product:metrics`) for its › Done when and template, `product-writing` for its anti-patterns and review checklist, and `/product:lead` for the principles.
+- **Find its type** from the file name, its title, or its sections: brief, PRD, decision record, roadmap, status update, research summary, metrics review, release plan, retrospective. Anything else (an RFC, an analysis) gets only the product-writing checks. Unsure: ask.
+- **Load the standard**: that type's skill (`/product:brief`, `/product:prd`, `/product:decision`, `/product:roadmap`, `/product:status`, `/product:research`, `/product:metrics`, `/product:release`, `/product:retro`) for its › Done when and template, `product-writing` for its anti-patterns and review checklist, and `/product:lead` for the principles.
 - **Last pass**: if an earlier review of this document is in the conversation, or the user points to one, compare against it. If the document is in git, its log and diff since then show what changed.
 
 ## Checks
