@@ -4,5 +4,6 @@
   "description": "Software engineering commands for side projects (architect, research, feature, bug, finish and more), with the product-writing skill for briefs, RFCs and decision docs.",
   "author": {
     "name": "Bruce Alderson"
-  }
+  },
+  "license": "MIT"
 }

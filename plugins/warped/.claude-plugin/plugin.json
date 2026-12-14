@@ -4,5 +4,6 @@
   "description": "Blog writing for warpedvisions.org: outline, draft, review, pre-publish checklist, banner image prompts and social blurbs, with the blog-writing voice and style skill.",
   "author": {
     "name": "Bruce Alderson"
-  }
+  },
+  "license": "MIT"
 }

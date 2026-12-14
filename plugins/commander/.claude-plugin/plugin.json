@@ -4,5 +4,6 @@
   "description": "The commander (team lead) pattern for multi-agent projects: /commander:install sets a project up from templates, /commander:lead runs it, and a hook refuses a commit crediting Claude.",
   "author": {
     "name": "Bruce Alderson"
-  }
+  },
+  "license": "MIT"
 }

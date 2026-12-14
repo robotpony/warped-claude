@@ -24,17 +24,23 @@ DEST="$(dirname "$CLAUDE_DIR")/.claude-repo-$DATE"
 KEEP_RE='^(settings\.json|settings\.local\.json|\.credentials\.json|projects/|plugins/|history\.jsonl)'
 
 APPLY=0
+INSTALL_ARGS=()
 usage() {
     cat <<EOF
-Usage: migrate.sh [--apply]
+Usage: migrate.sh [--apply] [--github] [--with-space-command]
 
   --apply    move the old repo aside and run install.sh --apply
              (without it, only print what would happen)
+  --github, --with-space-command
+             passed on to install.sh
+
+install.sh runs this itself when it finds the old layout.
 EOF
 }
 while [ $# -gt 0 ]; do
     case "$1" in
         --apply) APPLY=1 ;;
+        --github|--with-space-command) INSTALL_ARGS+=("$1") ;;
         -h|--help) usage; exit 0 ;;
         *) echo "migrate.sh: unknown option: $1" >&2; usage >&2; exit 2 ;;
     esac
@@ -133,22 +139,15 @@ say ""
 
 ROLLBACK=$(cat <<EOF
 Rollback (puts the old repo back):
-  rm "$CLAUDE_DIR/CLAUDE.md" "$CLAUDE_DIR/rules"    # the symlinks install.sh made
+  "$REPO_DIR/install.sh" --remove --apply    # takes out the links, plugins and marketplace
   cp -Rp "$DEST/." "$CLAUDE_DIR/"
   git -C "$CLAUDE_DIR" status    # should be clean; then rm -rf "$DEST"
-  for p in warped mx vault eat commander; do claude plugin uninstall "\$p@warped-claude"; done
-  claude plugin marketplace remove warped-claude
 EOF
 )
 
 CHECKS=$(cat <<EOF
-Checks:
-  claude plugin list         the five @warped-claude plugins and space-command@space-command, enabled
-  ls -l "$CLAUDE_DIR/CLAUDE.md"   a symlink into $REPO_DIR/home/
-  test -d "$CLAUDE_DIR/.git" || echo "no .git: good"
-  the commit hook denies a Claude trailer (prints "permissionDecision": "deny"):
-    jq -n '{tool_input:{command:"git commit -m \"x\n\nCo-Authored-By: Claude <noreply@anthropic.com>\""}}' \\
-      | sh "$REPO_DIR/plugins/commander/hooks/check-commit-message.sh"
+Then check:
+  "$REPO_DIR/install.sh" --check     plugins, links, no .git, the commit hook, settings.json
   a new session lists /mx:bug, /warped:draft, /commander:install and /commander:lead
 EOF
 )
@@ -156,7 +155,7 @@ EOF
 if [ "$APPLY" -eq 0 ]; then
     say "install.sh would then run with --apply. Its dry run, as things stand now"
     say "(the links step runs for real once .git has moved):"
-    "$REPO_DIR/install.sh" | sed 's/^/  | /'
+    WARPED_CLAUDE_MIGRATING=1 "$REPO_DIR/install.sh" "${INSTALL_ARGS[@]+"${INSTALL_ARGS[@]}"}" | sed 's/^/  | /'
     say ""
     say "$CHECKS"
     say ""
@@ -186,7 +185,7 @@ say "Moved ${#FILES[@]} files and .git to $DEST"
 say ""
 
 say "Running install.sh --apply"
-"$REPO_DIR/install.sh" --apply
+WARPED_CLAUDE_MIGRATING=1 "$REPO_DIR/install.sh" --apply "${INSTALL_ARGS[@]+"${INSTALL_ARGS[@]}"}"
 trap - ERR
 say ""
 say "$CHECKS"
