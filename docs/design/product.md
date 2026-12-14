@@ -223,3 +223,11 @@ Phase 5, asked 2026-12-13, from the round 5 and 6 drafts. Recommendation first.
     Answer: Yes. (Bruce, 2026-12-13)
 43. **Product kata**: leave it out for now, since metrics and assumption tests cover most of it? Recommended: yes.
     Answer: Yes, left out for now, with a line in `PLAN.md` › Future. (Bruce, 2026-12-13)
+
+## Release notes and launch (2026-12-13)
+
+Bruce said yes to drafting it next, leaving teardown and the one-pager until after his `lead` markup (Bruce, 2026-12-13). `/product:launch` writes `<deliverable>/launch-<name>.md` from the release plan and the changelog: release notes for users (what they can now do, what changed, what to do, known issues; no provenance), short go-to-market and internal versions where needed, and a launch checklist with who checks each line. It doesn't send comms, flip flags or deploy. Release notes are a page; review scores the file like a release plan.
+
+### Suggested change to `lead`
+
+18. Opening paragraph, › How the artifacts connect and › Where artifacts live: add `/product:launch` after `/product:release` ("Release notes and launch: what users read, and the launch-day checklist"), "what we tell users (launch)" in the "Pick the artifact" sentence, and `launch-<name>.md` under `<deliverable>/`.

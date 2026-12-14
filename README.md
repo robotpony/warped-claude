@@ -120,12 +120,13 @@ Skills for product work, each producing one artifact with a template and a "Done
 | `/product:research` | A research summary: findings ranked truth, fact, conjecture or idea, with quotes and sources, ready for a brief; optionally an opportunity solution tree and assumption tests when exploring. |
 | `/product:metrics` | A metrics review after launch: measures against actuals, real value apart from theatre numbers, and keep, change or drop. |
 | `/product:release` | A release plan: what ships, gates and sign-off, risks, rollout, rollback, comms, and the metrics check date. |
+| `/product:launch` | Release notes in plain English for users (what's new, what changed, what to do, known issues) and the launch-day checklist. |
 | `/product:retro` | A short retrospective: keep, change and drop, grounded in the period's facts, each change with an owner. |
 | `/product:review` | Reviews any of the above against its own check and the writing rules: a verdict, a score out of 10, ranked issues, and changes since the last pass. |
 
 ### Typical flow
 
-`/product:strategy` > `/product:research` > `/product:brief` > `/product:prd` for each part > `/product:review` > revise > build > `/product:release` > ship > `/product:metrics` > `/product:retro`. `/product:decision` as calls get made, and for each cycle's bet; `/product:roadmap` under the strategy and `/product:status` on top.
+`/product:strategy` > `/product:research` > `/product:brief` > `/product:prd` for each part > `/product:review` > revise > build > `/product:release` > `/product:launch` > ship > `/product:metrics` > `/product:retro`. `/product:decision` as calls get made, and for each cycle's bet; `/product:roadmap` under the strategy and `/product:status` on top.
 
 ## vault: Obsidian vault utilities
 

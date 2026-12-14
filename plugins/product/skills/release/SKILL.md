@@ -18,6 +18,8 @@ How a set of work gets to users safely, and how we'll know it worked. Follow `/p
 7. **Plan comms and enablement** for go-to-market: what changes for users in plain English, beta and GA dates, and when docs, training and support notes are ready. Note who else needs telling (peer teams, leadership).
 8. **Set the metrics check**: the date to run `/product:metrics` against the brief's goals and the PRDs' measures, and what data must be collected from launch for it.
 
+When it's time to ship, `/product:launch` writes the release notes and the launch checklist from this plan.
+
 ## Done when
 
 1. It links to the brief and the PRD phases it ships, and says what's held back.
