@@ -141,3 +141,26 @@ Phase 5, asked 2026-12-13. Recommendation first.
     Answer: Yes. (Bruce, 2026-12-13)
 27. **Next pass**: release plan and retrospective, of the remaining teardown, release plan, release notes and launch, retrospective and one-pager? Recommended: yes.
     Answer: Yes. (Bruce, 2026-12-13)
+
+## Against the influences
+
+A read of the drafts against the books in `lead` › Influences, 2026-12-13, by the claude-code commander (from memory of the books, not a fresh read).
+
+| Influence | Where the skills match | What's missing |
+|---|---|---|
+| Shape Up | Appetite as a budget, the brief as a pitch, rabbit holes, no-gos, small and big batches | The betting table (choosing which shaped briefs to fund), the circuit breaker (work stops at the appetite; no automatic extension), hill charts for in-flight work, cooldown. Detailed PRDs are a deliberate departure: Shape Up leaves tasks to the team. |
+| Inspired, Empowered | Outcome-based roadmap, product owning the why, problems before features | The four risks (value, usability, feasibility, viability) tackled in discovery; product vision and strategy above the roadmap; teams given problems and objectives rather than features. |
+| Continuous Discovery Habits | Research ranks evidence; outcome over output | The opportunity solution tree (outcome, opportunities, solutions, assumption tests); assumption tests as the way conjecture becomes fact; a steady interview habit. |
+| Escaping the Build Trap | Outcome over output, real measures, metrics review, shipping isn't done | The strategy layers (vision, strategic intents, initiatives, options); the product kata (direction, current state, next target, experiment). |
+| Good Strategy Bad Strategy | The brief's problem is close to a diagnosis | The kernel (diagnosis, guiding policy, coherent actions) and the signs of bad strategy (fluff, goals posing as strategy, not facing the challenge). |
+
+## Questions, round 5
+
+Phase 5, asked 2026-12-13. Recommendation first.
+
+28. **Strategy**: add `/product:strategy`, built on Rumelt's kernel (diagnosis, guiding policy, coherent actions), with Cagan's vision and Perri's strategic intents, sitting above the roadmap? Recommended: yes. It's the biggest gap: the roadmap has nothing to answer to.
+29. **Four risks**: add a short risks section to the brief (value, usability, feasibility, viability), with rabbit holes as the feasibility part? Recommended: yes.
+30. **Discovery**: add an opportunity solution tree and assumption tests, folded into `/product:research` rather than a new skill, so conjecture has a way to become fact? Recommended: yes, folded in.
+31. **Betting and the circuit breaker**: add a "bet" to `/product:decision` (which briefs get funded this cycle, and that work stops at the appetite unless re-bet)? Recommended: yes.
+32. **Hill charts**: let status show in-flight work as uphill (still figuring it out) or downhill (executing), in text? Recommended: yes, optional, for the engineering audience.
+33. **Bad strategy signs**: add Rumelt's markers (fluff, goals posing as strategy, not facing the challenge) to `lead` › Refuse or call out? Recommended: yes, as a suggested change for your edit.
