@@ -65,7 +65,7 @@ Goal: a `product` plugin with clear artifacts for product work (brief, PRD, deci
 Done when: the starting set of skills is drafted, Bruce has marked them up, and each produces its artifact in a test run.
 
 - [x] Answer the first round: all as recommended, `docs/product/` as a default users can change (Bruce, 2026-12-13)
-- [ ] Bruce's interview round (`docs/design/product.md` › Interview)
+- [x] Bruce's interview round (2026-12-13) (`docs/design/product.md` › Interview)
 - [ ] Make the `product` plugin and move `product-writing` into it from mx
 - [ ] Draft `/product:lead` and the starting six: brief, PRD, decision record, roadmap, status update, review (`docs/design/product.md` › Proposed artifacts)
 - [ ] Bruce marks up the drafts; test each on a real project

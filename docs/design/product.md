@@ -64,3 +64,23 @@ Phase 5, round 2, asked 2026-12-13. Open questions: answers in Bruce's words bec
 14. **Measuring**: how have you known a launch worked? Which metrics helped, and which turned into theatre?
 15. **Anti-patterns**: what product habits do you want these skills to refuse or call out?
 16. **Influences**: any people, books or teams whose way of working you want this to echo? (product-writing already names Paul Graham, John Carmack and RFC style.)
+
+### Answers (Bruce, 2026-12-13)
+
+8. **What a PM is for**: sharp problem framing, decisive prioritization, clean translation, outcome over output. Most important: a high quality product that fits the customer and business needs. We manage the problem-to-value balance, including communicating what those balances are. Scope and priority come next, once the problem is defined.
+9. **Problem first**: worth solving when validated, recurring user pain intersects directly with a core business outcome. Truth > facts > conjecture > ideas. Trust real data and real feedback. Avoid narrow points of view from limited groups, or at least test them carefully.
+10. **Specs**: clarity at the right altitude, which changes with the company and team topology. Size should match how we build, to a degree, and the problem itself. Too large is more common than too small, so briefs are limited (1–2 pages), with separate research, facts and more detailed requirements. Ideally a deliverable has one brief and a handful of requirement specifications (PRDs).
+11. **Decisions**: decisions in briefs and PRDs can be sections, linking to discussion logs and points of view. The PM ideally decides, but there are many variations, and a responsibility matrix for a project can define how decisions work.
+12. **Roadmaps**: great for explaining where we are, visualizing it, and where we're going. They're discussion tools. They need to be up to date and in a language the stakeholders and builders agree on. Language skew is one of the worst failures of a roadmap, as is staleness.
+13. **Status**: factual, clear, with implications. It eliminates surprises, surfaces risks early, and makes clear what decisions or help are needed. Audiences and what each needs:
+
+    | Audience | What they care about | What they need from the update |
+    |---|---|---|
+    | Leadership and executives | Business outcomes, major timeline shifts, strategic risks | A two-sentence TL;DR, RAG status, launch date confidence, and escalations that need executive air cover |
+    | Engineering and design leads | Scope stability, cross-team dependencies, upcoming priorities | What's locked and what's still in discovery, dependency owners, and clear priority calls when trade-offs come up |
+    | Go-to-market (sales, marketing, support) | Customer-facing changes, launch readiness, enablement dates | A plain-English account of what changes for users, beta and GA dates, and when docs or training will be ready |
+    | Peer PMs | Overlap, shared systems, learnings from experiments | API and platform impacts, experiment results (wins or flops), and lessons that save other teams repeating mistakes |
+
+14. **Measuring**: briefs outline high-level metrics and goals; PRDs help implement them. The best measures are real (signups that use the platform daily and trigger its core feature, not signups). Theatre numbers are easy (signups, weekly sign-ins). We're looking for time-to-value and amount-of-value.
+15. **Anti-patterns**: product owns most of the "why" and the priority trade-offs; engineering owns implementation trade-offs. Product does more than prioritize tickets: it plays a strategy role. Consensus and alignment differ: you can disagree and still commit, especially on reversible decisions. Shipping without measuring is dangerous: you feel successful but have no proof (and when is software done on shipping?).
+16. **Influences**: Shape Up is the go-to. Also *Inspired* (Marty Cagan), *Continuous Discovery Habits* (Teresa Torres), *Escaping the Build Trap* (Melissa Perri), *Good Strategy Bad Strategy* (Richard Rumelt), *Empowered* (Cagan).
