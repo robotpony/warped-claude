@@ -1,0 +1,60 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(~/**)",
+      "Read(//tmp/**)",
+      "Bash(npm run build:*)",
+      "Bash(npm test)",
+      "Bash(cargo build)",
+      "Bash(cargo build --release)",
+      "Bash(cargo test)",
+      "Bash(cargo test --lib)",
+      "Bash(cargo check)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo fix:*)",
+      "Bash(cargo run:*)"
+    ],
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "npx -y ccusage statusline"
+  },
+  "enabledPlugins": {
+    "warped@warped-claude": true,
+    "mx@warped-claude": true,
+    "vault@warped-claude": true,
+    "eat@warped-claude": true,
+    "commander@warped-claude": true,
+    "space-command@space-command": true,
+    "frontend-design@claude-plugins-official": true
+  },
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(swift build:*)",
+      "Bash(swift test:*)",
+      "Bash(xcodegen generate)",
+      "Bash(tools/preview-mocks.sh:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(tools/deploy.sh:*)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    }
+  }
+}

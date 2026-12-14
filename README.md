@@ -1,32 +1,55 @@
 # Warped Claude
 
-My Claude Code setup for technical writing, blogging, and side projects. Commands, skills, and rules I use daily.
+My Claude Code setup for technical writing, blogging, and side projects: commands, skills and a hook, packaged as a plugin marketplace, plus the global rules every session loads.
 
 ## How it's organized
 
 ```
-commands/
-  warped/    Blog writing (warpedvisions.org)
-  mx/        Software engineering (general purpose)
-  vault/     Obsidian vault utilities
-  eat/       Recipe vault helpers
-skills/
-  product-writing/   Product and engineering docs: structure, formatting, anti-patterns
-  blog-writing/      Voice, tone, style for blog posts (+ reference.md for themes/types)
-  commander/         The commander pattern for multi-agent projects (+ commit hook, templates)
-  agent-map/         Copies a map of running sessions to the clipboard
-rules/
-  site-ports.md      One fixed dev-server port per site
-CLAUDE.md            My global rules for every project
+.claude-plugin/marketplace.json   the warped-claude marketplace, listing the plugins below
+plugins/
+  warped/      Blog writing (warpedvisions.org), with the blog-writing skill
+  mx/          Software engineering commands, with the product-writing skill
+  vault/       Obsidian vault utilities
+  eat/         Recipe vault helpers
+  commander/   The commander pattern for multi-agent projects, and the commit hook
+home/
+  CLAUDE.md               my global rules, linked to ~/.claude/CLAUDE.md
+  rules/                  more global rules (site ports), linked to ~/.claude/rules
+  settings.example.json   a starting point for ~/.claude/settings.json
+install.sh     adds the marketplace, installs the plugins, makes the links
+migrate.sh     moves the old repo out of ~/.claude, then runs install.sh
 ```
 
-Commands are invoked as `/namespace:command` in Claude Code. All accept arguments for context (e.g., `/mx:bug the export drops the last row`).
+Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. Skills take the plugin's name as a prefix too: `/warped:blog-writing`, `/mx:product-writing`, `/commander:commander`. Skills also load on their own when a task matches them.
 
-Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project.
+`~/.claude` keeps only Claude Code's own state (settings, history, installed plugins) and the two links into `home/`. Editing the global rules from any session changes them here.
+
+Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project. Its own plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions and maps running sessions with `/agent-map`; install it beside these.
+
+## Setup
+
+You need Claude Code and `jq`.
+
+1. Clone this repo somewhere outside `~/.claude`, say `~/projects/claude/warped-claude`.
+2. Run `./install.sh` to see what it would do, then `./install.sh --apply`.
+
+`install.sh` adds this folder as the `warped-claude` marketplace, installs and enables the five plugins for your user, and links `home/CLAUDE.md` and `home/rules` into `~/.claude`. If a real file is already there, it's replaced only if it matches; otherwise it's moved to `<name>.backup-<time>` and the script says so. Running it again skips what's done. Pass `--github` to add the marketplace from GitHub (robotpony/warped-claude) instead of the folder.
+
+Because the marketplace is a local folder, edits to a plugin here load in the next session. `settings.json` stays per machine; copy what you want from `home/settings.example.json`. `home/CLAUDE.md` is full of my own rules, names and sites, so adapt it before using it yourself.
+
+### Moving from the old layout
+
+This repo used to be cloned straight into `~/.claude`. On a machine still set up that way:
+
+1. Commit and push anything left in `~/.claude`.
+2. Clone this repo somewhere else, as above.
+3. Run `./migrate.sh` to see the plan, then `./migrate.sh --apply`.
+
+`migrate.sh` stops if `~/.claude` has uncommitted or unpushed work. It moves the old repo's tracked files and `.git` into `~/.claude-repo-<date>/`, leaving `settings.json`, `projects/`, `plugins/` and the rest of Claude Code's state where they are, then runs `install.sh --apply`. It ends with the checks to run and how to roll back. If `settings.json` still runs the commit hook from the old path, it says so: remove that entry by hand, since the commander plugin runs the hook now.
 
 ## warped: Blog writing
 
-Commands for drafting and publishing posts on warpedvisions.org. All follow the voice and style rules in `skills/blog-writing/`.
+Commands for drafting and publishing posts on warpedvisions.org. All follow the voice and style rules in the plugin's `blog-writing` skill.
 
 | Command | What it does |
 |---------|-------------|
@@ -80,28 +103,21 @@ Commands for a recipe vault. Recipe voice rules live in the cookbook repo's reci
 
 ## Writing skills
 
-These define the quality standards the commands reference. Skills load on demand: invoked directly (`/blog-writing`), pulled in by a command, or picked up from context.
+These define the quality standards the commands reference. They load on demand: invoked directly (`/warped:blog-writing`), pulled in by a command, or picked up from context.
 
-- **`skills/product-writing/`**: Rules for product briefs, PRDs, analyses, decision docs, RFCs, and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack, and RFC style. Used by `/mx:content-check` and `/mx:research`.
-- **`skills/blog-writing/`**: Voice, tone, style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by warped: commands. `reference.md` in the same directory covers themes and post types.
+- **`blog-writing`** (warped plugin): Voice, tone and style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by the warped commands. `reference.md` beside it covers themes and post types.
+- **`product-writing`** (mx plugin): Rules for product briefs, PRDs, analyses, decision docs, RFCs and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack and RFC style. Used by `/mx:content-check` and `/mx:research`.
 
 The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude/skills/`. `/mx:content-check` looks there first.
 
-## Multi-agent skills and hooks
+## commander: Multi-agent projects
 
-- **`skills/commander/`**: The commander (team lead) pattern. One session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. `/commander` sets a project up with `CLAUDE.md` › Sessions, the common files from `templates/` and the commit hook.
-- **`skills/commander/hooks/check-commit-message.sh`**: PreToolUse hook that refuses a commit crediting Claude. This copy is the source of truth: fix it here, then copy it out to the projects that use it (`CLAUDE.md` › Multi-agent projects says how to find them).
-- **`skills/agent-map/`**: `/agent-map` copies a map of every running session (who it is, what it works on, who it hands work to) to the clipboard for Space Command.
-- **Questions to the clipboard**: the Space Command plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions with the ␣⌘ Questions marker, through its own hooks. Install and enable it on each machine. `settings.json` isn't tracked, because it holds machine-specific paths and permissions.
-- **`rules/site-ports.md`**: One fixed dev-server port per site, so previews don't stop each other. Loaded in every session, like `CLAUDE.md`.
-- **`CLAUDE.md`**: Global rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, commits, and how multi-agent projects run.
+- **`/commander:commander`**: The commander (team lead) pattern. One session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work. It sets a project up with `CLAUDE.md` › Sessions, the common files from its `templates/` and a copy of the commit hook.
+- **The commit hook** (`plugins/commander/hooks/check-commit-message.sh`): refuses a commit whose message credits Claude. The plugin runs it on every Bash call in every project. This copy is the source: fix it here, then copy it out to the projects that keep their own (`home/CLAUDE.md` › Multi-agent projects says how to find them).
 
-## Setup
+## Global rules
 
-Claude Code reads commands, skills and hooks from `~/.claude/`. Don't clone this repo over an existing `~/.claude/`, as that replaces your own settings and history. Instead:
+- **`home/CLAUDE.md`**: rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, commits, and how multi-agent projects run.
+- **`home/rules/site-ports.md`**: one fixed dev-server port per site, so previews don't stop each other.
 
-1. Clone it somewhere else, e.g. `~/src/warped-claude`.
-2. Copy or symlink the folders you want into `~/.claude/` (`commands/warped`, `skills/blog-writing`, and so on).
-3. Treat `CLAUDE.md` as an example to adapt. It's full of my own rules, names and sites.
-
-The vault: and eat: commands expect an Obsidian vault. The warped: and mx: commands work anywhere.
+The vault and eat commands expect an Obsidian vault. The warped and mx commands work anywhere.
