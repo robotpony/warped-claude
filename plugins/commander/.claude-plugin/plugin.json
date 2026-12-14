@@ -1,0 +1,8 @@
+{
+  "name": "commander",
+  "version": "1.0.0",
+  "description": "The commander (team lead) pattern for multi-agent projects: the skill, project templates, and a hook that refuses a commit crediting Claude.",
+  "author": {
+    "name": "Bruce Alderson"
+  }
+}

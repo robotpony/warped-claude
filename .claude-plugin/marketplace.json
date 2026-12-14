@@ -1,0 +1,34 @@
+{
+  "name": "warped-claude",
+  "owner": {
+    "name": "Bruce Alderson"
+  },
+  "description": "Bruce Alderson's Claude Code commands, skills and hooks.",
+  "plugins": [
+    {
+      "name": "warped",
+      "source": "./plugins/warped",
+      "description": "Blog writing for warpedvisions.org: outline, draft, review, pre-publish checklist, banner image prompts and social blurbs, with the blog-writing voice and style skill."
+    },
+    {
+      "name": "mx",
+      "source": "./plugins/mx",
+      "description": "Software engineering commands for side projects (architect, research, feature, bug, finish and more), with the product-writing skill for briefs, RFCs and decision docs."
+    },
+    {
+      "name": "vault",
+      "source": "./plugins/vault",
+      "description": "Obsidian vault utilities: audits a vault's structure against the rules in its README and CLAUDE.md."
+    },
+    {
+      "name": "eat",
+      "source": "./plugins/eat",
+      "description": "Recipe vault helpers: fetch and format a recipe, index the vault by type, and summarize a day's recipes."
+    },
+    {
+      "name": "commander",
+      "source": "./plugins/commander",
+      "description": "The commander (team lead) pattern for multi-agent projects: the skill, project templates, and a hook that refuses a commit crediting Claude."
+    }
+  ]
+}

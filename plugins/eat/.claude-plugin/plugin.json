@@ -1,0 +1,8 @@
+{
+  "name": "eat",
+  "version": "1.0.0",
+  "description": "Recipe vault helpers: fetch and format a recipe, index the vault by type, and summarize a day's recipes.",
+  "author": {
+    "name": "Bruce Alderson"
+  }
+}

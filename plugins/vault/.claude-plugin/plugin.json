@@ -1,0 +1,8 @@
+{
+  "name": "vault",
+  "version": "1.0.0",
+  "description": "Obsidian vault utilities: audits a vault's structure against the rules in its README and CLAUDE.md.",
+  "author": {
+    "name": "Bruce Alderson"
+  }
+}
