@@ -24,7 +24,7 @@ Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. S
 
 `~/.claude` keeps only Claude Code's own state (settings, history, installed plugins) and the two links into `home/`. Editing the global rules from any session changes them here.
 
-Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project. Its own plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions and maps running sessions with `/agent-map`; install it beside these.
+Several pieces hand work to [Space Command](https://space-command.ca), my Mac panel and menu bar app that gathers the tasks, ideas and posts from my project folders and notes into one place. Its Clipboard tab files anything copied with a ␣⌘ marker line under the right project. Its own plugin (`space-command@space-command`, from the space-command-app repo) copies a turn's numbered questions and maps running sessions with `/space-command:agent-map`; install it beside these.
 
 ## Setup
 
