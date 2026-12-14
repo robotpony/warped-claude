@@ -3,7 +3,7 @@
 #
 #   install.sh [--apply] [--github] [--with-space-command]
 #       Adds this folder (or the GitHub repo, with --github) as the
-#       warped-claude plugin marketplace, installs and enables the five
+#       warped-claude plugin marketplace, installs and enables the six
 #       plugins at user scope, and symlinks home/CLAUDE.md and home/rules
 #       into ~/.claude. Refuses if ~/.claude is a git repo.
 #       --with-space-command also adds the Space Command marketplace from
@@ -14,7 +14,7 @@
 #       Merges home/settings.example.json's attribution, permissions.deny and
 #       enabledPlugins into ~/.claude/settings.json, adding only.
 #   install.sh --remove [--apply]
-#       Removes the symlinks, the five plugins and the marketplace.
+#       Removes the symlinks, the six plugins and the marketplace.
 #
 # Dry run by default: prints what it would do and changes nothing. Pass
 # --apply to act. Safe to run again; finished steps are skipped.
@@ -26,7 +26,7 @@ GITHUB_REPO=robotpony/warped-claude
 SC_REPO=robotpony/space-command-app
 SC_MARKETPLACE=space-command
 SC_ID=space-command@space-command
-PLUGINS=(warped mx vault eat commander)
+PLUGINS=(warped mx vault eat commander product)
 LINKS=(CLAUDE.md rules)
 REPO_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"

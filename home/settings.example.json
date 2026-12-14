@@ -31,6 +31,7 @@
     "vault@warped-claude": true,
     "eat@warped-claude": true,
     "commander@warped-claude": true,
+    "product@warped-claude": true,
     "space-command@space-command": true,
     "frontend-design@claude-plugins-official": true
   },

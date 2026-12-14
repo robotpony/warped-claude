@@ -13,7 +13,7 @@
     {
       "name": "mx",
       "source": "./plugins/mx",
-      "description": "Software engineering commands for side projects (architect, research, feature, bug, finish and more), with the product-writing skill for briefs, RFCs and decision docs."
+      "description": "Software engineering commands for side projects: architect, research, feature, bug, finish and more."
     },
     {
       "name": "vault",
@@ -29,6 +29,11 @@
       "name": "commander",
       "source": "./plugins/commander",
       "description": "The commander (team lead) pattern for multi-agent projects: /commander:install sets a project up from templates, /commander:lead runs it, and a hook refuses a commit crediting Claude."
+    },
+    {
+      "name": "product",
+      "source": "./plugins/product",
+      "description": "Product management: briefs, PRDs, decision records, roadmaps, status updates and reviews, with the principles that connect them and the product-writing skill."
     }
   ]
 }

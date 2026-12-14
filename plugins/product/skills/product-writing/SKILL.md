@@ -1,6 +1,6 @@
 ---
 name: product-writing
-description: "Rules for product briefs, PRDs, RFCs, analyses, decision docs, and status updates. Direct voice, RFC 2119 requirement language, ASCII layout sketches (no box-drawing). Load when writing or reviewing product/engineering docs, or when invoked via /product-writing."
+description: "Rules for product briefs, PRDs, RFCs, analyses, decision docs, and status updates. Direct voice, RFC 2119 requirement language, ASCII layout sketches (no box-drawing). Load when writing or reviewing product/engineering docs, or when invoked via /product:product-writing."
 ---
 
 # Product Management Writing Rules

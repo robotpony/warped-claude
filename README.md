@@ -14,7 +14,7 @@ cd ~/projects/claude/warped-claude
 ./install.sh --check                      # confirms it all works
 ```
 
-Clone anywhere outside `~/.claude`. `install.sh` adds this folder as the `warped-claude` marketplace, installs and enables the five plugins for your user, and links `home/CLAUDE.md` and `home/rules` into `~/.claude`. A real file already there is replaced only if it matches; otherwise it's moved to `<name>.backup-<time>` and the script says so. Running it again skips what's done. Every option is a dry run until you add `--apply`.
+Clone anywhere outside `~/.claude`. `install.sh` adds this folder as the `warped-claude` marketplace, installs and enables the six plugins for your user, and links `home/CLAUDE.md` and `home/rules` into `~/.claude`. A real file already there is replaced only if it matches; otherwise it's moved to `<name>.backup-<time>` and the script says so. Running it again skips what's done. Every option is a dry run until you add `--apply`.
 
 - `--with-space-command` also installs the Space Command plugin (see Space Command below). Leave it off if you don't use the app.
 - `--github` adds this marketplace from GitHub instead of the folder. Plugins then load from a cached copy, so a change only reaches them after its version in `plugin.json` goes up and `claude plugin update` runs.
@@ -27,10 +27,11 @@ Clone anywhere outside `~/.claude`. `install.sh` adds this folder as the `warped
 .claude-plugin/marketplace.json   the warped-claude marketplace, listing the plugins below
 plugins/
   warped/      Blog writing (warpedvisions.org), with the blog-writing skill
-  mx/          Software engineering commands, with the product-writing skill
+  mx/          Software engineering commands
   vault/       Obsidian vault utilities
   eat/         Recipe vault helpers
   commander/   The commander pattern for multi-agent projects (install, lead), and the commit hook
+  product/     Product management: briefs, PRDs, decisions, roadmaps, status, review, with the product-writing skill
 home/
   CLAUDE.md               my global rules, linked to ~/.claude/CLAUDE.md
   rules/                  more global rules (site ports), linked to ~/.claude/rules
@@ -38,7 +39,7 @@ home/
 install.sh     sets up, checks, repairs or removes all of this
 ```
 
-Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. Skills take the plugin's name as a prefix too: `/warped:blog-writing`, `/mx:product-writing`, `/commander:lead`. Skills also load on their own when a task matches them.
+Commands run as `/plugin:command`, so `/mx:bug the export drops the last row`. Skills take the plugin's name as a prefix too: `/warped:blog-writing`, `/product:brief`, `/commander:lead`. Skills also load on their own when a task matches them.
 
 `~/.claude` keeps only Claude Code's own state (settings, history, installed plugins) and the two links into `home/`. Editing the global rules from any session changes them here.
 
@@ -59,13 +60,13 @@ The marketplace is this folder, so the plugins load in place from `plugins/`. An
 
 ## Check, settings and repair
 
-- `./install.sh --check` checks that the five plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, and the commit hook refuses a Claude trailer. It exits non-zero if any check fails, and only warns if Space Command is missing.
+- `./install.sh --check` checks that the six plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, and the commit hook refuses a Claude trailer. It exits non-zero if any check fails, and only warns if Space Command is missing.
 - `./install.sh --settings` merges `home/settings.example.json`'s attribution, force-push denies and plugin list into `~/.claude/settings.json`. It only adds: an existing value stays, even where the example differs. The dry run prints the diff; `--apply` backs the file up first, or creates it if it's missing.
 - To repair, run `./install.sh --apply` again. It redoes only what's missing.
 
 ## Remove
 
-`./install.sh --remove --apply` removes the two links (only if they point into this repo), uninstalls the five plugins and removes the marketplace. It leaves `settings.json` and the Space Command plugin alone.
+`./install.sh --remove --apply` removes the two links (only if they point into this repo), uninstalls the six plugins and removes the marketplace. It leaves `settings.json` and the Space Command plugin alone.
 
 ## warped: Blog writing
 
@@ -126,7 +127,7 @@ Commands for a recipe vault. Recipe voice rules live in the cookbook repo's reci
 These define the quality standards the commands reference. They load on demand: invoked directly (`/warped:blog-writing`), pulled in by a command, or picked up from context.
 
 - **`blog-writing`** (warped plugin): Voice, tone and style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by the warped commands. `reference.md` beside it covers themes and post types.
-- **`product-writing`** (mx plugin): Rules for product briefs, PRDs, analyses, decision docs, RFCs and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack and RFC style. Used by `/mx:content-check` and `/mx:research`.
+- **`product-writing`** (product plugin): Rules for product briefs, PRDs, analyses, decision docs, RFCs and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack and RFC style. Used by `/mx:content-check` and `/mx:research`.
 
 The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude/skills/`. `/mx:content-check` looks there first.
 

@@ -1,7 +1,7 @@
 {
   "name": "mx",
   "version": "1.0.0",
-  "description": "Software engineering commands for side projects (architect, research, feature, bug, finish and more), with the product-writing skill for briefs, RFCs and decision docs.",
+  "description": "Software engineering commands for side projects: architect, research, feature, bug, finish and more.",
   "author": {
     "name": "Bruce Alderson"
   },

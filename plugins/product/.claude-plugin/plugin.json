@@ -1,0 +1,9 @@
+{
+  "name": "product",
+  "version": "1.0.0",
+  "description": "Product management: briefs, PRDs, decision records, roadmaps, status updates and reviews, with the principles that connect them and the product-writing skill.",
+  "author": {
+    "name": "Bruce Alderson"
+  },
+  "license": "MIT"
+}

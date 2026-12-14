@@ -16,8 +16,8 @@ Parse `$ARGUMENTS` for:
 
 ## Rulesets
 
-Load the matching skill, from the project's `.claude/skills/` first, then the installed plugin skill (`product-writing` from the mx plugin, `blog-writing` from the warped plugin), then `~/.claude/skills/`:
-- `product` → `product-writing/SKILL.md` (`mx:product-writing`)
+Load the matching skill, from the project's `.claude/skills/` first, then the installed plugin skill (`product-writing` from the product plugin, `blog-writing` from the warped plugin), then `~/.claude/skills/`:
+- `product` → `product-writing/SKILL.md` (`product:product-writing`)
 - `blog` → `blog-writing/SKILL.md` (`warped:blog-writing`, plus `blog-writing/reference.md` for context only)
 - `recipe` → `recipe-writing/SKILL.md` (kept in the cookbook repo, `.claude/skills/`)
 
