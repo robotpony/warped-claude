@@ -37,9 +37,30 @@ Grouped by where they fall in the work. Each would be one skill: a short how-to,
 Phase 5, asked 2026-12-13. Recommendation first.
 
 1. **Plugin**: a new `product` plugin (`/product:prd`, `/product:brief`), with `product-writing` moving into it from mx? Recommended: yes. mx keeps the engineering commands and points to it.
+   Answer: Yes. (Bruce, 2026-12-13)
 2. **Starting set**: which artifacts first? Recommended: problem brief, PRD, decision record, roadmap, status update, and review. Then the rest in a second pass.
+   Answer: Yes. (Bruce, 2026-12-13)
 3. **Shape**: one skill per artifact, each with a template and a done-check, plus one core skill (`/product:lead`?) holding your principles and how the artifacts connect? Recommended: yes. Plugin skills are slash commands anyway, so there's no need for separate command files.
+   Answer: Yes. (Bruce, 2026-12-13)
 4. **Your take**: draft each artifact from product-writing and the old prd-writer, then you mark it up? Or a short interview first, on what you've seen work and fail in your roles? Recommended: a short interview round on principles first (one batch of questions), then drafts you mark up.
+   Answer: Yes, interview first. (Bruce, 2026-12-13)
 5. **The old material**: reuse prd-writer's phases, rubric and MVP options, and prd:review's seven points, with anything company-specific stripped out? Recommended: yes, as the starting point for the PRD and review skills. Leave out the `pdm:` vault rituals, ClickUp and Notion.
+   Answer: Yes. (Bruce, 2026-12-13)
 6. **Where artifacts live in a project**: `docs/product/` (one file per brief, PRD, decision), with the commander's `PLAN.md` pointing to them? Recommended: yes. Decisions stay where the commander rules put them, and the decision record is the long form when one needs it.
+   Answer: Yes, as the default; a user can choose another folder. (Bruce, 2026-12-13)
 7. **Connectors**: should any skill read from tools (Linear, GitHub issues, Google Docs, Notion), or stay with files and pasted text? Recommended: files and pasted text first, with connectors as optional later.
+   Answer: Yes. (Bruce, 2026-12-13)
+
+## Interview: Bruce's take
+
+Phase 5, round 2, asked 2026-12-13. Open questions: answers in Bruce's words become `/product:lead`'s principles, and shape each template.
+
+8. **What a PM is for**: in the roles you've had, what did the job actually come down to when it went well? What's the one thing a PM owns that nobody else does?
+9. **Problem first**: how do you know a problem is worth solving? What evidence have you trusted, and what have you learned to distrust?
+10. **Specs**: what made a PRD or spec useful to the people building it, and what made one get ignored? How long is too long?
+11. **Decisions**: how should decisions get made and recorded? Who decides, and what happens when people disagree?
+12. **Roadmaps**: what has a roadmap been good for in your roles, and where has it done harm? Dates, outcomes, themes?
+13. **Status and stakeholders**: what does a good status update do? Who reads it, and what do they need from it?
+14. **Measuring**: how have you known a launch worked? Which metrics helped, and which turned into theatre?
+15. **Anti-patterns**: what product habits do you want these skills to refuse or call out?
+16. **Influences**: any people, books or teams whose way of working you want this to echo? (product-writing already names Paul Graham, John Carmack and RFC style.)
