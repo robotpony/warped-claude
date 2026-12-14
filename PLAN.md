@@ -44,8 +44,8 @@ Goal: this machine and the other one run from the plugins, and `~/.claude` is no
 Done when: both machines list the plugins as enabled, and `~/.claude` has no `.git`.
 
 - [x] Cut over this machine with `migrate.sh --apply` (2026-12-13; old repo in `~/.claude-repo-2026-12-13/`) (`docs/design/layout.md` › Cut-over)
-- [ ] Cut over the other machine with `migrate.sh`, from a clone of the `plugins` branch
-- [ ] Merge `plugins` into `main` once no machine has the old layout (a pull in an old `~/.claude` would move its commands away) (`docs/design/layout.md` › Cut-over)
+- [x] Cut over the other machine (Bruce, 2026-12-13: `--check` passed)
+- [x] Merge `plugins` into `main` (2026-12-13, with main's Space Command README section folded in) (`docs/design/layout.md` › Cut-over)
 
 ## Phase 4 · Smoother setup
 

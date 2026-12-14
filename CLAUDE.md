@@ -2,7 +2,7 @@
 
 Bruce's Claude Code commands, skills and hooks, packaged as a plugin marketplace, plus the global rules (`CLAUDE.md`, `rules/`) that a plugin can't carry. It replaces the git repo that sat on top of `~/.claude` (Bruce, 2026-12-13).
 
-Until the move is done, the live copy is still `~/.claude` (robotpony/warped-claude). This folder is where the new layout is staged (`PLAN.md`).
+Both machines run from it as of 2026-12-13: `install.sh` installs the plugins from this folder and links `home/` into `~/.claude`.
 
 ## Sessions
 
@@ -10,7 +10,7 @@ From 2026-12-13 (Bruce), the **claude-code commander** session runs the work: it
 
 How agents run:
 
-- **Checkout: shared, on the `plugins` branch until the cut-over**, then `main` (`docs/design/layout.md` › Branch). Agents commit only the files they name (› Source control).
+- **Checkout: shared, on `main`.** Agents commit only the files they name (› Source control).
 - **Working state lives here**: goal, Path and phases in `PLAN.md`, the short list in `TODO.md`, decisions and open questions in `docs/design/`. Memory holds only how to work with Bruce.
 - **Blocked on a decision**, an agent stops and reports a numbered question with a recommendation. It takes a default only on a mechanical choice that's easy to undo, and names it.
 - **They commit and push** their own finished work, then report to the commander.
@@ -27,7 +27,7 @@ The lanes, each with the files it owns:
 
 ## Source control
 
-- **Commit and push when a task is done**, without asking first: to `plugins` until the cut-over, then directly on `main`.
+- **Commit and push when a task is done**, directly on `main`, without asking first.
 - **Commit only the files the task touched, by naming them**: `git commit <files> -m …`. Never `git add -A`.
 - **A descriptive message**: what changed and why, who asked (Bruce via the commander, date).
 - **Never force-push, amend pushed commits, or rewrite history.**
