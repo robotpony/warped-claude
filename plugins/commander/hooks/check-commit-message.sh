@@ -43,6 +43,7 @@ OLDIFS=$IFS
 IFS='
 '
 for f in $FILES; do
+    # shellcheck disable=SC2088  # matches a literal "~/" in the command text
     case "$f" in "~/"*) f="$HOME/${f#\~/}" ;; esac
     for base in "" "$CWD" $DIRS; do
         case "$f" in
