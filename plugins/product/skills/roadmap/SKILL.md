@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: Write or refresh a product roadmap as now, next and later by outcome, built on the project's briefs, with a language check for terms stakeholders and builders might read differently and a refresh-by date. A discussion tool, not a delivery promise. Use when invoked via /product:roadmap, or when asked to "make a roadmap", "update the roadmap", "where are we going with…", or show the plan to stakeholders.
+description: Write or refresh a product roadmap as now, next and later by outcome, built on the project's briefs and linked to its strategic intents, with a language check for terms stakeholders and builders might read differently and a refresh-by date. A discussion tool, not a delivery promise. Use when invoked via /product:roadmap, or when asked to "make a roadmap", "update the roadmap", "where are we going with…", or show the plan to stakeholders.
 ---
 
 # Roadmap
@@ -9,9 +9,9 @@ Where we are, where we're going, and why, on one page. A roadmap is a discussion
 
 ## Steps
 
-1. **Find the folder**: the `Product docs:` line in the project's `CLAUDE.md`, or `docs/product/` (`/product:lead` › Where artifacts live). Read the existing `roadmap.md`, the briefs, and in a commander-run project `PLAN.md`'s goal and Path. The roadmap is built on the briefs; it doesn't restate `PLAN.md`'s build order.
+1. **Find the folder**: the `Product docs:` line in the project's `CLAUDE.md`, or `docs/product/` (`/product:lead` › Where artifacts live). Read the existing `roadmap.md`, `strategy.md`, the briefs, and in a commander-run project `PLAN.md`'s goal and Path. The roadmap is built on the briefs; it doesn't restate `PLAN.md`'s build order.
 2. **If refreshing**, start with what changed since the last date: what shipped, what moved, what dropped. Say so at the top.
-3. **Sort by outcome**, not feature: each item is the change for users or the business, with the brief it comes from.
+3. **Sort by outcome**, not feature: each item is the change for users or the business, with the brief it comes from and the strategic intent it serves (from `strategy.md`). An item that serves no intent is a question for the user: drop it, or the strategy is missing something. No strategy yet: say so, and offer `/product:strategy`.
    - **Now**: being built; scope is set.
    - **Next**: shaped or being shaped; likely after now.
    - **Later**: problems we expect to take on; not shaped.
@@ -21,7 +21,7 @@ Where we are, where we're going, and why, on one page. A roadmap is a discussion
 
 ## Done when
 
-1. Items are outcomes, each linked to its brief (or marked "no brief yet").
+1. Items are outcomes, each linked to its brief (or marked "no brief yet") and to the strategic intent it serves (or the roadmap says there's no strategy yet).
 2. Now, next and later are distinct, with confidence falling from now to later.
 3. Dates appear only where committed, with how firm they are.
 4. The language check lists each term both audiences might misread, with its definition.

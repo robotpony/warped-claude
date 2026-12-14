@@ -111,12 +111,13 @@ Skills for product work, each producing one artifact with a template and a "Done
 | Skill | What it does |
 |-------|-------------|
 | `/product:lead` | The principles, how the artifacts connect, where they live, and how they fit the commander's files. |
-| `/product:brief` | A brief for one deliverable, about two pages: problem, evidence, why now, appetite, solution outline, rabbit holes, no-gos, goals. |
+| `/product:strategy` | The product strategy: vision, Rumelt's kernel (diagnosis, guiding policy, coherent actions) and the strategic intents the roadmap and briefs trace to. |
+| `/product:brief` | A brief for one deliverable, about two pages: problem, evidence, why now, appetite, solution outline, the four risks, rabbit holes, no-gos, goals. |
 | `/product:prd` | Requirements for one part of a brief: research, MVP options, RFC 2119 requirements, phases, measures. |
-| `/product:decision` | A decision record, and an optional responsibility matrix for who decides what. |
-| `/product:roadmap` | Now, next and later by outcome, with a language check, refreshed each sprint or status cycle. |
-| `/product:status` | A status update: TL;DR and RAG first, what changed since the last one, then a section per audience. |
-| `/product:research` | A research summary: findings ranked truth, fact, conjecture or idea, with quotes and sources, ready for a brief. |
+| `/product:decision` | A decision record, a bet on which briefs get funded this cycle (with the circuit breaker), and an optional responsibility matrix for who decides what. |
+| `/product:roadmap` | Now, next and later by outcome, each item linked to a strategic intent, with a language check, refreshed each sprint or status cycle. |
+| `/product:status` | A status update: TL;DR and RAG first, what changed since the last one, then a section per audience, with an optional hill chart for engineering. |
+| `/product:research` | A research summary: findings ranked truth, fact, conjecture or idea, with quotes and sources, ready for a brief; optionally an opportunity solution tree and assumption tests when exploring. |
 | `/product:metrics` | A metrics review after launch: measures against actuals, real value apart from theatre numbers, and keep, change or drop. |
 | `/product:release` | A release plan: what ships, gates and sign-off, risks, rollout, rollback, comms, and the metrics check date. |
 | `/product:retro` | A short retrospective: keep, change and drop, grounded in the period's facts, each change with an owner. |
@@ -124,7 +125,7 @@ Skills for product work, each producing one artifact with a template and a "Done
 
 ### Typical flow
 
-`/product:research` > `/product:brief` > `/product:prd` for each part > `/product:review` > revise > build > `/product:release` > ship > `/product:metrics` > `/product:retro`. `/product:decision` as calls get made; `/product:roadmap` and `/product:status` on top.
+`/product:strategy` > `/product:research` > `/product:brief` > `/product:prd` for each part > `/product:review` > revise > build > `/product:release` > ship > `/product:metrics` > `/product:retro`. `/product:decision` as calls get made, and for each cycle's bet; `/product:roadmap` under the strategy and `/product:status` on top.
 
 ## vault: Obsidian vault utilities
 

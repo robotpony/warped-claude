@@ -2,7 +2,7 @@
 
 Cadence: <per sprint / per status cycle>. Updated <YYYY-MM-DD>. Refresh by <YYYY-MM-DD>, the end of this <sprint / cycle>.
 
-<One or two sentences: the goal these outcomes serve.>
+<One or two sentences: the goal these outcomes serve.> Strategy: <link to strategy.md>.
 
 **Since last time**: <what shipped, moved or dropped; leave out on the first version>.
 
@@ -10,19 +10,19 @@ Cadence: <per sprint / per status cycle>. Updated <YYYY-MM-DD>. Refresh by <YYYY
 
 Being built; scope is set.
 
-1. **<Outcome>**: <what changes for users or the business>. Brief: <link>. <Date, and how firm, if committed.>
+1. **<Outcome>**: <what changes for users or the business>. Intent: <strategic intent>. Brief: <link>. <Date, and how firm, if committed.>
 
 ## Next
 
 Shaped or being shaped.
 
-1. **<Outcome>**: <what changes>. Brief: <link, or "no brief yet">.
+1. **<Outcome>**: <what changes>. Intent: <strategic intent>. Brief: <link, or "no brief yet">.
 
 ## Later
 
 Problems we expect to take on; not shaped.
 
-1. **<Outcome>**: <the problem, in a line>.
+1. **<Outcome>**: <the problem, in a line>. Intent: <strategic intent>.
 
 ## Language check
 
