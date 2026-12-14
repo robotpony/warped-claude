@@ -27,7 +27,7 @@
 
 # Bet: <cycle> (bets/<cycle>.md)
 
-Placed by <who>, <YYYY-MM-DD>. Cycle: <from> to <to>.
+Placed by <who>, <YYYY-MM-DD>. Cycle: <from> to <to>. Cooldown: <from> to <to>.
 
 | Brief | Appetite | Bet by |
 |---|---|---|

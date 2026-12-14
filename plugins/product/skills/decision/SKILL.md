@@ -22,7 +22,7 @@ One decision: what was decided, why, by whom, and how hard it is to undo. Follow
 
 ## Bet
 
-A bet decides which shaped briefs get funded this cycle (Shape Up's betting table). Save it as `bets/<cycle>.md` at the top of the folder, from the bet part of `template.md`. For each brief bet on: its appetite and who placed the bet. The **circuit breaker** holds: work stops when it reaches its appetite unless someone bets on it again. There's no automatic extension. Briefs not bet on aren't queued: there's no backlog. They go back to be reshaped or are dropped, and can be pitched again in a later cycle. Each brief that's bet on links to the bet.
+A bet decides which shaped briefs get funded this cycle (Shape Up's betting table). Save it as `bets/<cycle>.md` at the top of the folder, from the bet part of `template.md`. It gives the dates of the cycle and of the cooldown after it. For each brief bet on: its appetite and who placed the bet. The **circuit breaker** holds: work stops when it reaches its appetite unless someone bets on it again. There's no automatic extension. Briefs not bet on aren't queued: there's no backlog. They go back to be reshaped or are dropped, and can be pitched again in a later cycle. Each brief that's bet on links to the bet.
 
 ## Responsibility matrix
 

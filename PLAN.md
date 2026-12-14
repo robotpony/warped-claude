@@ -73,7 +73,7 @@ Done when: the starting set of skills is drafted, Bruce has marked them up, and 
 - [x] Second pass: research summary and metrics review
 - [x] Round 4: brief size scored down past two pages, status offers a roadmap refresh, third pass with release plan and retrospective (`docs/design/product.md` › Questions, round 4)
 - [x] Rounds 5 and 6: strategy skill, four risks in the brief, opportunity tree and assumption tests in research, bets and the circuit breaker in decision, hill charts in status (`docs/design/product.md` › Questions, rounds 5 and 6)
-- [ ] Round 7: the roadmap's Now is the current bet when bets are in use; cycle and cooldown dates in the bet record (`docs/design/product.md` › Questions, round 7)
+- [x] Round 7: the roadmap's Now is the current bet when bets are in use; cycle and cooldown dates in the bet record (`docs/design/product.md` › Questions, round 7)
 
 ## Future
 
