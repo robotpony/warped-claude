@@ -73,7 +73,9 @@ Done when: the starting set of skills is drafted, Bruce has marked them up, and 
 - [x] Second pass: research summary and metrics review
 - [x] Round 4: brief size scored down past two pages, status offers a roadmap refresh, third pass with release plan and retrospective (`docs/design/product.md` › Questions, round 4)
 - [x] Rounds 5 and 6: strategy skill, four risks in the brief, opportunity tree and assumption tests in research, bets and the circuit breaker in decision, hill charts in status (`docs/design/product.md` › Questions, rounds 5 and 6)
+- [ ] Round 7: the roadmap's Now is the current bet when bets are in use; cycle and cooldown dates in the bet record (`docs/design/product.md` › Questions, round 7)
 
 ## Future
 
+- Perri's product kata (direction, current state, next target, experiment) as a product skill; left out for now, since metrics and assumption tests cover most of it (Bruce, 2026-12-13; `docs/design/product.md` › Questions, round 7)
 - Copy the commit hook source out to the 17 project copies; Bruce thinks the other machine did it (`TODO.md`)

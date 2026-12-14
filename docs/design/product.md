@@ -214,7 +214,12 @@ Phase 5, asked 2026-12-13, from the round 4 drafts. Recommendation first.
 Phase 5, asked 2026-12-13, from the round 5 and 6 drafts. Recommendation first.
 
 39. **Bad strategy**: review blocks a strategy showing bad-strategy signs, rather than scoring it down? Recommended: block; a strategy that skips the diagnosis gives the roadmap nothing to answer to.
+    Answer: Yes. (Bruce, 2026-12-13)
 40. **Roadmap items with no intent**: should-fix, not blocking? Recommended: should-fix; often it's the strategy that's missing something.
+    Answer: Yes. (Bruce, 2026-12-13)
 41. **Bets and the roadmap**: when bets are in use, the roadmap's Now is exactly the current bet? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 42. **Cooldown**: a line in the bet record for cycle and cooldown dates, nothing more? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-13)
 43. **Product kata**: leave it out for now, since metrics and assumption tests cover most of it? Recommended: yes.
+    Answer: Yes, left out for now, with a line in `PLAN.md` › Future. (Bruce, 2026-12-13)
