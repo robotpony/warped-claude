@@ -204,3 +204,17 @@ Phase 5, asked 2026-12-13, from the round 4 drafts. Recommendation first.
 
 12. › Refuse or call out: add "Bad strategy: fluff in place of a diagnosis, goals posing as strategy, or a plan that doesn't face the hard part of the problem (Rumelt)."
 13. Opening paragraph and › How the artifacts connect: add `/product:strategy` above the roadmap ("Strategy: diagnosis, guiding policy, coherent actions; the roadmap answers to it"), and "what we're betting on and why (strategy)" to the "Pick the artifact" sentence.
+14. › Where artifacts live: add `strategy.md` (vision, kernel, strategic intents; one per product) and `bets/<cycle>.md` (which briefs are funded this cycle) under `docs/product/`.
+15. › Decisions: add "Bets fund shaped briefs one cycle at a time (Shape Up). Work stops at its appetite unless it's bet on again, and briefs not bet on go back to be reshaped or dropped: there's no backlog."
+16. › Problem first: add "Conjecture becomes fact by testing it. Name the assumption, run the cheapest test that could move its rank, and record the result (`/product:research` › Exploring)."
+17. › How the artifacts connect: under Brief, add "Risks: value, usability, feasibility, viability (Cagan); rabbit holes are the feasibility detail".
+
+## Questions, round 7
+
+Phase 5, asked 2026-12-13, from the round 5 and 6 drafts. Recommendation first.
+
+39. **Bad strategy**: review blocks a strategy showing bad-strategy signs, rather than scoring it down? Recommended: block; a strategy that skips the diagnosis gives the roadmap nothing to answer to.
+40. **Roadmap items with no intent**: should-fix, not blocking? Recommended: should-fix; often it's the strategy that's missing something.
+41. **Bets and the roadmap**: when bets are in use, the roadmap's Now is exactly the current bet? Recommended: yes.
+42. **Cooldown**: a line in the bet record for cycle and cooldown dates, nothing more? Recommended: yes.
+43. **Product kata**: leave it out for now, since metrics and assumption tests cover most of it? Recommended: yes.
