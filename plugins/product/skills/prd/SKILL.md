@@ -51,7 +51,7 @@ End with a recommendation and why; the user picks. Then expand the pick into fiv
 
 ## About five pages
 
-A soft limit: about 2,500 words, tables and sketches aside. Past it, or when it covers more than one part or runs past what one team builds in a cycle, suggest a split: which requirements group together, what each part needs from the others, and the order to build them. The user decides; a longer PRD they keep is allowed.
+A soft limit: about 2,500 words, tables and sketches aside. Past it, or when it covers more than one part or runs past what one team builds in a cycle, suggest a split: which requirements group together, what each part needs from the others, and the order to build them. The user decides; a longer PRD they keep is allowed. Review scores it down by how far over, but never blocks it for size.
 
 ## Done when
 

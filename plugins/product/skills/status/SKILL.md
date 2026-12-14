@@ -21,6 +21,7 @@ Factual, clear, with implications. A good update eliminates surprises, surfaces 
 7. **Write a section for each audience asked for**, from the table. Lead each with implications, not activity.
 8. **Risks and asks come early.** A risk known now goes in now, with its owner. Each ask names who and by when.
 9. **Save** to `status/<YYYY-MM-DD>-<audience>.md` in the folder, one file per audience, and give the text in the reply, ready to paste.
+10. **Check the roadmap.** If `roadmap.md` has a refresh-by date that has passed, end the reply with a one-line offer to refresh it with `/product:roadmap`. Only offer; never edit the roadmap from here.
 
 ## Audiences
 

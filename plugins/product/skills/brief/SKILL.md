@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Write a product brief (a Shape Up style pitch) for one deliverable, at most two pages, covering the problem, who has it and the evidence, why now, appetite, a solution outline, rabbit holes, no-gos, goals and measures, open questions, and links to research and PRDs. Use when invoked via /product:brief, or when asked to "write a brief for…", "pitch this idea", "frame this problem", or start a new feature or project from an idea.
+description: Write a product brief (a Shape Up style pitch) for one deliverable, about two pages, covering the problem, who has it and the evidence, why now, appetite, a solution outline, rabbit holes, no-gos, goals and measures, open questions, and links to research and PRDs. Use when invoked via /product:brief, or when asked to "write a brief for…", "pitch this idea", "frame this problem", or start a new feature or project from an idea.
 ---
 
 # Product brief
@@ -18,9 +18,9 @@ The first page of any deliverable: whether it's worth doing, and in what shape. 
 7. **Set goals and measures**: what changes for users and the business, measured as time-to-value or amount-of-value. Say when the measures get checked after launch; `/product:metrics` does that check.
 8. **Draft**, then check against › Done when. Ask the user the open questions as numbered questions, each with a recommendation.
 
-## Two pages, no more
+## About two pages
 
-About 1,000 words, links and tables of links aside. When a draft goes past that, don't trim it into a wall of shorthand: move detail out. Research goes in `research/`, requirements go in PRDs, long decisions go in decision records. If it still doesn't fit, the deliverable is probably two; suggest how to split it and ask.
+The target is two pages, about 1,000 words, links and tables of links aside. Some problems need slightly more: going a little over is fine when the problem needs it, and the brief says why in a line under its summary. Well past it (three pages or more), don't trim it into a wall of shorthand: move detail out. Research goes in `research/`, requirements go in PRDs, long decisions go in decision records. If it still doesn't fit, the deliverable is probably two; suggest how to split it and ask. Review scores a brief down the further it runs past two pages, but never blocks it for size.
 
 ## Done when
 
@@ -33,4 +33,4 @@ About 1,000 words, links and tables of links aside. When a draft goes past that,
 7. Decisions are sections that link to their discussion, each stamped with who and when.
 8. Open questions are numbered, each with a recommendation.
 9. It links to its research and PRDs (or says none exist yet).
-10. It's two pages or less.
+10. It's about two pages; if it runs over, it says why in a line.
