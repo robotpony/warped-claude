@@ -1,0 +1,41 @@
+---
+name: status
+description: Write a status update that's factual, clear and states its implications, with a two-sentence TL;DR and RAG status first, then sections for each audience that needs one (leadership, engineering and design leads, go-to-market, peer PMs), with risks surfaced early and the decisions or help needed. Asks who it's for. Use when invoked via /product:status, or when asked for a "status update for leadership", "weekly update", "progress report", "where are we on…", or an update for sales, support or another team.
+---
+
+# Status update
+
+Factual, clear, with implications. A good update eliminates surprises, surfaces risks early, and makes clear what decisions or help are needed. Follow `/product:lead` and `product-writing`. The template is `template.md` beside this file.
+
+## Steps
+
+1. **Ask who it's for**, unless the request says: one audience or several, from the table below. Ask the period it covers if it isn't obvious.
+2. **Gather the facts** from files, not memory: the briefs' goals and measures, the roadmap, and in a commander-run project `PLAN.md`, `TODO.md`, `BUGS.md`, the changelog and `git log` for the period. Use what the user pastes. Mark anything you couldn't confirm.
+3. **Set the RAG status** against the goal and date:
+   - **Green**: on track for the goal and date.
+   - **Amber**: at risk; a named risk or decision could move the goal or date.
+   - **Red**: off track; the goal or date will move without action.
+4. **Write the TL;DR**: two sentences, where we stand and what it means. Then the RAG with a line why.
+5. **Write a section for each audience asked for**, from the table. Lead each with implications, not activity.
+6. **Risks and asks come early.** A risk known now goes in now, with its owner. Each ask names who and by when.
+7. **Save** to `status/<YYYY-MM-DD>-<audience>.md` in the folder (`/product:lead` › Where artifacts live), and give the text in the reply, ready to paste.
+
+## Audiences
+
+| Audience | What they care about | What they need from the update |
+|---|---|---|
+| Leadership and executives | Business outcomes, major timeline shifts, strategic risks | A two-sentence TL;DR, RAG status, launch date confidence, and escalations that need executive air cover |
+| Engineering and design leads | Scope stability, cross-team dependencies, upcoming priorities | What's locked and what's still in discovery, dependency owners, and clear priority calls when trade-offs come up |
+| Go-to-market (sales, marketing, support) | Customer-facing changes, launch readiness, enablement dates | A plain-English account of what changes for users, beta and GA dates, and when docs or training will be ready |
+| Peer PMs | Overlap, shared systems, learnings from experiments | API and platform impacts, experiment results (wins or flops), and lessons that save other teams repeating mistakes |
+
+## Done when
+
+1. It opens with a two-sentence TL;DR and a RAG status with its reason.
+2. Each section serves a named audience with what the table says they need.
+3. Every claim is a fact from a source, or marked unconfirmed.
+4. Implications are stated, not left to the reader.
+5. Risks appear as soon as they're known, each with an owner.
+6. Decisions or help needed name who and by when, or it says none are needed.
+7. Nothing in it would surprise a reader who read the last update.
+8. It fits on a page per audience.

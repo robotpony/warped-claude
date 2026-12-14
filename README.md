@@ -104,6 +104,24 @@ Lightweight development commands for side projects. Not domain-specific.
 | | `/mx:weekly-changelog` | Summarizes the project's changelog for a given week. |
 | Docs | `/mx:content-check` | Audits Markdown docs against the writing rules and reports a punch list. |
 
+## product: Product management
+
+Skills for product work, each producing one artifact with a template and a "Done when" check. They follow the principles in `/product:lead` and the voice in `product-writing`. Artifacts go in `docs/product/` by default; a `Product docs:` line in the project's `CLAUDE.md` names another folder.
+
+| Skill | What it does |
+|-------|-------------|
+| `/product:lead` | The principles, how the artifacts connect, where they live, and how they fit the commander's files. |
+| `/product:brief` | A brief for one deliverable, at most two pages: problem, evidence, why now, appetite, solution outline, rabbit holes, no-gos, goals. |
+| `/product:prd` | Requirements for one part of a brief: research, MVP options, RFC 2119 requirements, phases, measures. |
+| `/product:decision` | A decision record, and an optional responsibility matrix for who decides what. |
+| `/product:roadmap` | Now, next and later by outcome, with a language check and a refresh-by date. |
+| `/product:status` | A status update: TL;DR and RAG first, then a section per audience. |
+| `/product:review` | Reviews any of the above against its own check and the writing rules: a verdict, ranked issues, and changes since the last pass. |
+
+### Typical flow
+
+`/product:brief` > `/product:prd` for each part > `/product:review` > revise. `/product:decision` as calls get made; `/product:roadmap` and `/product:status` on top.
+
 ## vault: Obsidian vault utilities
 
 Commands for maintaining Obsidian vaults. These assume Claude is run from the vault root and read structure rules from the vault's README.md and CLAUDE.md files.
@@ -127,7 +145,7 @@ Commands for a recipe vault. Recipe voice rules live in the cookbook repo's reci
 These define the quality standards the commands reference. They load on demand: invoked directly (`/warped:blog-writing`), pulled in by a command, or picked up from context.
 
 - **`blog-writing`** (warped plugin): Voice, tone and style rules for the blog. Canadian English, minimal em-dashes, no corporate jargon. Used by the warped commands. `reference.md` beside it covers themes and post types.
-- **`product-writing`** (product plugin): Rules for product briefs, PRDs, analyses, decision docs, RFCs and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack and RFC style. Used by `/mx:content-check` and `/mx:research`.
+- **`product-writing`** (product plugin): Rules for product briefs, PRDs, analyses, decision docs, RFCs and status updates, with anti-patterns and a review checklist. Influenced by Paul Graham, John Carmack and RFC style. Used by the product skills, `/mx:content-check` and `/mx:research`.
 
 The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude/skills/`. `/mx:content-check` looks there first.
 
