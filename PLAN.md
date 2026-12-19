@@ -78,5 +78,6 @@ Done when: the starting set of skills is drafted, Bruce has marked them up, and 
 
 ## Future
 
+- Offer Space Command's `PROJECT.md` starter from `/commander:install`, and let its milestones replace Path, once that format settles (Bruce, 2026-12-19; `docs/design/project-file.md`)
 - Perri's product kata (direction, current state, next target, experiment) as a product skill; left out for now, since metrics and assumption tests cover most of it (Bruce, 2026-12-13; `docs/design/product.md` › Questions, round 7)
 - Copy the commit hook source out to the 17 project copies; Bruce thinks the other machine did it (`TODO.md`)
