@@ -8,6 +8,16 @@
             "type": "command",
             "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/check-commit-message.sh\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "perl \"${CLAUDE_PLUGIN_ROOT}/hooks/check-commit-scope.pl\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "perl \"${CLAUDE_PLUGIN_ROOT}/hooks/check-screen-apps.pl\"",
+            "timeout": 10
           }
         ]
       }

@@ -82,7 +82,7 @@ Goals are the user's. The commander drafts them, the user decides, and they're s
 - **In a shared checkout, others' half-done work is not yours.** A build or test failure in files you don't own is reported, never fixed: it's probably another agent mid-edit. Long-running scripts that write shared output (builds into one folder, deploys) take a lock file, so a second run waits instead of colliding.
 - **Blocked on a decision**: an agent stops on a design, scope or user-visible choice and reports it as a numbered question with a recommendation. It takes a default only on a mechanical choice that's easy to undo, and names that default in its report.
 - **The user's yes to the commander covers releases and deploys**: the commander runs them, or has the lane that owns them run them, with no second ask.
-- **Anything that takes the screen** (launching the app, windows, synthetic clicks or keys) only when the user asks: say what it does and how long, run it in one batch, hand the screen back. Offscreen snapshots need no ask. Opening a ready mock or preview in Chrome for them counts as asked (› Showing work for review).
+- **Anything that takes the screen** (launching the app, windows, synthetic clicks or keys) only when the user asks: say what it does and how long, run it in one batch, hand the screen back. The plugin's hook prompts them before the common ones (› Hooks). Offscreen snapshots need no ask. Opening a ready mock or preview in Chrome for them counts as asked (› Showing work for review).
 - **Tracking lines need no relay.** Any agent may add its own one-line item to `PLAN.md` › Future, pointing to where its detail lives. Moving an item into a phase, ticking another lane's item and changing decisions stay with the commander.
 - **A change in `git status` you didn't make belongs to another agent or to the user.** Leave it.
 
@@ -94,7 +94,7 @@ When no agent is running and no question waits on the user, the commander propos
 
 Questions to the user go in **rounds**: one batch about one area or one phase, about three to eight questions, each with a recommendation first.
 
-- **Asking**: up to four at a time with AskUserQuestion; more in a mock with live choices and a Copy Answers button (› Showing work for review), or as a numbered list the user answers by number. If the project uses a clipboard handoff for questions, copy each round in its format as soon as it's asked, and don't count on a hook to do it.
+- **Asking**: up to four at a time with AskUserQuestion; more in a mock's questions panel, with live choices and a Copy Answers button (› Showing work for review), or as a numbered list the user answers by number. If the project uses a clipboard handoff for questions, copy each round in its format as soon as it's asked, and don't count on a hook to do it.
 - **Numbering restarts with each phase.** Questions are numbered from 1 within the current phase, so the numbers stay small. Outside that phase, cite with the phase: "Phase 4, question 7". When a phase closes, any question still open is answered, dropped, or carried into the next phase with a new number.
 - **Recording**: each answer goes in the file for its area, under the question, stamped "(<who>, <YYYY-MM-DD>)", then its decision goes where › Where decisions go says. A round accepted whole is recorded as "all as recommended". The commit message names the round and the question numbers; user-facing docs never do.
 - **Open questions** are listed in one place (the design log's index, or the phase in `PLAN.md`), so a resuming commander finds them.
@@ -114,10 +114,14 @@ A project without a design log, or one that wants a single timeline, can keep `d
 
 ## Showing work for review
 
-Anything that needs the user's eyes (a mock, a preview of the site, a screenshot of the app, a generated image) is put in front of them, not just linked:
+Anything that needs the user's eyes (a doc, a mock, a preview of the site, a screenshot of the app, a generated image) is put in front of them, not just linked:
 
-- **Mocks** are static HTML in `docs/design/mocks/`, linking one shared stylesheet. Alternatives are labelled A, B, C, drawn side by side when the difference is small, with the recommendation marked, the questions numbered on the page, and a Copy Answers button that copies the choices as text to paste back. Each mock says at the top what it's for and which questions it answers. What works and what doesn't, from the first project's mocks, is in `mocks.md` beside this file: read it before making or reviewing one, and brief the design lane to read it too.
+- **Mocks** are static HTML in `docs/design/mocks/`, linking one shared stylesheet. Alternatives are labelled A, B, C, drawn side by side when the difference is small, with the recommendation marked. The numbered questions go in a panel fixed to the side of the page, with a Copy Answers button that copies the choices as text to paste back: copy `questions-panel.js` (beside this file) into the project's mocks folder, where every mock shares it. Each mock says at the top what it's for and which questions it answers. What works and what doesn't, from the first project's mocks, is in `mocks.md` beside this file: read it before making or reviewing one, and brief the design lane to read it too.
 - **Open it for them.** The commander opens a ready mock or preview in Chrome itself (served by the project's preview script if it has one), one tab per review, and says in a line what to look at and which questions to answer.
+- **Text docs** (a plan, a design file, a draft) are opened in the user's editor when they're ready for review, not just named in chat. With VS Code:
+  - One `code -r <file> [<file>…]` per review round, with all of that round's docs, in the window the user already has open.
+  - A doc they've already seen opens as a diff: `code -r --diff <old> <new>`. The old copy comes from the commit they last reviewed (`git show <commit>:<path>`) and goes in a temporary folder, never the repo.
+  - Say in chat which files were opened and what to look at in each, with that round's questions.
 - **App UI** is shown with offscreen snapshots where the project has them; a live run that takes the screen waits for the user's ask.
 - **Generated images are mocks** until the user approves them: shown for review, revised from their notes, and deleted if rejected.
 - **After the decision**, the mock is marked decided (or superseded) in its design file and kept as the record; the decision is recorded as › Where decisions go says.
@@ -125,17 +129,29 @@ Anything that needs the user's eyes (a mock, a preview of the site, a screenshot
 
 ## Source control
 
-Put these rules in the project's `CLAUDE.md` (the template has them) and install the hook (`/commander:install` does both).
+Put these rules in the project's `CLAUDE.md` (the template has them) and install the commit message hook (`/commander:install` does both). The plugin's own hooks (› Hooks, below) run wherever it's installed.
 
-- **Never `git add -A` or `git add .`.**
-- **Commit only the files you touched, by naming them**: `git commit <files> -m "…"`. Every session shares one git index, so this leaves anything another agent has staged alone.
+- **Never `git add -A` or `git add .`.** `check-commit-scope.pl` refuses both.
+- **Commit only the files you touched, by naming them**: `git commit <files> -m "…"`. Every session shares one git index, so this leaves anything another agent has staged alone. `check-commit-scope.pl` refuses a commit that names no files, except one that concludes a merge, cherry-pick, revert or rebase, where git takes no file names. To change only the last commit's message, before it's pushed: `git commit --amend --only -m "…"`.
 - **Commit and push when a task is done**, without asking first. A descriptive message: what changed, why, who asked (the user via the commander, date), and references (question and test numbers, design-log sections) that stay out of user-facing docs.
 - **Never force-push, amend a pushed commit, or rewrite history.** The settings snippet denies force pushes.
 - **No Claude co-author.** No `Co-Authored-By: Claude` / `@anthropic.com` trailer, no "Generated with Claude Code" line, whatever the harness's attribution reminder says. `check-commit-message.sh` refuses such a commit: the commander plugin runs it everywhere, and the project's copy in `.claude/hooks/` holds where the plugin isn't installed.
 - **The user's own edits are theirs to commit.** An uncommitted tick or tag change in a task file that no agent made (the user may tick boxes or change tags from an app or editor that writes the file in place) is committed with the agent's own change to that file, saying so in the message. Code or prose edits nobody claims belong to another session: leave them.
 - **Releases and deploys build from pushed, committed HEAD**, in a clean worktree the script removes, so uncommitted work never ships.
 
-A project can add its own hooks (a version-bump check for a plugin, say) beside this one.
+### Hooks
+
+The plugin runs three checks on every Bash command, in every project where it's installed:
+
+| Hook | Does |
+|---|---|
+| `check-commit-message.sh` | Refuses a commit whose message credits Claude |
+| `check-commit-scope.pl` | Refuses `git add -A`, `git add .`, `git commit -a` and a commit that names no files, and says what to run instead |
+| `check-screen-apps.pl` | Asks the user before a command that types, clicks or takes a screenshot, opens or quits an app, or touches the Keychain. Opening a page in Chrome, `code`, and `kill <pid>` don't ask |
+
+The last one prompts in auto mode too, and a background agent's prompt appears in the main session, where the agent waits for the answer. In a `claude -p` run nobody can answer, so the command is denied. Agents should still save such commands for when the user asks (› How agents run).
+
+A command the hooks can't follow is let through, so the rules above still hold without them. A project can add its own hooks (a version-bump check for a plugin, say); only the commit message hook is copied into projects.
 
 ## Common files
 
