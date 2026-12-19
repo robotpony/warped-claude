@@ -129,7 +129,7 @@ Anything that needs the user's eyes (a doc, a mock, a preview of the site, a scr
 
 ## Source control
 
-Put these rules in the project's `CLAUDE.md` (the template has them) and install the commit message hook (`/commander:install` does both). The plugin's own hooks (› Hooks, below) run wherever it's installed.
+Put these rules in the project's `CLAUDE.md` (the template has them) and install the two commit hooks (`/commander:install` does both). The plugin's own hooks (› Hooks, below) run wherever it's installed.
 
 - **Never `git add -A` or `git add .`.** `check-commit-scope.pl` refuses both.
 - **Commit only the files you touched, by naming them**: `git commit <files> -m "…"`. Every session shares one git index, so this leaves anything another agent has staged alone. `check-commit-scope.pl` refuses a commit that names no files, except one that concludes a merge, cherry-pick, revert or rebase, where git takes no file names. To change only the last commit's message, before it's pushed: `git commit --amend --only -m "…"`.
@@ -151,7 +151,7 @@ The plugin runs three checks on every Bash command, in every project where it's 
 
 The last one prompts in auto mode too, and a background agent's prompt appears in the main session, where the agent waits for the answer. In a `claude -p` run nobody can answer, so the command is denied. Agents should still save such commands for when the user asks (› How agents run).
 
-A command the hooks can't follow is let through, so the rules above still hold without them. A project can add its own hooks (a version-bump check for a plugin, say); only the commit message hook is copied into projects.
+A command the hooks can't follow is let through, so the rules above still hold without them. A project can add its own hooks (a version-bump check for a plugin, say); the two commit hooks are also copied into projects, so they hold where the plugin isn't installed (`check-commit-scope.pl` needs `ShellCommands.pm` beside it).
 
 ## Common files
 

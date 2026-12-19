@@ -159,10 +159,10 @@ The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude
 
 The commander (team lead) pattern: one session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work.
 
-- **`/commander:install`**: sets a project up for it, with `CLAUDE.md` › Sessions, the common files from its `templates/`, the settings snippet and a copy of the commit message hook.
+- **`/commander:install`**: sets a project up for it, with `CLAUDE.md` › Sessions, the common files from its `templates/`, the settings snippet and copies of the two commit hooks.
 - **`/commander:lead`**: runs a project as its commander: roles and lanes, goals, how agents run, questions, briefing and reviewing agents, and lessons learned.
 - **The commit message hook** (`plugins/commander/hooks/check-commit-message.sh`): refuses a commit whose message credits Claude. The plugin runs it on every Bash call in every project. This copy is the source: fix it here, then copy it out to the projects that keep their own (`home/CLAUDE.md` › Multi-agent projects says how to find them).
-- **The commit scope hook** (`hooks/check-commit-scope.pl`): refuses `git add -A`, `git add .`, `git commit -a` and a commit that names no files, and says what to run instead. It runs from the plugin only.
+- **The commit scope hook** (`hooks/check-commit-scope.pl`): refuses `git add -A`, `git add .`, `git commit -a` and a commit that names no files, and says what to run instead. `/commander:install` copies it into projects too, with `ShellCommands.pm`, which it needs beside it.
 - **The screen hook** (`hooks/check-screen-apps.pl`): asks before a command that types, clicks or takes a screenshot, opens or quits an app, or touches the Keychain. Opening a page in Chrome doesn't ask. It runs from the plugin only.
 - **The questions panel** (`skills/lead/questions-panel.js`): a side panel for a mock's questions, to copy beside a project's mocks.
 

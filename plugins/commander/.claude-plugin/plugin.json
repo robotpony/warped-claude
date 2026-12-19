@@ -1,6 +1,6 @@
 {
   "name": "commander",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "The commander (team lead) pattern for multi-agent projects: /commander:install sets a project up from templates, /commander:lead runs it, and hooks refuse commits that credit Claude or sweep up other sessions' work, and ask before a command takes the screen, opens or quits apps, or touches the Keychain.",
   "author": {
     "name": "Bruce Alderson"

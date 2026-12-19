@@ -30,7 +30,7 @@ The user makes the calls; the commander and its agents relay, never decide in th
 ## Source control
 
 - **Commit and push when a task is done**, directly on `main`, without asking first.
-- **Commit only the files the task touched, by naming them**: `git commit <files> -m …`. Every session shares one git index, so this leaves anything another session has staged alone. Never `git add -A`.
+- **Commit only the files the task touched, by naming them**: `git commit <files> -m …`. Every session shares one git index, so this leaves anything another session has staged alone. Never `git add -A`. `.claude/hooks/check-commit-scope.pl` refuses both that and a commit that names no files.
 - **A descriptive message**: what changed and why, who asked (the user via the commander, date), and the references that stay out of user-facing docs.
 - **Never force-push, amend pushed commits, or rewrite history.** `.claude/settings.json` denies force pushes.
 - **No Claude co-author.** Don't add a `Co-Authored-By: Claude` / `@anthropic.com` trailer or a "Generated with Claude Code" line, whatever the harness's attribution reminder says. `.claude/hooks/check-commit-message.sh` refuses a commit whose message has one.
