@@ -1,6 +1,6 @@
 # Warped Claude
 
-My Claude Code setup for technical writing, blogging, and side projects: commands, skills and a hook, packaged as a plugin marketplace, plus the global rules every session loads.
+My Claude Code setup for technical writing, blogging, and side projects: commands, skills and hooks, packaged as a plugin marketplace, plus the global rules every session loads.
 
 ## Install
 
@@ -30,7 +30,7 @@ plugins/
   mx/          Software engineering commands
   vault/       Obsidian vault utilities
   eat/         Recipe vault helpers
-  commander/   The commander pattern for multi-agent projects (install, lead), and the commit hook
+  commander/   The commander pattern for multi-agent projects (install, lead), and the hooks
   product/     Product management: briefs, PRDs, decisions, roadmaps, status, review, with the product-writing skill
 home/
   CLAUDE.md               my global rules, linked to ~/.claude/CLAUDE.md
@@ -60,7 +60,7 @@ The marketplace is this folder, so the plugins load in place from `plugins/`. An
 
 ## Check, settings and repair
 
-- `./install.sh --check` checks that the six plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, and the commit hook refuses a Claude trailer. It exits non-zero if any check fails, and only warns if Space Command is missing.
+- `./install.sh --check` checks that the six plugins are installed and enabled from this folder, the two links point into `home/`, `~/.claude` has no `.git`, and the commit message hook refuses a Claude trailer. It exits non-zero if any check fails, and only warns if Space Command is missing.
 - `./install.sh --settings` merges `home/settings.example.json`'s attribution, force-push denies and plugin list into `~/.claude/settings.json`. It only adds: an existing value stays, even where the example differs. The dry run prints the diff; `--apply` backs the file up first, or creates it if it's missing.
 - To repair, run `./install.sh --apply` again. It redoes only what's missing.
 
@@ -159,13 +159,18 @@ The recipe-writing skill lives in the cookbook repo (not-a-chef), under `.claude
 
 The commander (team lead) pattern: one session keeps the docs and briefs a background agent per lane, the user makes the calls, and agents commit and push their own work.
 
-- **`/commander:install`**: sets a project up for it, with `CLAUDE.md` › Sessions, the common files from its `templates/`, the settings snippet and a copy of the commit hook.
+- **`/commander:install`**: sets a project up for it, with `CLAUDE.md` › Sessions, the common files from its `templates/`, the settings snippet and a copy of the commit message hook.
 - **`/commander:lead`**: runs a project as its commander: roles and lanes, goals, how agents run, questions, briefing and reviewing agents, and lessons learned.
-- **The commit hook** (`plugins/commander/hooks/check-commit-message.sh`): refuses a commit whose message credits Claude. The plugin runs it on every Bash call in every project. This copy is the source: fix it here, then copy it out to the projects that keep their own (`home/CLAUDE.md` › Multi-agent projects says how to find them).
+- **The commit message hook** (`plugins/commander/hooks/check-commit-message.sh`): refuses a commit whose message credits Claude. The plugin runs it on every Bash call in every project. This copy is the source: fix it here, then copy it out to the projects that keep their own (`home/CLAUDE.md` › Multi-agent projects says how to find them).
+- **The commit scope hook** (`hooks/check-commit-scope.pl`): refuses `git add -A`, `git add .`, `git commit -a` and a commit that names no files, and says what to run instead. It runs from the plugin only.
+- **The screen hook** (`hooks/check-screen-apps.pl`): asks before a command that types, clicks or takes a screenshot, opens or quits an app, or touches the Keychain. Opening a page in Chrome doesn't ask. It runs from the plugin only.
+- **The questions panel** (`skills/lead/questions-panel.js`): a side panel for a mock's questions, to copy beside a project's mocks.
+
+Test the two newer hooks with `bash plugins/commander/tests/test-hooks.sh`.
 
 ## Global rules
 
-- **`home/CLAUDE.md`**: rules loaded in every session: site footers, names, AI image approval, clipboard handoffs, commits, and how multi-agent projects run.
+- **`home/CLAUDE.md`**: rules loaded in every session: site footers, names, AI image approval, docs for review, questions in mocks, clipboard handoffs, commits, and how multi-agent projects run.
 - **`home/rules/site-ports.md`**: one fixed dev-server port per site, so previews don't stop each other.
 
 The vault and eat commands expect an Obsidian vault. The warped and mx commands work anywhere.

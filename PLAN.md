@@ -82,9 +82,10 @@ Goal: the rules Bruce keeps repeating across projects are checked by a hook or w
 Done when: the items below are in the plugins or `home/`, and each hook is tested on commands it should stop and ones it should let through.
 
 - [x] Global rules for docs to review and questions in mocks, and frugal-bot's ports (`docs/design/global-rules.md`)
-- [ ] `commander:lead` points to the docs rule; `mocks.md` and `questions-panel.js` for the panel (`docs/design/global-rules.md` › Questions in mocks)
-- [ ] Hook: block `git add -A`, `git add .` and a commit that names no files (`docs/design/global-rules.md` › Hook candidates)
-- [ ] Hook: ask before commands that take the screen, quit apps or read the Keychain (`docs/design/global-rules.md` › Hook candidates)
+- [x] `commander:lead` points to the docs rule; `mocks.md` and `questions-panel.js` for the panel (`docs/design/global-rules.md` › Questions in mocks)
+- [x] Hook: block `git add -A`, `git add .` and a commit that names no files (`docs/design/global-rules.md` › Hook candidates)
+- [x] Hook: ask before commands that take the screen, quit apps or read the Keychain (`docs/design/global-rules.md` › Hook candidates)
+- [ ] See the screen hook's prompt appear in a real session; only its output is tested so far
 - [ ] Ask the space-command commander whose plugin the `pbcopy` marker check belongs in (`docs/design/global-rules.md` › Hook candidates)
 
 ## Future

@@ -44,3 +44,11 @@ Asked 2026-12-14. Recommendation first. Questions 1 to 8: all as recommended (Br
 6. **Commander plugin**: update `mocks.md` and add `questions-panel.js`? Recommended: yes.
 7. **Hooks**: make them a phase, starting with candidates 1 and 2? Recommended: yes.
 8. **`pbcopy` marker check**: ask the space-command commander whose plugin it belongs in? Recommended: yes.
+
+## Questions, round 2
+
+Asked 2026-12-19, from building the hooks. Open. Recommendation first.
+
+11. **Linked worktrees**: each has its own git index, so the reason for the commit scope hook doesn't apply there. Keep it on in them? Recommended: yes, one rule everywhere.
+12. **`security find-identity` and `find-certificate`**: they show no secrets, and app signing uses the first. Let them pass without asking? Recommended: yes.
+13. **Project copies**: should `/commander:install` copy the commit scope hook into projects, as it does the message hook? Recommended: not yet; run it from the plugin for a week or two first.
