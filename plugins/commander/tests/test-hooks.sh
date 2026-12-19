@@ -276,6 +276,8 @@ osascript -e 'tell application "Music" to get name of current track'
 osascript -e 'display notification "Done"'
 osascript -e 'id of application "Safari"'
 security list-keychains
+security find-identity -v -p codesigning
+security find-certificate -c 'Developer ID Application' -p
 security cms -D -i profile.mobileprovision
 security help
 command -v screencapture

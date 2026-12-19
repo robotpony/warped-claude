@@ -47,10 +47,13 @@ Asked 2026-12-14. Recommendation first. Questions 1 to 8: all as recommended (Br
 
 ## Questions, round 2
 
-Asked 2026-12-19, from building the hooks. Recommendation first. Question 12 is open.
+Asked 2026-12-19, from building the hooks. Recommendation first.
 
 11. **Linked worktrees**: each has its own git index, so the reason for the commit scope hook doesn't apply there. Keep it on in them? Recommended: yes, one rule everywhere.
     Answer: Yes. (Bruce, 2026-12-19)
 12. **`security find-identity` and `find-certificate`**: they show no secrets, and app signing uses the first. Let them pass without asking? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-19)
 13. **Project copies**: should `/commander:install` copy the commit scope hook into projects, as it does the message hook? Recommended: not yet; run it from the plugin for a week or two first.
     Answer: Yes, copy it. (Bruce, 2026-12-19)
+14. **Existing projects**: copy the commit scope hook into the projects that already keep the message hook? Recommended: yes.
+    Answer: Yes. (Bruce, 2026-12-19)

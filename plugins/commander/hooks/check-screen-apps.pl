@@ -11,8 +11,9 @@
 #   security subcommands that read or change Keychain items
 #   open -a / -b, and open of a .app
 # Passes: open -a "Google Chrome" <page>, open <url or file>, code, kill <pid>,
-# killall and pkill of things that aren't apps (a dev server, say), and
-# anything the parser can't follow.
+# killall and pkill of things that aren't apps (a dev server, say), security
+# find-identity and find-certificate (they list certificates, never secrets),
+# and anything the parser can't follow.
 #
 # Reads the PreToolUse hook JSON on stdin. Tests: ../tests/test-hooks.sh
 use strict;
@@ -112,7 +113,7 @@ sub check_security {
     return if !@a;
     my $sub = $a[0]{t};
     return "reads or changes your Keychain (`security $sub`)" if $sub =~ /^(?:
-          find-(?:generic-password|internet-password|key|certificate|identity)
+          find-(?:generic-password|internet-password|key)
         | add-(?:generic-password|internet-password|certificates|trusted-cert)
         | delete-(?:generic-password|internet-password|certificate|identity|keychain)
         | set-(?:generic-password|internet-password|key)-partition-list
