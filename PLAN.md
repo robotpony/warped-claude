@@ -76,6 +76,17 @@ Done when: the starting set of skills is drafted, Bruce has marked them up, and 
 - [x] Release notes and launch: `/product:launch`, after the release plan (Bruce, 2026-12-13)
 - [x] Round 7: the roadmap's Now is the current bet when bets are in use; cycle and cooldown dates in the bet record (`docs/design/product.md` › Questions, round 7)
 
+## Phase 6 · Rules that hold
+
+Goal: the rules Bruce keeps repeating across projects are checked by a hook or written once in the global rules. (Bruce, 2026-12-19)
+Done when: the items below are in the plugins or `home/`, and each hook is tested on commands it should stop and ones it should let through.
+
+- [x] Global rules for docs to review and questions in mocks, and frugal-bot's ports (`docs/design/global-rules.md`)
+- [ ] `commander:lead` points to the docs rule; `mocks.md` and `questions-panel.js` for the panel (`docs/design/global-rules.md` › Questions in mocks)
+- [ ] Hook: block `git add -A`, `git add .` and a commit that names no files (`docs/design/global-rules.md` › Hook candidates)
+- [ ] Hook: ask before commands that take the screen, quit apps or read the Keychain (`docs/design/global-rules.md` › Hook candidates)
+- [ ] Ask the space-command commander whose plugin the `pbcopy` marker check belongs in (`docs/design/global-rules.md` › Hook candidates)
+
 ## Future
 
 - Offer Space Command's `PROJECT.md` starter from `/commander:install`, and let its milestones replace Path, once that format settles (Bruce, 2026-12-19; `docs/design/project-file.md`)

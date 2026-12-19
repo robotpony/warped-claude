@@ -13,6 +13,19 @@ Every site of Bruce's carries "Built in Canada 🇨🇦" in its footer, beside t
 
 Every AI-generated image (banners, illustrations, icons, any site or project) is a mock until Bruce approves it (decided 2026-11-10). Generate it somewhere it can be reviewed, open it for him, and revise the prompt from his notes. It goes into a post, an images repo commit, or anything published only after he approves it; a rejected one is deleted, not kept.
 
+## Docs for review
+
+A doc that needs Bruce's review is opened for him in VS Code at the handover point, not just named (Bruce, 2026-12-19).
+
+- **One `code -r <file> [<file>…]` per review round**, with all of that round's docs, in the window he already has open.
+- **A doc he's already seen opens as a diff**: `code -r --diff <old> <new>`. The old copy comes from the commit he last reviewed (`git show <commit>:<path>`) and goes in the session's scratchpad, never the repo.
+- **Say in chat which files were opened and what to look at in each**, with the questions for that round.
+- HTML mocks and site previews still open in Chrome.
+
+## Questions in mocks
+
+When a mock or review page has questions for Bruce, they go in a panel fixed to the side of the page, not at its end, so he can answer while he reviews (Bruce, 2026-12-19). The panel folds to a slim tab with the answered count ("Questions 3/10"). It shows each question with its choices, the recommended one outlined but never preselected, and links each to the part of the page it's about. Answers are kept across reloads, and Copy Answers at its foot copies plain "1. Yes" lines. Use the commander plugin's `questions-panel.js` (beside the `lead` skill's `mocks.md`): the page calls `QuestionsPanel.mount({…})` and has no questions section of its own.
+
 ## Clipboard handoffs
 
 When you `pbcopy` something for Bruce, start it with a ␣⌘ marker line, so Space Command's Clipboard tab files it under the right project or site (decided 2026-10-23; spec in `~/projects/utilities/space-command-app/docs/design/clipboard.md` › Scope annotation).

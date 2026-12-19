@@ -13,7 +13,9 @@ One fixed port per site's dev server, so previews don't stop each other. A site'
 | 1319 | brucealderson.ca | Mocks |
 | 1320 | space-command | Site preview |
 | 1321 | job-search-tools | Leads page preview |
+| 1322 | frugal-bot | Mocks |
 | 1323 | door-games | Example site preview |
+| 1324 | frugal-bot | Hugo preview |
 
 Decided 2026-11-04 by the space-command session, at Bruce's request. To add a site, take the next free port and add it here. hugo-warped uses no ports. fugu-theme has no port of its own: dev runs use Not a Chef's 1313, and its screenshot tool takes a free port from the system.
 

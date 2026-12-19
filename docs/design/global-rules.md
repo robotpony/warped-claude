@@ -1,8 +1,8 @@
 # Global rules and hooks
 
-Proposed changes to the global rules (`home/`) and the hooks, with their open questions.
+Changes to the global rules (`home/`) and the hooks, with the questions behind them.
 
-## Docs for review (draft)
+## Docs for review (decided)
 
 Asked for by Bruce through the frugal-bot commander, 2026-12-13. For `home/CLAUDE.md`:
 
@@ -13,7 +13,7 @@ Asked for by Bruce through the frugal-bot commander, 2026-12-13. For `home/CLAUD
 > - **Say in chat which files were opened and what to look at in each**, with the questions for that round.
 > - HTML mocks and site previews still open in Chrome.
 
-## Questions in mocks (draft)
+## Questions in mocks (decided)
 
 Asked for by Bruce through the space-command commander, 2026-12-14. For `home/CLAUDE.md`:
 
@@ -34,7 +34,7 @@ Best first, from the hooks and feedback memories across Bruce's projects (2026-1
 
 ## Questions
 
-Asked 2026-12-14. Recommendation first. Questions 9 and 10 of this round are answered in `project-file.md`.
+Asked 2026-12-14. Recommendation first. Questions 1 to 8: all as recommended (Bruce, 2026-12-19). Questions 9 and 10 of this round are answered in `project-file.md`.
 
 1. **VS Code rule**: record it as drafted? Recommended: yes.
 2. **Mocks and previews**: stay in Chrome, with only text docs in VS Code? Recommended: yes.
