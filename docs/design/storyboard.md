@@ -22,6 +22,10 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
    Changes: mocks aren't a stage to finish first. A frame that needs more detail has a mock pulled from it, starting from that frame's screen, style and direction, and the frame then links to the mock.
 8. **Sound, motion, movement, narration, flow and the rest are all included. Think movie-level storyboards, especially for apps that tell a real story.** (Bruce, 2026-12-19)
    Changes: the draft ruled film-style boards out, and that's reversed. A frame carries tracks, as a film board does (› Frame tracks), and the set gains motion, sound and voice guides.
+9. **Apps that tell a story: wrpg tells one literally, and not-a-chef tells a pretty good one (how to cook comfort foods).** (Bruce, 2026-12-19)
+   Changes: a story can be a plot, or a way of doing something. Both are candidates for the first board (question 6).
+10. **Boards stay static for now, like a comic book.** (Bruce, 2026-12-19)
+   Changes: no playback. The tracks have to read on a still page, so the board borrows how comics do it (› Comic page).
 
 ## The design set
 
@@ -68,6 +72,25 @@ Transitions sit between frames and use the same tracks: what carries across, wha
 Flow is read across the whole board: the Feel and Time tracks drawn as a line under the frames show the story's pacing, and where it sags.
 
 A track marked "none" is a decision. A blank one is a gap, and the board isn't complete.
+
+## Comic page
+
+Proposed from note 10. How each track shows on a still page.
+
+| Track | On the page |
+|---|---|
+| Action | The picture itself, caught at the moment that matters |
+| Framing | The crop, and the panel's shape: wide for a place, tight for a detail |
+| Movement | Motion lines and ghosted positions, or one action split over two or three narrow panels |
+| Sound | Lettering in the art, drawn the way it sounds |
+| Narration | Caption boxes for a narrator, balloons for a speaker |
+| Time | Panel width: a long hold is a wide panel, a quick beat is a narrow one |
+| Feel | Colour, contrast and line weight, and whether the art stays in its border |
+| Transitions | The gutter between panels: narrow for a cut, wide for a jump in time, none when one thing runs into the next |
+
+A scene is a page or part of one. Production notes (exact timings, sound references, easing) sit under the panel in small type and can be hidden, so the board reads as a comic first.
+
+**Style can change by scene.** wrpg's opening goes from a lab in browns and oranges to white wireframe on black, so a scene can name its own style and the gutter between them carries the change.
 
 ## Where it fits
 
@@ -204,5 +227,6 @@ Phase 7, asked 2026-12-19. Recommendation first.
 3. **Home**: a new `design` plugin (`/design:storyboard`), rather than adding it to `product` or `mx`? Recommended: yes. `mocks.md` and the questions panel could move there later.
 4. **Source format**: JSON in a `.board.js` file, as above, or Markdown you can edit by hand, with a build step to draw it? Recommended: `.board.js`. It opens from disk with no build, at the cost of being less pleasant to hand-edit.
 5. **Drawing**: how finished should frames look? Recommended, changed after review notes 1 and 2: two passes. Rough frames while the beats are being settled, then styled frames in the project's real palette and type, which can hold mocks or approved art. First asked as rough wireframes only, with no AI-generated pictures.
-6. **First real board**: which project should it be tested on? Recommended, changed after note 8: one that tells a real story, so every track gets used, which frugal-bot and job-search-tools may not. Bruce to name it.
-7. **Playing the board**: should the page play itself as a film's animatic does, holding each frame for its time with transitions, narration and sound? Recommended: yes, after the still board works. Pacing is hard to judge from stills, and the Time track already holds what it needs.
+6. **First real board**: wrpg or not-a-chef (note 9)? Recommended: wrpg's opening, from the title to the fighter waking up (`docs/story/intro.md` there). Its beats are written, with narration, sound, a camera move and a change of style, so it tests nearly every track. Then not-a-chef, to test a story with no plot.
+7. **Playing the board**: should the page play itself as a film's animatic does? First recommended: yes, after the still board works.
+   Answer: No, static for now, like a comic book. (Bruce, 2026-12-19)
