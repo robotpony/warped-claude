@@ -95,10 +95,11 @@ Goal (proposed): a design skill that turns an idea into a storyboard, with set s
 Done when (proposed): the skill is installed, and one real flow has been storyboarded with it and reviewed by Bruce.
 
 - [ ] Answer the storyboard round, questions 1 to 13 (`docs/design/storyboard.md` › Questions)
-- [ ] Agree the names for the structures, then use them everywhere (`docs/design/storyboard.md` › Names)
+- [x] Agree the names for the structures, for now (Bruce, 2026-12-19) (`docs/design/storyboard.md` › Names)
+- [ ] Research how film, comics, games and UX teams name and lay out storyboards, to confirm the names, parts and principles (`docs/design/storyboard.md` › Parts)
 - [ ] Draw the `storyboard` fence with Hugo in this repo, packaged for the skill later (Bruce, 2026-12-19) (`docs/design/storyboard.md` › Questions, 8)
 - [ ] Test the steps by hand on wrpg's opening: outline, questions, then a comic page (`docs/design/storyboards/wrpg-opening.outline.md`)
-- [ ] Mock the board shapes and frame kinds as one page, for Bruce to review (`docs/design/storyboard.md` › Board shapes)
+- [ ] Mock the paths and panel kinds as one page, for Bruce to review (`docs/design/storyboard.md` › Paths)
 - [ ] Write the skill and its renderer (`docs/design/storyboard.md` › What the skill ships with)
 - [ ] Test it on a real project's flow
 
