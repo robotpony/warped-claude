@@ -2,6 +2,17 @@
 
 A design skill that turns an idea into a storyboard: a short run of frames showing one person getting from a trigger to an outcome. Asked for by Bruce, 2026-12-19, as a design skill "with steps, and shapes, and data formats". Everything below is a proposal until the questions are answered.
 
+## Review notes
+
+Bruce's notes on the draft, cleaned up as they come in, each with what it changes below. The sections below aren't rewritten until the notes settle.
+
+1. **A storyboard captures the feel and vibrancy of an app, and helps tell its story.** (Bruce, 2026-12-19)
+   Changes: the draft only covers the order of events. Each frame also needs its feel: mood, energy, colour, motion. The all-rough drawing style (question 5) no longer fits.
+2. **It draws on art design, swatches, colour guides and style guides.** (Bruce, 2026-12-19)
+   Changes: a new first step gathers these, and the data format gets a `style` block that points to them, so every frame draws from the same palette and type. If a project has none, the board may be where they start.
+3. **A mock maps features to experience; a storyboard gives mocks their context: flow, transitions and documented direction.** (Bruce, 2026-12-19)
+   Changes: the join between two frames becomes data of its own (what moves, how, and what it should feel like), where the draft only checks joins in step 5. Direction is written on the board, so a mock can be judged against it. Mocks can also come first and be placed in frames, so "Where it fits" isn't a one-way order.
+
 ## Where it fits
 
 A brief says why. A mock says what one screen looks like. Nothing in between shows the order of events, so gaps between screens (the wait, the email, the second visit) turn up late, in mocks or in code.
@@ -136,5 +147,5 @@ Phase 7, asked 2026-12-19. Recommendation first.
 2. **"Shapes"**: did you mean both levels, the board's arrangement and the kinds of frame? Recommended: both, as drafted.
 3. **Home**: a new `design` plugin (`/design:storyboard`), rather than adding it to `product` or `mx`? Recommended: yes. `mocks.md` and the questions panel could move there later.
 4. **Source format**: JSON in a `.board.js` file, as above, or Markdown you can edit by hand, with a build step to draw it? Recommended: `.board.js`. It opens from disk with no build, at the cost of being less pleasant to hand-edit.
-5. **Drawing**: rough wireframes drawn by the script, with simple figures for scenes, and no AI-generated pictures? Recommended: yes. Rough frames get comments on the story instead of the art, and nothing waits on image approval.
+5. **Drawing**: how finished should frames look? Recommended, changed after review notes 1 and 2: two passes. Rough frames while the beats are being settled, then styled frames in the project's real palette and type, which can hold mocks or approved art. First asked as rough wireframes only, with no AI-generated pictures.
 6. **First real board**: which project should it be tested on? Recommended: frugal-bot or job-search-tools, since both already have mocks to compare against.
