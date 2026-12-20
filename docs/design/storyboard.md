@@ -1,0 +1,140 @@
+# Storyboard skill
+
+A design skill that turns an idea into a storyboard: a short run of frames showing one person getting from a trigger to an outcome. Asked for by Bruce, 2026-12-19, as a design skill "with steps, and shapes, and data formats". Everything below is a proposal until the questions are answered.
+
+## Where it fits
+
+A brief says why. A mock says what one screen looks like. Nothing in between shows the order of events, so gaps between screens (the wait, the email, the second visit) turn up late, in mocks or in code.
+
+| Artifact | Answers | Made by |
+|---|---|---|
+| Brief | Is it worth doing, and in what shape? | `/product:brief` |
+| **Storyboard** | What happens, in what order, to whom? | this skill |
+| Mock | What does this screen look like? | `commander:lead` › `mocks.md` |
+
+It isn't a flowchart of every path, a screen spec, or a film storyboard with camera moves.
+
+## Steps
+
+Each step ends with something to look at. The user reviews after steps 2 and 5.
+
+1. **Set the story.** Who, where they are, what sets them off, and what's true at the end that wasn't before. One person, one goal. If there's a brief, take these from it.
+2. **Write the beats.** Five to nine plain sentences, one event each, with no interface in them ("She finds the recipe she saved last week"). This is the cheapest place to fix the story, so it's reviewed as text.
+3. **Pick the shape** (› Board shapes). Start with a line; move to another shape only when the story won't fit one.
+4. **Draw the frames.** Each beat becomes one frame of one kind (› Frame kinds), drawn rough, with real content and a caption. Mark the one thing the person does in it.
+5. **Walk it.** Read the captions alone: do they tell the story? Then check each join: how does the person get from this frame to the next, and what if they don't? Gaps become new frames or numbered questions.
+6. **Hand it off.** List the screens the board needs, each pointing to its frames. Those are the mocks to make, and the board's path is the first test to write.
+
+## Board shapes
+
+The arrangement of the whole board, picked by what the story does.
+
+| Shape | Use it when | Drawn as |
+|---|---|---|
+| Line | One person, one sitting, start to finish. The default. | A row that wraps |
+| Branch | One choice or failure changes what follows | A main row, with a side row leaving from a frame |
+| Loop | The value is in coming back (daily use, a game round) | A row with a return arrow from last frame to first |
+| Lanes | Two or more people or systems hand work to each other | One row per actor, on a shared timeline |
+| Before and after | The point is what changes against today | Two rows, matched beat by beat |
+
+A board has one shape. A story that needs two is two boards.
+
+## Frame kinds
+
+What a single frame shows.
+
+| Kind | Shows | Typical place |
+|---|---|---|
+| Scene | The person, where they are, what's going on around them | Opening, and after a wait |
+| Screen | A rough whole screen, only the parts that matter labelled | The middle |
+| Close-up | One control or message, at the moment it matters | The key decision |
+| Message | Something arriving from outside: an email, a notification, a person | A handoff |
+| Gap | Time passing, with how long | Between sittings |
+| Outcome | What's now true for the person, not a success screen | The last frame |
+
+Two checks come from this table: a board that's all screens has lost the person, and a board with no outcome hasn't finished.
+
+## Data format
+
+One file per board holds the data. A shared script draws it, so the drawing style changes in one place and boards diff cleanly in git.
+
+```
+docs/design/storyboards/
+  storyboard.js             the renderer, copied from the plugin
+  answer-a-round.board.js   the data
+  answer-a-round.html       a few lines that load both
+```
+
+The data is a JSON object inside one call. A page opened from disk can't fetch a `.json` or `.yaml` file, but it can load a script, which is how `questions-panel.js` already works.
+
+```js
+Storyboard.mount({
+  "format": 1,
+  "id": "answer-a-round",
+  "title": "Answering a round of questions",
+  "shape": "line",
+  "story": {
+    "who": "Bruce, reviewing a mock between other work",
+    "trigger": "An agent says a mock is ready, with questions",
+    "outcome": "Every question is answered without losing his place in the mock"
+  },
+  "frames": [
+    {
+      "id": "ready",
+      "kind": "message",
+      "caption": "An agent hands over a mock, with eight questions.",
+      "sketch": [{ "text": "Mock ready: 8 questions" }]
+    },
+    {
+      "id": "review",
+      "kind": "screen",
+      "caption": "He answers beside the part each question is about.",
+      "sketch": [
+        { "title": "Sign-up, round 2" },
+        { "row": [{ "image": "the mock" }, { "list": ["1. Form length", "2. Button label"] }] },
+        { "button": "Yes", "action": true }
+      ]
+    },
+    { "id": "lunch", "kind": "gap", "caption": "He stops for lunch.", "lasts": "an hour" },
+    {
+      "id": "resume",
+      "kind": "close-up",
+      "caption": "The page still has his answers.",
+      "sketch": [{ "text": "Questions 3/8" }],
+      "question": "What if he comes back in another browser?"
+    },
+    {
+      "id": "done",
+      "kind": "outcome",
+      "caption": "The agent has all eight answers and carries on."
+    }
+  ],
+  "screens": [{ "name": "Mock with panel", "frames": ["review", "resume"] }]
+});
+```
+
+Rules for the format:
+
+- **Frame ids are names, not numbers**, so a mock or a test can point to `answer-a-round#resume` and still be right after a frame is added. The numbers on the page come from the order.
+- **Order is the path.** A frame leads to the one after it. Only other shapes need more: `"from"` on a branch's first frame, `"lane"` on each frame in lanes, `"side": "before"` or `"after"` and a shared `"beat"` for before and after.
+- **`sketch` is a short list of parts**: `title`, `text`, `list`, `field`, `button`, `image` (a labelled box) and `row` (parts side by side). `"action": true` marks the thing the person does, at most once per frame.
+- **`question` on a frame** shows as a flag there, and the skill copies it to the questions panel.
+- **`screens`** is step 6's handoff list.
+
+## What the skill ships with
+
+- `SKILL.md`: the steps, when to use it, and a done-check
+- `shapes.md`: board shapes and frame kinds, with a drawn example of each
+- `format.md`: every field, with the example above
+- `storyboard.js`: the renderer, plus a check that reports unknown kinds, missing outcomes and broken ids on the page
+
+## Questions
+
+Phase 7, asked 2026-12-19. Recommendation first.
+
+1. **What it's for**: product and interface flows first, with games and video left for later? Recommended: yes. The game-jams `Scenes` table already covers games, and video needs shots and timing, which is a different format.
+2. **"Shapes"**: did you mean both levels, the board's arrangement and the kinds of frame? Recommended: both, as drafted.
+3. **Home**: a new `design` plugin (`/design:storyboard`), rather than adding it to `product` or `mx`? Recommended: yes. `mocks.md` and the questions panel could move there later.
+4. **Source format**: JSON in a `.board.js` file, as above, or Markdown you can edit by hand, with a build step to draw it? Recommended: `.board.js`. It opens from disk with no build, at the cost of being less pleasant to hand-edit.
+5. **Drawing**: rough wireframes drawn by the script, with simple figures for scenes, and no AI-generated pictures? Recommended: yes. Rough frames get comments on the story instead of the art, and nothing waits on image approval.
+6. **First real board**: which project should it be tested on? Recommended: frugal-bot or job-search-tools, since both already have mocks to compare against.

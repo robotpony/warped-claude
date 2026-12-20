@@ -89,6 +89,16 @@ Done when: the items below are in the plugins or `home/`, and each hook is teste
 - [ ] See the screen hook's prompt appear in a real session; only its output is tested so far
 - [ ] Ask the space-command commander whose plugin the `pbcopy` marker check belongs in (`docs/design/global-rules.md` › Hook candidates)
 
+## Phase 7 · Storyboard skill
+
+Goal (proposed): a design skill that turns an idea into a storyboard, with set steps, a small set of shapes and a data format, so gaps in a flow show up before anyone draws a mock. (Asked for by Bruce, 2026-12-19)
+Done when (proposed): the skill is installed, and one real flow has been storyboarded with it and reviewed by Bruce.
+
+- [ ] Answer the storyboard round, questions 1 to 6 (`docs/design/storyboard.md` › Questions)
+- [ ] Mock the board shapes and frame kinds as one page, for Bruce to review (`docs/design/storyboard.md` › Board shapes)
+- [ ] Write the skill and its renderer (`docs/design/storyboard.md` › What the skill ships with)
+- [ ] Test it on a real project's flow
+
 ## Future
 
 - Offer Space Command's `PROJECT.md` starter from `/commander:install`, and let its milestones replace Path, once that format settles (Bruce, 2026-12-19; `docs/design/project-file.md`)
