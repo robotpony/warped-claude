@@ -42,6 +42,8 @@ The plain text says what's in the picture. It's required, because it stands in f
 | `shot:` | Distance and angle: `close-up`, `wide, low angle` | Same as the last panel |
 | `light:` | The light | Same as the last panel |
 | `feel:` | The emotion | Same as the last panel |
+| `swatches:`, `brushes:` | Which palette and marks to draw with (› Pointing at the design) | Same as the last panel |
+| `elements:` | Which shared things are in the picture | None |
 | `move:` | What moves, the view included | Nothing moves |
 | `sound:` | What's heard | Nothing new |
 | `time:` | How long it holds | Not decided |
@@ -64,10 +66,44 @@ who: the player, who becomes the fighter
 trigger: they start the game
 outcome: they want to press the next key
 direction: warm, dry and a little lonely; never a parody
+swatches:
+  - design/swatches/lab-1977.md
+  - design/swatches/wireframe.md
+brushes:
+  - design/brushes/worn-ink.md
+elements:
+  - design/elements/corridor.md
+  - design/elements/party-panel.md
+guides:
+  - design/guides/type.md
+  - design/guides/sound.md
 ---
 ```
 
-A scene that has its own look says so in a `panel` fence's attribute on its first panel, `{look="lab-1977"}`, and it holds until another panel changes it.
+### Pointing at the design
+
+The frontmatter points at the design pieces the board draws from (Bruce, 2026-12-19). Each key is a list of files, with paths from the project's docs folder:
+
+| Key | Points at |
+|---|---|
+| `swatches` | Palettes: named colours and their uses |
+| `brushes` | Ways of making a mark: line, ink, texture |
+| `elements` | Things drawn more than once: a place, a character, a control |
+| `guides` | Type, motion, sound, voice |
+| `references` | Art to draw from, or to stay away from |
+
+A piece's name is its file's name, and panels use that name:
+
+```panel
+The cable is a white line on black, and the line is the edge of a corridor.
+swatches: wireframe
+elements: corridor
+```
+
+- **`swatches:` and `brushes:` hold until a panel changes them**, so the lab and the dungeon can look different. With none named, the first in the list is used.
+- **`elements:` is per panel**, and keeps a thing looking the same wherever it turns up.
+- **A path with no file behind it is a side-quest.** The frontmatter is then also the list of what's missing, and the board isn't complete until every path leads to an approved piece.
+- **Boards share pieces by pointing at the same file**, so a changed palette can be traced to every board that uses it.
 
 ## Smallest useful board
 
@@ -99,7 +135,7 @@ A fence's hook sees only its own block, not the heading and paragraphs around it
 - Branches, loops and lanes.
 - Exact page layout. The page fills rows from the sizes.
 - App and game extras, such as screen states or who's in control.
-- How a `look` is written down.
+- What's inside a swatch, brush or element file.
 
 ## Questions
 

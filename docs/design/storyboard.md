@@ -39,6 +39,8 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
 
 16. **Headings and paragraphs are the content of a panel, and the fence defines what Markdown can't: the images and such.** (Bruce, 2026-12-19)
    Changes: `storyboard-format.md` is rewritten that way. The fence is now one per panel and holds the picture, its framing, movement, sound and transition, with none of the words.
+17. **The frontmatter can point at swatches, design elements, brushes and so on.** (Bruce, 2026-12-19)
+   Changes: `storyboard-format.md` › Pointing at the design. A path with no file behind it is a side-quest, so most of what the `design-set` file was for (› The design set) is now in the boards themselves.
 
 ## Names
 

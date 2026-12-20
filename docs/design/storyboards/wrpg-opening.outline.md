@@ -8,6 +8,12 @@ version: 1
 who: the player, who becomes the fighter
 trigger: they start the game
 outcome: they're alone inside a game nobody finished, with a narrator they can't trust, and they want to press the next key
+swatches:                         # none of these files exist yet: they're the side-quests
+  - design/swatches/lab-1977.md
+  - design/swatches/wireframe.md
+elements:
+  - design/elements/corridor.md
+  - design/elements/party-panel.md
 ---
 
 # wrpg opening: outline
@@ -36,6 +42,7 @@ Scenes 3 and 4 are expanded into panels: headings and text for the words, and a 
 
 ```panel
 One screen in the noisy lab, square on.
+swatches: lab-1977
 shot: close-up
 feel: proud, with a wobble        ← 312 warnings is the joke
 sound: cheering, going muffled
@@ -60,6 +67,8 @@ next: run-on
 
 ```panel
 The cable is a white line on black, and the line is the edge of a corridor.
+swatches: wireframe
+elements: corridor
 shot: first person, down the corridor
 feel: alone
 move: the view slows, then stops dead
@@ -79,6 +88,7 @@ ONE HERO ENTERS THE DUNGEON.
 
 ```panel
 An empty corridor. The party panel has one line of stats, and three that aren't there.
+elements: corridor, party-panel
 feel: deadpan                     ← the shot holds for the whole scene; the stillness is the joke
 time: 4s
 ```
@@ -89,6 +99,7 @@ time: 4s
 
 ```panel
 The same corridor. Nothing has moved.
+elements: corridor, party-panel
 time: 3s
 ```
 
@@ -100,6 +111,7 @@ YOU ARE A BRAVE FIGHTER. TO WALK FORWARD, PRESS UP.
 
 ```panel
 The same corridor, waiting for a key.
+elements: corridor, party-panel
 feel: lonely and funny
 move: the cursor blinks
 sound: one beep
