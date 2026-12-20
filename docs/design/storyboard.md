@@ -9,9 +9,37 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
 1. **A storyboard captures the feel and vibrancy of an app, and helps tell its story.** (Bruce, 2026-12-19)
    Changes: the draft only covers the order of events. Each frame also needs its feel: mood, energy, colour, motion. The all-rough drawing style (question 5) no longer fits.
 2. **It draws on art design, swatches, colour guides and style guides.** (Bruce, 2026-12-19)
-   Changes: a new first step gathers these, and the data format gets a `style` block that points to them, so every frame draws from the same palette and type. If a project has none, the board may be where they start.
+   Changes: a new first step gathers these, and the data format gets a `style` block that points to them, so every frame draws from the same palette and type. If a project has none, see note 4.
 3. **A mock maps features to experience; a storyboard gives mocks their context: flow, transitions and documented direction.** (Bruce, 2026-12-19)
    Changes: the join between two frames becomes data of its own (what moves, how, and what it should feel like), where the draft only checks joins in step 5. Direction is written on the board, so a mock can be judged against it. Mocks can also come first and be placed in frames, so "Where it fits" isn't a one-way order.
+4. **A missing style guide or art sample becomes a side-quest of the storyboard skill.** (Bruce, 2026-12-19)
+   Changes: the first step lists what the project has and what's missing. Each missing piece is a small job of its own, with its own file and review, and the board picks up the result. The story and beats can carry on meanwhile; styled frames wait.
+5. **The design artifacts are always updated as one set.** They may have versions and evolutions. (Bruce, 2026-12-19)
+   Changes: the skill looks after the set, not just the board. A change to one piece means checking the others (› The design set).
+6. **A storyboard needs a defined list of pieces to be considered complete.** (Bruce, 2026-12-19)
+   Changes: a first list is in › The design set, for Bruce to mark up.
+
+## The design set
+
+Proposed from notes 4 to 6. The pieces that belong together, and what each needs before the storyboard counts as complete.
+
+| Piece | Complete when | If it's missing | Shared by |
+|---|---|---|---|
+| Story | Who, trigger and outcome are named | Ask the user | One board |
+| Direction | A few lines say how the app should feel, and what it should never feel like | Ask the user | The project |
+| Frames | Every beat has a styled frame with a caption, ending in an outcome | Draw them | One board |
+| Transitions | Every join says what moves, how, and how it should feel | Write them | One board |
+| Colour guide | Swatches have names, values and uses, in light and dark if the app has both | Side-quest | The project |
+| Type and style guide | Typefaces, sizes, spacing, and the look of common parts | Side-quest | The project |
+| Art samples | At least one approved sample of each kind of art the app uses (icons, illustration, texture) | Side-quest; AI-generated art needs approval first | The project |
+| Mocks | Each key screen has a mock, linked from its frames | List them as the next work | The project |
+
+How the set stays together:
+
+- **One version for the set**, in a small `design-set` file that lists each piece, where it lives and its state: missing, draft or approved. Git keeps the old copies.
+- **A change to one piece flags the others that use it.** A new palette marks every board and mock drawn with the old one "to check". They're updated or confirmed in the same round.
+- **A new version when the direction changes**, not for every fix, with a line on what changed and why. That list is the record of how the design evolved.
+- **Complete** means every piece is approved and nothing is marked "to check".
 
 ## Where it fits
 
