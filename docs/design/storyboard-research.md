@@ -12,8 +12,8 @@ Checks the names, parts and principles in `storyboard.md` against how others do 
 
 ## What it changes
 
-1. **Sound, narration and speech are written the same way.** The Dark Horse guide says sound effects and captions are "indicated just like dialogue", all in the order they're read [1]. Our draft had a separate keyword for each, which hid the reading order.
-2. **Speech has modifiers**: off-panel, whisper, burst, weak, thought [1, 2]. The draft had none.
+1. **Sound, narration and speech are written the same way.** The Dark Horse guide says sound effects and captions are "indicated just like dialogue", all in the order they're read [1]. So words and captions belong together in reading order, which ordinary Markdown gives for free.
+2. **Speech has modifiers**: off-panel, whisper, burst, weak, thought [1, 2]. They go in brackets after the name.
 3. **Panel size shouldn't come from time.** Summaries of McCloud say a longer panel can stretch time, but also that what's in a panel sets its duration more than its shape does [8]. A big moment can be quick. Size becomes its own setting, and time stays a note.
 4. **Words have a limit.** About 25 words a balloon and 50 a panel, and three or four panels a page for action [1].
 5. **Camera words can be borrowed.** The Prose Storyboard Language, made to be read by people and machines, uses eight shot sizes (extreme close-up to extreme long shot), low and high angles, and pan, dolly, crane and zoom. Its transitions are cut, dissolve and fade [4]. We don't need all of it, but should use the same words.
@@ -32,7 +32,7 @@ Checks the names, parts and principles in `storyboard.md` against how others do 
 | Comic Scripter, for Obsidian [10] | A line reading `Panel` | `Name:` | Camera, transitions; styles the editor only |
 | Prose Storyboard Language [4] | One sentence per shot | None: sound is left for later | Words of any kind |
 
-Nobody joins the two halves: the comic formats have words and no camera, and the film one has a camera and no words. None uses fences, so none would fit the sites as it stands. A new fence type is justified, and it can borrow from both.
+Nobody joins the two halves: the comic formats have words and no camera, and the film one has a camera and no words. None uses fences, so none would fit the sites as it stands. Stripdown's `### Panel 1` heading, with the words as text under it, is closest to ours. A fence for the picture adds the half it's missing.
 
 ## How sure this is
 

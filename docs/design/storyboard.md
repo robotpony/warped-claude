@@ -35,7 +35,10 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
 14. **A list of core parts and a list of principles to work from.** (Bruce, pasted 2026-12-19, with research to follow)
    Changes: › Parts and › Principles are new. The names are agreed for now (questions 10, 11 and 13), and the sections below use them.
 15. **Do the research, update the notes, then propose a base format that follows Not a Chef and the other hugo-warped sites.** (Bruce, 2026-12-19)
-   Changes: `storyboard-research.md` holds the findings, and `storyboard-format.md` the format. Three proposals below give way to it: panel size no longer comes from time, parts carry over from panel to panel instead of each being filled in, and sound, narration and speech are written alike.
+   Changes: `storyboard-research.md` holds the findings, and `storyboard-format.md` the format. Two proposals below give way to it: panel size no longer comes from time, parts carry over from panel to panel instead of each being filled in.
+
+16. **Headings and paragraphs are the content of a panel, and the fence defines what Markdown can't: the images and such.** (Bruce, 2026-12-19)
+   Changes: `storyboard-format.md` is rewritten that way. The fence is now one per panel and holds the picture, its framing, movement, sound and transition, with none of the words.
 
 ## Names
 
@@ -66,13 +69,13 @@ Proposed from note 13, for Bruce to edit in place. One name for each thing, used
 
 | Name | Holds | In the fence as |
 |---|---|---|
-| **Action** | What's happening in the picture | plain text |
+| **Action** | What's happening in the picture | plain text in the fence |
 | **Shot** | How close we are, and where the eye goes | `shot:` |
 | **Motion** | What moves, and how | `move:` |
-| **Sound** | Effects and music | an `sfx` row |
-| **Narration** | The narrator's words | a `cap` row |
-| **Speech** | A character's words | a row with their name |
-| **Lettering** | Words that exist in the world, on a sign or a screen | a `sign` row |
+| **Sound** | Effects and music | `sound:` |
+| **Narration** | The narrator's words | a paragraph, outside it |
+| **Speech** | A character's words | a quote with their name, outside it |
+| **Lettering** | Words that exist in the world, on a sign or a screen | code text, outside it |
 | **Time** | How long the panel holds | `time:` |
 | **Feel** | The emotion, and where the energy is going | `feel:` |
 
@@ -251,12 +254,12 @@ Two checks come from this table: a board that's all screens has lost the person,
 
 ## The format
 
-A Markdown file per storyboard: flat frontmatter, scenes as headings, beats as text, and a fence of panels in each scene. It's specified in `storyboard-format.md`, with its own questions, 14 to 17.
+A Markdown file per storyboard: flat frontmatter, scenes and panels as headings, the words as ordinary text, and a `panel` fence for each picture. It's specified in `storyboard-format.md`.
 
 ## What the skill ships with
 
 - `SKILL.md`: the steps, when to use it, and a done-check
-- `panels.md`: the fence's grammar, with examples, written to move to hugo-warped later
+- `format.md`: the file and its fence, with examples, written to move to hugo-warped later
 - `shapes.md`: paths and panel kinds
 - `template.md`: an empty outline
 - The Hugo hook and its CSS, which draw the fence as a comic page (question 8)
@@ -277,7 +280,7 @@ Phase 7, asked 2026-12-19. Recommendation first.
 8. **Where it's drawn first**: a Hugo hook needs a site, and neither this repo nor wrpg is one. A small preview site that ships with the skill, or one of your sites? Recommended: the small preview site. It can draw a storyboard from any project, and the hook can be copied to a theme when a site wants to publish one.
    Answer: Hugo in this repo to start, packaged for the skill later. (Bruce, 2026-12-19)
 9. **One fence per scene**, as drafted, or one per panel with prose between them? Recommended: per scene, so the page can be laid out as a comic.
-   Answer: To be decided, after the names. (Bruce, 2026-12-19)
+   Answer: One per panel, holding only what Markdown can\'t say. (Bruce, 2026-12-19)
 10. **Panel or frame**: which word for one drawn box? Recommended: panel. It's the comic word, and "frame" also means framing. The catch is that "panel" is also the questions panel, and a `tabs` panel.
    Answer: Panel. Both words are valid. (Bruce, 2026-12-19)
 11. **Beats and panels**: keep them as two things, so one beat can take several panels? Recommended: yes. Beats are agreed as story before anyone decides how many pictures they take.
