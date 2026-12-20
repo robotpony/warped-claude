@@ -28,6 +28,8 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
    Changes: no playback. The tracks have to read on a still page, so the board borrows how comics do it (› Comic page).
 11. **The skill starts with an outline, then asks about art direction and the type of thing being storyboarded.** (Bruce, 2026-12-19)
    Changes: › Steps is rewritten in that order. Gathering styles, which notes 2 and 4 put first, moves after the outline.
+12. **A storyboard is a form of Markdown, done the Hugo way: the outline grows fenced blocks, as in hugo-warped.** (Bruce, 2026-12-19)
+   Changes: › The fence replaces the JSON data format, and answers question 4. The outline and the board become one file.
 
 ## The design set
 
@@ -147,79 +149,46 @@ What a single frame shows.
 
 Two checks come from this table: a board that's all screens has lost the person, and a board with no outcome hasn't finished.
 
-## Data format
+## The fence
 
-One file per board holds the data. A shared script draws it, so the drawing style changes in one place and boards diff cleanly in git.
+Proposed from note 12. It follows hugo-warped's shared grammar (`fences/README.md` there): keyword lines, cells split on `|`, `←` notes that are never drawn, and bad lines skipped with a warning. A new type starts in one project and gets its own page in hugo-warped when a second wants it, so it starts here.
 
-```
-docs/design/storyboards/
-  storyboard.js             the renderer, copied from the plugin
-  answer-a-round.board.js   the data
-  answer-a-round.html       a few lines that load both
-```
+**One file, growing.** A storyboard is the outline's Markdown file. A heading is a scene, and its numbered beats come first. When the beats are agreed, the scene gets one `storyboard` fence, with a panel per beat. Prose around the fences holds direction and questions.
 
-The data is a JSON object inside one call. A page opened from disk can't fetch a `.json` or `.yaml` file, but it can load a script, which is how `questions-panel.js` already works.
+**One fence per scene**, because a scene is a comic page or part of one, so its panels are laid out together. `flow` groups its rows the same way.
 
-```js
-Storyboard.mount({
-  "format": 1,
-  "id": "answer-a-round",
-  "title": "Answering a round of questions",
-  "shape": "line",
-  "story": {
-    "who": "Bruce, reviewing a mock between other work",
-    "trigger": "An agent says a mock is ready, with questions",
-    "outcome": "Every question is answered without losing his place in the mock"
-  },
-  "frames": [
-    {
-      "id": "ready",
-      "kind": "message",
-      "caption": "An agent hands over a mock, with eight questions.",
-      "sketch": [{ "text": "Mock ready: 8 questions" }]
-    },
-    {
-      "id": "review",
-      "kind": "screen",
-      "caption": "He answers beside the part each question is about.",
-      "sketch": [
-        { "title": "Sign-up, round 2" },
-        { "row": [{ "image": "the mock" }, { "list": ["1. Form length", "2. Button label"] }] },
-        { "button": "Yes", "action": true }
-      ]
-    },
-    { "id": "lunch", "kind": "gap", "caption": "He stops for lunch.", "lasts": "an hour" },
-    {
-      "id": "resume",
-      "kind": "close-up",
-      "caption": "The page still has his answers.",
-      "sketch": [{ "text": "Questions 3/8" }],
-      "question": "What if he comes back in another browser?"
-    },
-    {
-      "id": "done",
-      "kind": "outcome",
-      "caption": "The agent has all eight answers and carries on."
-    }
-  ],
-  "screens": [{ "name": "Mock with panel", "frames": ["review", "resume"] }]
-});
-```
+| Line | Holds | Draws as |
+|---|---|---|
+| `panel: Name` | Starts a panel. The name is how a mock or a test points to it: `wires/build-complete` | Not drawn, except with the notes showing |
+| Plain text | The action: what's in the picture | The description, until there's art |
+| `art: file.png` | The picture, once approved | The picture |
+| `shown: TEXT` | Words in the world or on the screen | Lettering in the art |
+| `narration: Text` | The narrator | Caption box |
+| `say: Who \| Words` | Speech | Balloon |
+| `sound: …` | Sound, or `none` | Lettered effect |
+| `frame: …` | Framing | The crop; a note |
+| `move: …` | Movement, or `none` | Motion lines; a note |
+| `time: 3s` | How long it holds | Panel width |
+| `feel: …` | Emotion and energy | The pacing line under the scene |
+| `next: …` | The transition to the next panel | The gutter |
+| `caption: …` | One line for the whole scene, last | Under the block, as in every type |
 
-Rules for the format:
+- **Only `panel:` and its plain text are needed** for a rough board. A track left out shows as a gap; `none` is a decision.
+- **`shown:`, `narration:` and `say:` can repeat**, and draw in the order written.
+- **Attributes**: `name` labels the scene, and `style` names the look it's drawn in, so wrpg's lab and its wireframe can differ.
+- **Plain text has to read on its own**: in Obsidian or on GitHub the fence is source, and should read like a shot list.
 
-- **Frame ids are names, not numbers**, so a mock or a test can point to `answer-a-round#resume` and still be right after a frame is added. The numbers on the page come from the order.
-- **Order is the path.** A frame leads to the one after it. Only other shapes need more: `"from"` on a branch's first frame, `"lane"` on each frame in lanes, `"side": "before"` or `"after"` and a shared `"beat"` for before and after.
-- **`sketch` is a short list of parts**: `title`, `text`, `list`, `field`, `button`, `image` (a labelled box) and `row` (parts side by side). `"action": true` marks the thing the person does, at most once per frame.
-- **`question` on a frame** shows as a flag there, and the skill copies it to the questions panel.
-- **`screens`** is step 6's handoff list.
+Scenes 3 and 4 of `storyboards/wrpg-opening.outline.md` are written this way, as a test: one is all movement, the other all talk.
+
+Not settled in text yet: branches, loops and lanes (› Board shapes), and panels that overlap or run the full page.
 
 ## What the skill ships with
 
 - `SKILL.md`: the steps, when to use it, and a done-check
-- `shapes.md`: board shapes and frame kinds, with a drawn example of each
-- `format.md`: every field, with the example above
-- `storyboard.js`: the renderer, plus a check that reports unknown kinds, missing outcomes and broken ids on the page
+- `fence.md`: the fence's grammar, with examples, written to move to hugo-warped later
+- `shapes.md`: board shapes and frame kinds
+- `template.md`: an empty outline
+- The Hugo hook and its CSS, which draw the fence as a comic page (question 8)
 
 ## Questions
 
@@ -228,8 +197,13 @@ Phase 7, asked 2026-12-19. Recommendation first.
 1. **What it's for**: product and interface flows first, with games and video left for later? Partly answered by note 8: movie-level boards, especially for apps that tell a real story. Still open: whether games and video themselves are in the first version. Recommended, changed: games yes, since the tracks now cover them; video later.
 2. **"Shapes"**: did you mean both levels, the board's arrangement and the kinds of frame? Recommended: both, as drafted.
 3. **Home**: a new `design` plugin (`/design:storyboard`), rather than adding it to `product` or `mx`? Recommended: yes. `mocks.md` and the questions panel could move there later.
-4. **Source format**: JSON in a `.board.js` file, as above, or Markdown you can edit by hand, with a build step to draw it? Recommended: `.board.js`. It opens from disk with no build, at the cost of being less pleasant to hand-edit.
+4. **Source format**: JSON in a script file, or Markdown? First recommended: JSON.
+   Answer: Markdown, with fenced blocks in hugo-warped's style. (Bruce, 2026-12-19)
 5. **Drawing**: how finished should frames look? Recommended, changed after review notes 1 and 2: two passes. Rough frames while the beats are being settled, then styled frames in the project's real palette and type, which can hold mocks or approved art. First asked as rough wireframes only, with no AI-generated pictures.
 6. **First real board**: wrpg or not-a-chef (note 9)? Recommended: wrpg's opening, from the title to the fighter waking up (`docs/story/intro.md` there). Its beats are written, with narration, sound, a camera move and a change of style, so it tests nearly every track. Then not-a-chef, to test a story with no plot.
 7. **Playing the board**: should the page play itself as a film's animatic does? First recommended: yes, after the still board works.
    Answer: No, static for now, like a comic book. (Bruce, 2026-12-19)
+8. **Where it's drawn first**: a Hugo hook needs a site, and neither this repo nor wrpg is one. A small preview site that ships with the skill, or one of your sites? Recommended: the small preview site. It can draw a storyboard from any project, and the hook can be copied to a theme when a site wants to publish one.
+   Answer: 
+9. **One fence per scene**, as drafted, or one per panel with prose between them? Recommended: per scene, so the page can be laid out as a comic.
+   Answer: 

@@ -94,7 +94,7 @@ Done when: the items below are in the plugins or `home/`, and each hook is teste
 Goal (proposed): a design skill that turns an idea into a storyboard, with set steps, a small set of shapes and a data format, so gaps in a flow show up before anyone draws a mock. (Asked for by Bruce, 2026-12-19)
 Done when (proposed): the skill is installed, and one real flow has been storyboarded with it and reviewed by Bruce.
 
-- [ ] Answer the storyboard round, questions 1 to 7 (`docs/design/storyboard.md` › Questions)
+- [ ] Answer the storyboard round, questions 1 to 9 (`docs/design/storyboard.md` › Questions)
 - [ ] Test the steps by hand on wrpg's opening: outline, questions, then a comic page (`docs/design/storyboards/wrpg-opening.outline.md`)
 - [ ] Mock the board shapes and frame kinds as one page, for Bruce to review (`docs/design/storyboard.md` › Board shapes)
 - [ ] Write the skill and its renderer (`docs/design/storyboard.md` › What the skill ships with)
