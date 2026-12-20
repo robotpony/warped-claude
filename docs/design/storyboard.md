@@ -29,11 +29,13 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
 11. **The skill starts with an outline, then asks about art direction and the type of thing being storyboarded.** (Bruce, 2026-12-19)
    Changes: › Steps is rewritten in that order. Gathering styles, which notes 2 and 4 put first, moves after the outline.
 12. **A storyboard is a form of Markdown, done the Hugo way: the outline grows fenced blocks, as in hugo-warped.** (Bruce, 2026-12-19)
-   Changes: › The fence replaces the JSON data format, and answers question 4. The outline and the board become one file.
+   Changes: `storyboard-format.md` replaces the JSON data format, and answers question 4. The outline and the board become one file.
 13. **Name the structures before designing the fence.** (Bruce, 2026-12-19)
    Changes: › Names is new, and the fence waits for it. The sections below keep their old words until the names are agreed, then change in one pass.
 14. **A list of core parts and a list of principles to work from.** (Bruce, pasted 2026-12-19, with research to follow)
    Changes: › Parts and › Principles are new. The names are agreed for now (questions 10, 11 and 13), and the sections below use them.
+15. **Do the research, update the notes, then propose a base format that follows Not a Chef and the other hugo-warped sites.** (Bruce, 2026-12-19)
+   Changes: `storyboard-research.md` holds the findings, and `storyboard-format.md` the format. Three proposals below give way to it: panel size no longer comes from time, parts carry over from panel to panel instead of each being filled in, and sound, narration and speech are written alike.
 
 ## Names
 
@@ -62,15 +64,15 @@ Proposed from note 13, for Bruce to edit in place. One name for each thing, used
 
 ### The layers
 
-| Name | Holds | Now in the fence as |
+| Name | Holds | In the fence as |
 |---|---|---|
 | **Action** | What's happening in the picture | plain text |
-| **Shot** | How close we are, and where the eye goes | `frame:` |
+| **Shot** | How close we are, and where the eye goes | `shot:` |
 | **Motion** | What moves, and how | `move:` |
-| **Sound** | Effects and music | `sound:` |
-| **Narration** | The narrator's words | `narration:` |
-| **Speech** | A character's words | `say:` |
-| **Lettering** | Words that exist in the world, on a sign or a screen | `shown:` |
+| **Sound** | Effects and music | an `sfx` row |
+| **Narration** | The narrator's words | a `cap` row |
+| **Speech** | A character's words | a row with their name |
+| **Lettering** | Words that exist in the world, on a sign or a screen | a `sign` row |
 | **Time** | How long the panel holds | `time:` |
 | **Feel** | The emotion, and where the energy is going | `feel:` |
 
@@ -86,7 +88,7 @@ Proposed from note 13, for Bruce to edit in place. One name for each thing, used
 
 ## Parts
 
-Bruce's list of core components, checked against the names above. The source wasn't given, so it's to be confirmed by the research.
+Bruce's list of core components, checked against the names above. The research backs it (`storyboard-research.md`).
 
 | In the list | Here | Change it suggests |
 |---|---|---|
@@ -173,7 +175,7 @@ Transitions sit between panels and use the same tracks: what carries across, wha
 
 Flow is read across the whole board: the Feel and Time tracks drawn as a line under the panels show the story's pacing, and where it sags.
 
-A track marked "none" is a decision. A blank one is a gap, and the board isn't complete.
+First proposed: a track marked "none" is a decision, and a blank one is a gap. Question 17 in `storyboard-format.md` replaces this with settings that carry over.
 
 ## Comic page
 
@@ -186,7 +188,7 @@ Proposed from note 10. How each track shows on a still page.
 | Movement | Motion lines and ghosted positions, or one action split over two or three narrow panels |
 | Sound | Lettering in the art, drawn the way it sounds |
 | Narration | Caption boxes for a narrator, balloons for a speaker |
-| Time | Panel width: a long hold is a wide panel, a quick beat is a narrow one |
+| Time | A note under the panel. Size is set on its own, since a big moment can be quick (`storyboard-research.md`) |
 | Feel | Colour, contrast and line weight, and whether the art stays in its border |
 | Transitions | The gutter between panels: narrow for a cut, wide for a jump in time, none when one thing runs into the next |
 
@@ -247,43 +249,14 @@ What a single panel shows.
 
 Two checks come from this table: a board that's all screens has lost the person, and a board with no outcome hasn't finished.
 
-## The fence
+## The format
 
-Proposed from note 12. It follows hugo-warped's shared grammar (`fences/README.md` there): keyword lines, cells split on `|`, `←` notes that are never drawn, and bad lines skipped with a warning. A new type starts in one project and gets its own page in hugo-warped when a second wants it, so it starts here.
-
-**One file, growing.** A storyboard is the outline's Markdown file. A heading is a scene, and its numbered beats come first. When the beats are agreed, the scene gets one `storyboard` fence, with a panel per beat. Prose around the fences holds direction and questions.
-
-**One fence per scene**, because a scene is a comic page or part of one, so its panels are laid out together. `flow` groups its rows the same way.
-
-| Line | Holds | Draws as |
-|---|---|---|
-| `panel: Name` | Starts a panel. The name is how a mock or a test points to it: `wires/build-complete` | Not drawn, except with the notes showing |
-| Plain text | The action: what's in the picture | The description, until there's art |
-| `art: file.png` | The picture, once approved | The picture |
-| `shown: TEXT` | Words in the world or on the screen | Lettering in the art |
-| `narration: Text` | The narrator | Caption box |
-| `say: Who \| Words` | Speech | Balloon |
-| `sound: …` | Sound, or `none` | Lettered effect |
-| `frame: …` | Framing | The crop; a note |
-| `move: …` | Movement, or `none` | Motion lines; a note |
-| `time: 3s` | How long it holds | Panel width |
-| `feel: …` | Emotion and energy | The pacing line under the scene |
-| `next: …` | The transition to the next panel | The gutter |
-| `caption: …` | One line for the whole scene, last | Under the block, as in every type |
-
-- **Only `panel:` and its plain text are needed** for a rough board. A track left out shows as a gap; `none` is a decision.
-- **`shown:`, `narration:` and `say:` can repeat**, and draw in the order written.
-- **Attributes**: `name` labels the scene, and `style` names the look it's drawn in, so wrpg's lab and its wireframe can differ.
-- **Plain text has to read on its own**: in Obsidian or on GitHub the fence is source, and should read like a shot list.
-
-Scenes 3 and 4 of `storyboards/wrpg-opening.outline.md` are written this way, as a test: one is all movement, the other all talk.
-
-Not settled in text yet: branches, loops and lanes (› Paths), and panels that overlap or run the full page.
+A Markdown file per storyboard: flat frontmatter, scenes as headings, beats as text, and a fence of panels in each scene. It's specified in `storyboard-format.md`, with its own questions, 14 to 17.
 
 ## What the skill ships with
 
 - `SKILL.md`: the steps, when to use it, and a done-check
-- `fence.md`: the fence's grammar, with examples, written to move to hugo-warped later
+- `panels.md`: the fence's grammar, with examples, written to move to hugo-warped later
 - `shapes.md`: paths and panel kinds
 - `template.md`: an empty outline
 - The Hugo hook and its CSS, which draw the fence as a comic page (question 8)

@@ -1,12 +1,20 @@
+---
+title: "wrpg opening"
+date: 2026-12-19
+draft: true
+medium: game opening
+stage: outline
+version: 1
+who: the player, who becomes the fighter
+trigger: they start the game
+outcome: they're alone inside a game nobody finished, with a narrator they can't trust, and they want to press the next key
+---
+
 # wrpg opening: outline
 
 A test of the storyboard skill's first step (`../storyboard.md` › Steps). The story is wrpg's own, from `docs/story/intro.md` in that repo, from the title to the fighter waking up. Nothing here changes that file. No look is chosen yet.
 
-Scenes 3 and 4 are expanded into `storyboard` fences, to try the format (`../storyboard.md` › The fence). The framing, movement, sound, times and feel in them are proposed.
-
-- **Who**: the player, who becomes the fighter
-- **Trigger**: they start the game
-- **Outcome**: they're alone inside a game nobody finished, with a narrator they can't trust, and they want to press the next key
+Scenes 3 and 4 are expanded into `panels` fences, to try the format (`../storyboard-format.md`). The framing, movement, sound, times and feel in them are proposed.
 
 ## Scene 1 · The title
 
@@ -26,34 +34,32 @@ Scenes 3 and 4 are expanded into `storyboard` fences, to try the format (`../sto
 8. We tip off the screen and follow its cable across the desk, along the floor and into the big machine.
 9. The cable becomes a line, and the line becomes the edge of a corridor.
 
-```storyboard {name="wires"}
+```panels {name="wires"}
 panel: Build complete
-One green-lit screen in the noisy lab.
-shown: BUILD COMPLETE. 0 ERRORS. 312 WARNINGS.
-frame: close-up, square on
-move: none
-sound: cheering, going muffled
-time: 2s
+One screen in the noisy lab.
+sign | BUILD COMPLETE. 0 ERRORS. 312 WARNINGS.
+sfx  | cheering, going muffled
+shot: close-up, square on
 feel: proud, with a wobble        ← 312 warnings is the joke
-next: no gutter; the view tips off the bottom of the screen
+time: 2s
+next: run-on | the view tips off the bottom of the screen
 
-panel: Into the cable
+panel: Into the cable | full
 The cable runs over the desk, along the floor and into the big machine.
-frame: follows the cable, floor level
-move: falling forward, getting faster
-sound: the cheer fades under a rising hum
-time: 4s
+sfx  | a hum, rising over the cheer
+shot: wide, low angle
+move: camera | falls along the cable, left to right, faster and faster
 feel: a slide you can't stop
-next: no gutter; the colour drains out along the cable
+time: 4s
+next: run-on | the colour drains out along the cable
 
 panel: A line becomes a place
 The cable is a white line on black, and the line is the edge of a corridor.
-frame: first person, looking down the corridor
-move: slows, then stops dead
-sound: one beep
-time: 3s
+sfx  | beep
+shot: first person, down the corridor
+move: camera | slows, then stops dead
 feel: alone
-next: cut
+time: 3s
 
 caption: From the lab, down the wires, into the game.
 ```
@@ -64,39 +70,31 @@ caption: From the lab, down the wires, into the game.
 11. The fighter objects: "I'm not a hero. I was on my way somewhere."
 12. The narrator carries on regardless: to walk forward, press up. "Up what?"
 
-```storyboard {name="waking"}
+```panels {name="waking"}
 panel: Four heroes
 An empty corridor. The party panel has one line of stats, and three that aren't there.
-narration: FOUR HEROES ENTER THE DUNGEON.
-narration: ONE HERO ENTERS THE DUNGEON.
-shown: SLOT NOT ENABLED
-frame: the player's own screen
-move: none
-sound: none                       ← silence after the fall
-time: 4s
+cap     | FOUR HEROES ENTER THE DUNGEON.
+cap     | ONE HERO ENTERS THE DUNGEON.
+sign    | SLOT NOT ENABLED
+shot: first person, down the corridor    ← holds for the whole scene; the stillness is the joke
 feel: deadpan
-next: cut
+control: none
+time: 4s
 
 panel: Not a hero
 The same corridor. Nothing has moved.
-say: Fighter | I'm not a hero. I was on my way somewhere.
-frame: the player's own screen
-move: none
-sound: none
+Fighter | I'm not a hero. I was on my way somewhere.
 time: 3s
-feel: put out
-next: cut
 
 panel: Up what?
 The same corridor, waiting for a key.
-narration: YOU ARE A BRAVE FIGHTER. TO WALK FORWARD, PRESS UP.
-say: Fighter | Up what?
-frame: the player's own screen
-move: a cursor blinks
-sound: one beep
-time: holds until a key is pressed
+cap     | YOU ARE A BRAVE FIGHTER. TO WALK FORWARD, PRESS UP.
+Fighter | Up what?
+sfx     | beep
+move: cursor | blinks
 feel: lonely and funny
-next: the player takes over
+control: player
+time: holds until a key is pressed
 
 caption: The fighter wakes up, and the narrator is already wrong.
 ```

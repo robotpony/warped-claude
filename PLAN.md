@@ -96,8 +96,9 @@ Done when (proposed): the skill is installed, and one real flow has been storybo
 
 - [ ] Answer the storyboard round, questions 1 to 13 (`docs/design/storyboard.md` › Questions)
 - [x] Agree the names for the structures, for now (Bruce, 2026-12-19) (`docs/design/storyboard.md` › Names)
-- [ ] Research how film, comics, games and UX teams name and lay out storyboards, to confirm the names, parts and principles (`docs/design/storyboard.md` › Parts)
-- [ ] Draw the `storyboard` fence with Hugo in this repo, packaged for the skill later (Bruce, 2026-12-19) (`docs/design/storyboard.md` › Questions, 8)
+- [x] Research how film, comics, games and UX teams name and lay out storyboards, to confirm the names, parts and principles (`docs/design/storyboard-research.md`)
+- [ ] Agree the base format, questions 14 to 17 (`docs/design/storyboard-format.md`)
+- [ ] Draw the `panels` fence with Hugo in this repo, packaged for the skill later (Bruce, 2026-12-19) (`docs/design/storyboard.md` › Questions, 8)
 - [ ] Test the steps by hand on wrpg's opening: outline, questions, then a comic page (`docs/design/storyboards/wrpg-opening.outline.md`)
 - [ ] Mock the paths and panel kinds as one page, for Bruce to review (`docs/design/storyboard.md` › Paths)
 - [ ] Write the skill and its renderer (`docs/design/storyboard.md` › What the skill ships with)
