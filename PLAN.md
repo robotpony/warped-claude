@@ -85,7 +85,7 @@ Done when: the items below are in the plugins or `home/`, and each hook is teste
 - [x] `commander:lead` points to the docs rule; `mocks.md` and `questions-panel.js` for the panel (`docs/design/global-rules.md` › Questions in mocks)
 - [x] Hook: block `git add -A`, `git add .` and a commit that names no files (`docs/design/global-rules.md` › Hook candidates)
 - [x] Hook: ask before commands that take the screen, quit apps or read the Keychain (`docs/design/global-rules.md` › Hook candidates)
-- [ ] Copy the commit scope hook into the projects that keep the message hook (`docs/design/global-rules.md` › Questions, round 2)
+- [ ] Copy the commit scope hook into the projects that keep the message hook: 13 done 2026-12-19, warped-cards and scorekeep left (`TODO.md`; `docs/design/global-rules.md` › Questions, round 2)
 - [ ] See the screen hook's prompt appear in a real session; only its output is tested so far
 - [ ] Ask the space-command commander whose plugin the `pbcopy` marker check belongs in (`docs/design/global-rules.md` › Hook candidates)
 
