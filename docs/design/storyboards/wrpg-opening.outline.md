@@ -54,7 +54,7 @@ next: run-on
 
 ```panel
 The cable runs over the desk, along the floor and into the big machine.
-size: full
+size: wide
 shot: wide, low angle
 feel: a slide you can't stop
 move: the view tips off the screen and falls along the cable, left to right, faster and faster
@@ -67,6 +67,7 @@ next: run-on
 
 ```panel
 The cable is a white line on black, and the line is the edge of a corridor.
+size: full
 swatches: wireframe
 elements: corridor
 shot: first person, down the corridor

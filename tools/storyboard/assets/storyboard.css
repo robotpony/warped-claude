@@ -1,43 +1,102 @@
-:root { --bg:#f4f3f0; --fg:#22211f; --dim:#6b6861; --rule:#cfccc4; color-scheme:light; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
-main { max-width:1180px; margin:0 auto; padding:32px 24px 80px; }
-h1 { margin:0; font-size:30px; } h2 { font-size:20px; margin:40px 0 12px; }
-.meta { color:var(--dim); margin:4px 0 16px; }
-header dl div { display:flex; gap:12px; } header dt { width:80px; flex:none; color:var(--dim); } header dd { margin:0; max-width:70ch; }
-header label { display:inline-block; margin-top:14px; cursor:pointer; }
-.prose { max-width:72ch; }
+/* Storyboard page. One grid, one type scale, one placeholder.
 
-.page { display:flex; flex-wrap:wrap; gap:30px 14px; }   /* rows fill, as a comic page does */
-.panel { flex:1 1 31%; display:flex; flex-direction:column; position:relative; min-width:0; }
-.panel:has(.size-small) { flex-basis:15%; }
-.panel:has(.size-wide) { flex-basis:60%; }
-.panel:has(.size-full) { flex-basis:100%; }
-.size-full .desc, .size-full img { min-height:380px; }
-.panel h3 { font-size:13px; font-weight:600; margin:0 0 4px; color:var(--dim); }
-.panel h3 span { font-variant-numeric:tabular-nums; margin-right:4px; }
-.pic { --paper:#fff; --ink:#222; --main:#888; --second:#bbb; --accent:#222; margin:0; display:flex; flex-direction:column; flex:1; }
-.desc, .pic img { width:100%; min-height:250px; margin:0; border:3px solid var(--ink); background:var(--paper); color:var(--ink); }
-.pic img { object-fit:cover; }
-.desc { display:flex; align-items:center; justify-content:center; text-align:center; padding:56px 12% 60px; font-size:15px; flex:1; }
-.sound { align-self:flex-end; margin:-42px 14px 14px; max-width:80%; transform:rotate(-3deg); font:italic 800 17px/1.1 "Comic Sans MS", "Chalkboard SE", cursive; color:var(--accent); background:var(--paper); padding:2px 6px; }
-.words { position:absolute; top:34px; left:12px; right:12px; display:flex; flex-direction:column; align-items:flex-start; gap:5px; font-size:13.5px; line-height:1.3; }
+   Grid: 12 columns, 24px gutters, 1120px wide. Prose takes 8 columns; panels take
+   small 3, normal 4, wide 8, full 12, so every row lines up with the text above it.
+   Frames in a row are one height (--row), and a full panel is taller (--row-full):
+   a panel's size changes its width, never the page's rhythm.
+
+   Type: a 1.25 scale from 16px: 12 (labels, notes), 14 (lettering), 16 (body),
+   20 (scenes), 31 (title). Lettering in the frame has its own fixed colours, as
+   in a printed comic; the swatch only colours the picture. */
+
+:root {
+  --bg:#f4f3f0; --fg:#22211f; --dim:#6b6861; --rule:#d6d3cb;
+  --cols:12; --gap:24px; --wide:1120px; --row:240px; --row-full:340px;
+  --t-label:12px; --t-letter:14px; --t-body:16px; --t-scene:20px; --t-title:31px;
+  --mono:ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:var(--t-body)/1.5 system-ui, sans-serif; }
+main { max-width:calc(var(--wide) + 2 * var(--gap)); margin:0 auto; padding:48px var(--gap) 96px; }
+code { font:0.875em var(--mono); }
+
+/* Header and prose: 8 of 12 columns */
+header, .prose > :not(h2) { max-width:calc((var(--wide) - 11 * var(--gap)) / 12 * 8 + 7 * var(--gap)); }
+h1 { margin:0; font-size:var(--t-title); line-height:1.2; letter-spacing:-0.01em; }
+.meta { margin:4px 0 24px; color:var(--dim); font-size:var(--t-label); text-transform:uppercase; letter-spacing:0.06em; }
+header dl { display:grid; grid-template-columns:96px 1fr; gap:4px var(--gap); margin:0; }
+header dl div { display:contents; }
+header dt { color:var(--dim); } header dd { margin:0; }
+header label { display:inline-flex; gap:6px; align-items:center; margin-top:24px; font-size:var(--t-label); color:var(--dim); cursor:pointer; }
+.prose h2, .scene h2 { font-size:var(--t-scene); line-height:1.3; margin:56px 0 16px; padding-top:16px; border-top:1px solid var(--rule); }
+.prose:first-of-type { margin-top:32px; }
+
+/* The page: panels on the 12-column grid */
+.scene { margin-bottom:8px; }
+/* Each panel is three subgrid rows (title, frame, notes), so frames in a row share
+   one height: the tallest frame's, and never less than --row. */
+.page { display:grid; grid-template-columns:repeat(var(--cols), 1fr); gap:32px var(--gap); }
+.panel { grid-column:span 4; grid-row:span 3; display:grid; grid-template-rows:subgrid; row-gap:0; min-width:0; }
+.pic { display:contents; }
+.panel:has(.size-small) { grid-column:span 3; }
+.panel:has(.size-wide)  { grid-column:span 8; }
+.panel:has(.size-full)  { grid-column:span 12; }
+
+/* Panel header: number, title, and how it leaves */
+.panel h3 { display:flex; gap:8px; align-items:baseline; margin:0 0 8px; font-size:var(--t-label); font-weight:600; line-height:1.3; }
+.panel h3 span { color:var(--dim); font-variant-numeric:tabular-nums; }
+.panel h3::after { margin-left:auto; color:var(--dim); font-weight:400; }
+.panel:has(.next-cut) h3::after      { content:"cut"; }
+.panel:has(.next-fade) h3::after     { content:"fade"; }
+.panel:has(.next-dissolve) h3::after { content:"dissolve"; }
+.panel:has(.next-wipe) h3::after     { content:"wipe"; }
+.panel:has(.next-run-on) h3::after   { content:"run-on →"; color:var(--fg); }
+
+/* The frame. Words on top, the picture note at the foot, sound at the foot's end. */
+.pic { --paper:#fff; --ink:#222; --main:#888; --second:#bbb; --accent:#222; margin:0; }
+.frame {
+  position:relative; min-height:var(--row);
+  display:grid; grid-template-rows:auto 1fr auto; gap:8px; padding:12px;
+  border:2px solid var(--ink); color:var(--ink);
+  /* Placeholder: the paper colour with a faint cross, the usual "art goes here" */
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), color-mix(in srgb, var(--ink) 16%, transparent) 50%, transparent calc(50% + 0.6px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.6px), color-mix(in srgb, var(--ink) 16%, transparent) 50%, transparent calc(50% + 0.6px)),
+    var(--paper);
+}
+.size-full .frame { min-height:var(--row-full); }
+.frame:has(img) { background:var(--paper); }
+.frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.next-run-on .frame { border-right-style:dashed; }
+
+.foot { grid-row:3; display:flex; align-items:flex-end; gap:12px; position:relative; }
+.desc { margin:0; max-width:36ch; padding:4px 8px; font-size:var(--t-label); line-height:1.4; font-style:italic;
+  background:var(--paper); color:var(--ink); border-left:2px solid var(--accent); }
+.desc::before { content:"Picture · "; font-style:normal; font-weight:600; }
+.sound { margin-left:auto; font:italic 800 var(--t-letter)/1.1 "Chalkboard SE", "Comic Sans MS", cursive;
+  color:var(--accent); background:var(--paper); padding:2px 6px; transform:rotate(-3deg); white-space:nowrap; }
+
+/* Lettering: captions square, balloons round, screen text in mono */
+.words { grid-row:1; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px;
+  font-size:var(--t-letter); line-height:1.3; }
 .words > * { margin:0; }
-.words p { background:#fff6d6; color:#222; border:1.5px solid #222; padding:4px 8px; }
+.words p { background:#fffbe9; color:#222; border:1.5px solid #222; padding:4px 8px; max-width:90%; }
 .words p:has(> code:only-child) { background:none; border:0; padding:0; }
-.words code { background:#111; color:#fff; border:1.5px solid #fff; padding:3px 7px; font:12px/1.4 ui-monospace, Menlo, monospace; }
-.words blockquote { align-self:flex-end; }
-.words blockquote p { background:#fff; border-radius:16px; padding:6px 12px; }
-.panel:has(.words > :nth-child(2)) .desc { padding-top:110px; }
-.panel:has(.words > :nth-child(3)) .desc { padding-top:140px; }
-/* run-on: the frame is open on the side that leads out */
-.next-run-on .desc, .next-run-on img { border-right:0; -webkit-mask:linear-gradient(90deg, #000 82%, transparent); mask:linear-gradient(90deg, #000 82%, transparent); }
-.next-run-on .sound { margin-right:18%; }
-.chips { display:inline-flex; gap:2px; margin-left:6px; vertical-align:-1px; } .chips i { width:11px; height:11px; border:1px solid var(--rule); }
-.notes { margin:6px 0 0; font-size:12px; line-height:1.4; color:var(--dim); }
-.notes div { display:flex; gap:8px; } .notes dt { width:62px; flex:none; } .notes dd { margin:0; color:var(--fg); }
-.notes .held dd { color:var(--dim); font-style:italic; }
-.notes .held dd::after { content:" (held)"; }
+.words code { display:inline-block; background:#111; color:#f4f4f4; border:1px solid #f4f4f4; padding:2px 6px; font:var(--t-label)/1.4 var(--mono); }
+.words blockquote { align-self:flex-end; max-width:85%; }
+.words blockquote p { background:#fff; border-radius:14px; padding:4px 12px; max-width:none; }
+
+/* Notes under the frame: one label column, values beside it */
+.notes { display:grid; grid-template-columns:64px 1fr; gap:2px 12px; align-content:start; margin:8px 0 0; font-size:var(--t-label); line-height:1.4; }
+.notes > div { display:contents; }
+.notes dt { color:var(--dim); } .notes dd { margin:0; }
+.notes .held dd { color:var(--dim); }
+.notes .held dd::after { content:" · held"; }
+.chips { display:flex; gap:2px; align-items:center; } .chips i { width:12px; height:12px; border:1px solid var(--rule); }
 .board:has(#notes:not(:checked)) .notes { display:none; }
-.sw { display:grid; gap:10px; } .sw i { float:left; width:64px; height:48px; margin-right:12px; border:1px solid var(--rule); }
-@media (max-width:760px) { .panel:has(.pic) { flex-basis:100%; } }
+
+.sw { display:grid; gap:12px; } .sw i { float:left; width:64px; height:48px; margin-right:12px; border:1px solid var(--rule); }
+
+@media (max-width:900px) { .panel, .panel:has(.size-small) { grid-column:span 6; } }
+@media (max-width:600px) { .panel, .panel:has(.pic) { grid-column:span 12 !important; } }

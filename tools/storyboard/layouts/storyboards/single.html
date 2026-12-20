@@ -19,7 +19,7 @@
       {{- $name := index (findRESubmatch `(?s)^[^>]*>(.*?)</h3>` $raw 1) 0 -}}
       {{- $pic := index (findRE `(?s)<figure class="pic.*?</figure>` $raw 1) 0 -}}
       {{- $words := replaceRE `(?s)^[^>]*>.*?</h3>` "" $raw | replaceRE `(?s)<figure class="pic.*?</figure>` "" | strings.TrimSpace -}}
-      <article class="panel"><h3><span>{{ $n }}.{{ add $j 1 }}</span> {{ index $name 1 | safeHTML }}</h3>{{ $pic | safeHTML }}{{ with $words }}<div class="words">{{ . | safeHTML }}</div>{{ end }}</article>
+      <article class="panel"><h3><span>{{ $n }}.{{ add $j 1 }}</span> {{ index $name 1 | safeHTML }}</h3>{{ with $words }}{{ $pic = replace $pic `<div class="frame">` (printf `<div class="frame"><div class="words">%s</div>` .) }}{{ end }}{{ $pic | safeHTML }}</article>
     {{- end -}}
     </div></section>
     {{- else -}}
