@@ -40,11 +40,17 @@ The story says the party came down the wires too, from outside, and no one in th
 
 ## Questions
 
-Asked 2026-12-19. Recommendation first.
+Asked 2026-12-19. Write on the `Answer:` lines, or change the beats above directly.
 
 1. **The beats**: are these twelve right, and in the right order? Recommended: yes.
+   Answer: 
 2. **The gap**: should beat 8 hint that someone else is in the cable? Recommended: yes, a small spark running ahead of us, with no explanation.
+   Answer: 
 3. **Type of thing**: a game's opening, as a cut scene that turns into play at beat 10? Recommended: yes. Beats 1 to 9 are then drawn as film-style panels, and 10 to 12 as the player's own screen.
+   Answer: 
 4. **The lab's look**: what should it be drawn like? Recommended: flat 1970s print illustration, in the browns, oranges and beige the story names, with slightly worn ink. Alternatives: a pixel-art cut scene, or a faded photograph.
+   Answer: 
 5. **The feel**: what should it feel like, and never feel like? Recommended: warm, dry and a little lonely; never a parody that laughs at the developers.
+   Answer: 
 6. **References**: any games, films, comics or art to draw from, or to stay away from?
+   Answer: 

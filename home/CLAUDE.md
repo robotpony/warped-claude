@@ -15,8 +15,10 @@ Every AI-generated image (banners, illustrations, icons, any site or project) is
 
 ## Docs for review
 
-A doc that needs Bruce's review is opened for him in VS Code at the handover point, not just named (Bruce, 2026-12-19).
+A doc that needs Bruce's review is opened for him at the handover point, not just named (Bruce, 2026-12-19). Copying from the terminal is a pain, so he reads and answers in the file.
 
+- **Markdown opens in Obsidian when the file is inside one of its vaults** (Bruce, 2026-12-19): `open "obsidian://open?path=<absolute path, URL-encoded>"`. The vaults are listed in `~/Library/Application Support/obsidian/obsidian.json`. A file outside them, or a diff, opens in VS Code as below.
+- **Questions in a doc each have an `Answer:` line** under them, so he can answer there. Read the file again before acting on it.
 - **One `code -r <file> [<file>…]` per review round**, with all of that round's docs, in the window he already has open.
 - **A doc he's already seen opens as a diff**: `code -r --diff <old> <new>`. The old copy comes from the commit he last reviewed (`git show <commit>:<path>`) and goes in the session's scratchpad, never the repo.
 - **Say in chat which files were opened and what to look at in each**, with the questions for that round.

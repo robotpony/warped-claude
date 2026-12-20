@@ -13,6 +13,8 @@ Asked for by Bruce through the frugal-bot commander, 2026-12-13. For `home/CLAUD
 > - **Say in chat which files were opened and what to look at in each**, with the questions for that round.
 > - HTML mocks and site previews still open in Chrome.
 
+Changed by Bruce, 2026-12-19: Markdown opens in Obsidian where it can (a file inside a vault), and VS Code is the fallback and the place for diffs. Questions in a doc get an `Answer:` line, so nothing has to be copied from the terminal.
+
 ## Questions in mocks (decided)
 
 Asked for by Bruce through the space-command commander, 2026-12-14. For `home/CLAUDE.md`:
