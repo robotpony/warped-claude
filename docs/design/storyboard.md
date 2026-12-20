@@ -18,6 +18,10 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
    Changes: the skill looks after the set, not just the board. A change to one piece means checking the others (› The design set).
 6. **A storyboard needs a defined list of pieces to be considered complete.** (Bruce, 2026-12-19)
    Changes: a first list is in › The design set, for Bruce to mark up.
+7. **Mocks are required for a complete storyboard, but can be pulled out of it as needed.** (Bruce, 2026-12-19)
+   Changes: mocks aren't a stage to finish first. A frame that needs more detail has a mock pulled from it, starting from that frame's screen, style and direction, and the frame then links to the mock.
+8. **Sound, motion, movement, narration, flow and the rest are all included. Think movie-level storyboards, especially for apps that tell a real story.** (Bruce, 2026-12-19)
+   Changes: the draft ruled film-style boards out, and that's reversed. A frame carries tracks, as a film board does (› Frame tracks), and the set gains motion, sound and voice guides.
 
 ## The design set
 
@@ -28,11 +32,15 @@ Proposed from notes 4 to 6. The pieces that belong together, and what each needs
 | Story | Who, trigger and outcome are named | Ask the user | One board |
 | Direction | A few lines say how the app should feel, and what it should never feel like | Ask the user | The project |
 | Frames | Every beat has a styled frame with a caption, ending in an outcome | Draw them | One board |
+| Tracks | Every frame has each track filled in, or marked "none" on purpose (› Frame tracks) | Write them | One board |
 | Transitions | Every join says what moves, how, and how it should feel | Write them | One board |
 | Colour guide | Swatches have names, values and uses, in light and dark if the app has both | Side-quest | The project |
 | Type and style guide | Typefaces, sizes, spacing, and the look of common parts | Side-quest | The project |
 | Art samples | At least one approved sample of each kind of art the app uses (icons, illustration, texture) | Side-quest; AI-generated art needs approval first | The project |
-| Mocks | Each key screen has a mock, linked from its frames | List them as the next work | The project |
+| Motion guide | Speeds, easing and the few signature movements are named | Side-quest | The project |
+| Sound guide | Each kind of sound has a character and a sample or reference, or the project says it's silent | Side-quest | The project |
+| Voice guide | How narration and interface words read, with examples | Side-quest | The project |
+| Mocks | Each key screen has a mock, linked from its frames | Pull it from its frame | The project |
 
 How the set stays together:
 
@@ -40,6 +48,26 @@ How the set stays together:
 - **A change to one piece flags the others that use it.** A new palette marks every board and mock drawn with the old one "to check". They're updated or confirmed in the same round.
 - **A new version when the direction changes**, not for every fix, with a line on what changed and why. That list is the record of how the design evolved.
 - **Complete** means every piece is approved and nothing is marked "to check".
+
+## Frame tracks
+
+Proposed from note 8. What runs through each frame besides its picture, borrowed from film boards.
+
+| Track | Says | Example |
+|---|---|---|
+| Action | What the person does, and what the app does back | She drags the card; the stack parts to make room |
+| Framing | How close we are, and where the eye goes | Close on the card, the rest of the desk soft |
+| Movement | What moves within the frame, and how | The card lifts, tilts and settles |
+| Sound | Effects, music, or silence on purpose | Paper slide, then a soft tap |
+| Narration | Words spoken or shown that carry the story, in the app's voice | "Right where you left it." |
+| Time | How long the frame holds | 1.5 seconds |
+| Feel | The emotion at this point, and whether energy is rising or falling | Relief, settling |
+
+Transitions sit between frames and use the same tracks: what carries across, what moves, what's heard and how long it takes. Frames group into scenes, and scenes into the story, so a long board can be read at any of the three levels.
+
+Flow is read across the whole board: the Feel and Time tracks drawn as a line under the frames show the story's pacing, and where it sags.
+
+A track marked "none" is a decision. A blank one is a gap, and the board isn't complete.
 
 ## Where it fits
 
@@ -51,7 +79,7 @@ A brief says why. A mock says what one screen looks like. Nothing in between sho
 | **Storyboard** | What happens, in what order, to whom? | this skill |
 | Mock | What does this screen look like? | `commander:lead` › `mocks.md` |
 
-It isn't a flowchart of every path, a screen spec, or a film storyboard with camera moves.
+It isn't a flowchart of every path or a screen spec. It is as full as a film storyboard, with sound, movement, narration and timing (note 8).
 
 ## Steps
 
@@ -171,9 +199,10 @@ Rules for the format:
 
 Phase 7, asked 2026-12-19. Recommendation first.
 
-1. **What it's for**: product and interface flows first, with games and video left for later? Recommended: yes. The game-jams `Scenes` table already covers games, and video needs shots and timing, which is a different format.
+1. **What it's for**: product and interface flows first, with games and video left for later? Partly answered by note 8: movie-level boards, especially for apps that tell a real story. Still open: whether games and video themselves are in the first version. Recommended, changed: games yes, since the tracks now cover them; video later.
 2. **"Shapes"**: did you mean both levels, the board's arrangement and the kinds of frame? Recommended: both, as drafted.
 3. **Home**: a new `design` plugin (`/design:storyboard`), rather than adding it to `product` or `mx`? Recommended: yes. `mocks.md` and the questions panel could move there later.
 4. **Source format**: JSON in a `.board.js` file, as above, or Markdown you can edit by hand, with a build step to draw it? Recommended: `.board.js`. It opens from disk with no build, at the cost of being less pleasant to hand-edit.
 5. **Drawing**: how finished should frames look? Recommended, changed after review notes 1 and 2: two passes. Rough frames while the beats are being settled, then styled frames in the project's real palette and type, which can hold mocks or approved art. First asked as rough wireframes only, with no AI-generated pictures.
-6. **First real board**: which project should it be tested on? Recommended: frugal-bot or job-search-tools, since both already have mocks to compare against.
+6. **First real board**: which project should it be tested on? Recommended, changed after note 8: one that tells a real story, so every track gets used, which frugal-bot and job-search-tools may not. Bruce to name it.
+7. **Playing the board**: should the page play itself as a film's animatic does, holding each frame for its time with transitions, narration and sound? Recommended: yes, after the still board works. Pacing is hard to judge from stills, and the Time track already holds what it needs.
