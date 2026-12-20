@@ -30,6 +30,57 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
    Changes: › Steps is rewritten in that order. Gathering styles, which notes 2 and 4 put first, moves after the outline.
 12. **A storyboard is a form of Markdown, done the Hugo way: the outline grows fenced blocks, as in hugo-warped.** (Bruce, 2026-12-19)
    Changes: › The fence replaces the JSON data format, and answers question 4. The outline and the board become one file.
+13. **Name the structures before designing the fence.** (Bruce, 2026-12-19)
+   Changes: › Names is new, and the fence waits for it. The sections below keep their old words until the names are agreed, then change in one pass.
+
+## Names
+
+Proposed from note 13, for Bruce to edit in place. One name for each thing, used the same way in the docs, the fence and the skill.
+
+### The structure, largest first
+
+| Name | Is | In wrpg's opening | Not called |
+|---|---|---|---|
+| **Design set** | Every design piece a project shares, versioned together | wrpg's boards, looks, guides and mocks | |
+| **Storyboard** (board) | One story, start to finish, in one Markdown file | The opening | flow (already a fence) |
+| **Scene** | A run of beats in one place, with one look | Down the wires | section, sequence |
+| **Beat** | One thing that happens, as a sentence. Story, not picture | "The fighter objects" | step, event |
+| **Panel** | One drawn box. A beat takes one panel or several | The screen, square on | frame, cell |
+| **Layer** | One thing a panel carries besides its picture: sound, speech, time and so on | "One beep" | track, field |
+
+### Between and around
+
+| Name | Is | In wrpg's opening | Not called |
+|---|---|---|---|
+| **Transition** | What happens between two panels or two scenes | The view tips off the screen | join, next |
+| **Gutter** | The space that draws a transition on the page | None: the panels run together | |
+| **Strip** | A row of panels | The fall, as one long row | row |
+| **Path** | The order the panels are read in: line, branch, loop, lanes, before and after | A line | shape, flow |
+| **Pacing** | Time and feel read across a scene | Slow, a held breath, a burst, a fall | |
+
+### The layers
+
+| Name | Holds | Now in the fence as |
+|---|---|---|
+| **Action** | What's happening in the picture | plain text |
+| **Shot** | How close we are, and where the eye goes | `frame:` |
+| **Motion** | What moves, and how | `move:` |
+| **Sound** | Effects and music | `sound:` |
+| **Narration** | The narrator's words | `narration:` |
+| **Speech** | A character's words | `say:` |
+| **Lettering** | Words that exist in the world, on a sign or a screen | `shown:` |
+| **Time** | How long the panel holds | `time:` |
+| **Feel** | The emotion, and where the energy is going | `feel:` |
+
+### The design
+
+| Name | Is | In wrpg's opening | Not called |
+|---|---|---|---|
+| **Medium** | The type of thing being storyboarded | A game's opening | type, kind |
+| **Direction** | What it should feel like, and never feel like, in words | Open, question 5 in the outline | |
+| **Look** | One named way of drawing: palette, type, line and texture. A scene has one | The lab's, and the wireframe's | style, theme |
+| **Guide** | A shared reference in the design set: colour, type, motion, sound or voice | None yet | |
+| **Stage** | How far along a board is: outline, rough, final | Outline | |
 
 ## The design set
 
@@ -204,6 +255,14 @@ Phase 7, asked 2026-12-19. Recommendation first.
 7. **Playing the board**: should the page play itself as a film's animatic does? First recommended: yes, after the still board works.
    Answer: No, static for now, like a comic book. (Bruce, 2026-12-19)
 8. **Where it's drawn first**: a Hugo hook needs a site, and neither this repo nor wrpg is one. A small preview site that ships with the skill, or one of your sites? Recommended: the small preview site. It can draw a storyboard from any project, and the hook can be copied to a theme when a site wants to publish one.
-   Answer: 
+   Answer: Hugo in this repo to start, packaged for the skill later. (Bruce, 2026-12-19)
 9. **One fence per scene**, as drafted, or one per panel with prose between them? Recommended: per scene, so the page can be laid out as a comic.
+   Answer: To be decided, after the names. (Bruce, 2026-12-19)
+10. **Panel or frame**: which word for one drawn box? Recommended: panel. It's the comic word, and "frame" also means framing. The catch is that "panel" is also the questions panel, and a `tabs` panel.
+   Answer: 
+11. **Beats and panels**: keep them as two things, so one beat can take several panels? Recommended: yes. Beats are agreed as story before anyone decides how many pictures they take.
+   Answer: 
+12. **Layer or track**: which word for what a panel carries? Recommended: layer. "Track" suggests something that plays, and boards are static.
+   Answer: 
+13. **The rest of the names**: good as listed? Change any in the tables.
    Answer: 
