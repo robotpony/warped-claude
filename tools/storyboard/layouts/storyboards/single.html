@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- /* "##" sections become scenes; their "###" sections become panels. */ -}}
+<main class="board">
+<header><h1>{{ .Title }}</h1>
+<p class="meta">{{ with .Params.medium }}{{ . }} · {{ end }}{{ with .Params.stage }}{{ . }} · {{ end }}version {{ .Params.version | default 1 }} · {{ .Date.Format "2006-01-02" }}</p>
+<dl>{{ $p := .Params }}{{ range slice "who" "trigger" "outcome" "direction" }}{{ $k := . }}{{ with index $p $k }}<div><dt>{{ $k }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}</dl>
+<label><input type="checkbox" id="notes" checked> Notes</label></header>
+{{- $n := 0 -}}
+{{- range $i, $sec := split .Content "<h2" -}}
+  {{- $parts := split $sec "<h3" -}}
+  {{- if eq $i 0 -}}
+    <section class="prose">{{ replaceRE `(?s)^.*?</h1>` "" $sec | safeHTML }}</section>
+  {{- else -}}
+    {{- if gt (len $parts) 1 -}}
+    {{- $n = add $n 1 -}}
+    <section class="scene">{{ printf "<h2%s" (index $parts 0) | safeHTML }}
+    <div class="page">
+    {{- range $j, $raw := after 1 $parts -}}
+      {{- $name := index (findRESubmatch `(?s)^[^>]*>(.*?)</h3>` $raw 1) 0 -}}
+      {{- $pic := index (findRE `(?s)<figure class="pic.*?</figure>` $raw 1) 0 -}}
+      {{- $words := replaceRE `(?s)^[^>]*>.*?</h3>` "" $raw | replaceRE `(?s)<figure class="pic.*?</figure>` "" | strings.TrimSpace -}}
+      <article class="panel"><h3><span>{{ $n }}.{{ add $j 1 }}</span> {{ index $name 1 | safeHTML }}</h3>{{ $pic | safeHTML }}{{ with $words }}<div class="words">{{ . | safeHTML }}</div>{{ end }}</article>
+    {{- end -}}
+    </div></section>
+    {{- else -}}
+    {{- /* A scene still in outline keeps its number. */ -}}
+    {{- if findRE `^[^>]*>Scene ` $sec 1 }}{{ $n = add $n 1 }}{{ end -}}
+    <section class="prose">{{ printf "<h2%s" $sec | safeHTML }}</section>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+</main>
+{{ end }}

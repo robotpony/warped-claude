@@ -8,7 +8,7 @@ version: 1
 who: the player, who becomes the fighter
 trigger: they start the game
 outcome: they're alone inside a game nobody finished, with a narrator they can't trust, and they want to press the next key
-swatches:                         # none of these files exist yet: they're the side-quests
+swatches:                         # drafted; the elements below are still side-quests
   - design/swatches/lab-1977.md
   - design/swatches/wireframe.md
 elements:

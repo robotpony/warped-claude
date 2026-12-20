@@ -1,0 +1,66 @@
+{{- /* The picture half of a storyboard panel. Format: docs/design/storyboard-format.md.
+   storyboards/single.html puts it together with the heading and text around it. */ -}}
+{{- $pg := .Page -}}
+{{- $known := slice "art" "size" "shot" "feel" "swatches" "brushes" "elements" "move" "sound" "time" "next" -}}
+{{- $held := slice "shot" "feel" "swatches" "brushes" -}}
+{{- $v := dict -}}
+{{- $text := slice -}}
+{{- range split .Inner "\n" -}}
+  {{- $l := replaceRE `(^|\s+)(←|<-).*$` "" . | strings.TrimSpace -}}
+  {{- if findRE `^[a-z][a-z-]*:(\s|$)` $l -}}
+    {{- $k := index (split $l ":") 0 -}}
+    {{- $val := strings.TrimSpace (strings.TrimPrefix (printf "%s:" $k) $l) -}}
+    {{- if not (in $known $k) -}}
+      {{- warnf "panel [unknown-keyword]: skipped %q in %s" $l $.Position -}}
+    {{- else if isset $v $k -}}
+      {{- warnf "panel [duplicate-keyword]: skipped %q in %s" $l $.Position -}}
+    {{- else -}}
+      {{- $v = merge $v (dict $k $val) -}}
+    {{- end -}}
+  {{- else if $l -}}
+    {{- $text = $text | append $l -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $text -}}{{- warnf "panel [missing-description]: nothing says what's in the picture in %s" .Position -}}{{- end -}}
+
+{{- /* Settings that hold until a panel changes them. */ -}}
+{{- $new := slice -}}
+{{- range $held -}}
+  {{- $key := printf "sb-%s" . -}}
+  {{- if eq $.Ordinal 0 -}}{{- $pg.Store.Delete $key -}}{{- end -}}
+  {{- if isset $v . -}}
+    {{- $pg.Store.Set $key (index $v .) -}}
+    {{- $new = $new | append . -}}
+  {{- else -}}
+    {{- with $pg.Store.Get $key -}}{{- $v = merge $v (dict $key .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* The palette: named here, held, or the first the frontmatter lists. */ -}}
+{{- $names := slice -}}
+{{- range $pg.Params.swatches -}}{{- $names = $names | append (path.BaseName .) -}}{{- end -}}
+{{- $sw := or (index $v "swatches") (index $v "sb-swatches") (index $names 0) -}}
+{{- $style := "" -}}
+{{- with $sw -}}
+  {{- if not (in $names .) -}}{{- warnf "panel [unknown-swatch]: %q isn't in the frontmatter's swatches, in %s" . $.Position -}}{{- end -}}
+  {{- with site.GetPage (printf "/swatches/%s" .) -}}
+    {{- range findRESubmatch `(?m)^([a-z-]+)\s*\|\s*(#[0-9a-fA-F]{6})` .RawContent -}}
+      {{- $style = printf "%s--%s:%s;" $style (index . 1) (index . 2) -}}
+    {{- end -}}
+  {{- else -}}{{- warnf "panel [missing-swatch]: no file for %q yet, in %s" . $.Position -}}{{- end -}}
+{{- end -}}
+{{- $size := index $v "size" | default "normal" -}}
+{{- if not (in (slice "normal" "small" "wide" "full") $size) -}}{{- warnf "panel [unknown-size]: %q in %s" $size .Position -}}{{- $size = "normal" -}}{{- end -}}
+{{- $next := index $v "next" | default "cut" -}}
+{{- if not (in (slice "cut" "fade" "dissolve" "wipe" "run-on") $next) -}}{{- warnf "panel [unknown-transition]: %q in %s" $next .Position -}}{{- $next = "cut" -}}{{- end -}}
+{{- $desc := delimit $text " " -}}
+<figure class="pic size-{{ $size }} next-{{ $next }}" style="{{ $style | safeCSS }}">
+{{- with index $v "art" }}<img src="{{ . }}" alt="{{ $desc }}">{{ else }}<p class="desc">{{ $desc }}</p>{{ end -}}
+{{- with index $v "sound" }}<span class="sound">{{ . }}</span>{{ end -}}
+<dl class="notes">
+{{- range slice "shot" "feel" "swatches" "brushes" "elements" "move" "time" -}}
+  {{- $k := . -}}
+  {{- with index $v $k }}<div><dt>{{ $k }}</dt><dd>{{ . }}</dd></div>{{ else }}{{ with index $v (printf "sb-%s" $k) }}<div class="held"><dt>{{ $k }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end -}}
+{{- end -}}
+{{- with $style }}<div><dt>colours</dt><dd class="chips">{{ range slice "paper" "ink" "main" "second" "accent" }}<i style="background:var(--{{ . | safeCSS }})"></i>{{ end }}</dd></div>{{ end -}}
+<div><dt>next</dt><dd>{{ $next }}</dd></div></dl></figure>

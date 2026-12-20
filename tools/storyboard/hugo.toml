@@ -1,0 +1,18 @@
+# Draws storyboards and swatches from docs/design/. Run tools/storyboard/preview.sh.
+baseURL = "/"
+title = "Storyboards"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+buildDrafts = true
+
+[[module.mounts]]
+source = "../../docs/design/storyboards"
+target = "content/storyboards"
+[[module.mounts]]
+source = "../../docs/design/swatches"
+target = "content/swatches"
+[[module.mounts]]
+source = "layouts"
+target = "layouts"
+[[module.mounts]]
+source = "assets"
+target = "assets"

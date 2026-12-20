@@ -1,0 +1,11 @@
+{{- /* name | #value | use */ -}}
+<div class="sw">
+{{- range split .Inner "\n" -}}
+  {{- $c := split . "|" -}}
+  {{- if eq (len $c) 3 -}}
+    <div><i style="background:{{ strings.TrimSpace (index $c 1) | safeCSS }}"></i><b>{{ strings.TrimSpace (index $c 0) }}</b> <code>{{ strings.TrimSpace (index $c 1) }}</code><br>{{ strings.TrimSpace (index $c 2) }}</div>
+  {{- else if strings.TrimSpace . -}}
+    {{- warnf "swatch: skipped %q (want \"name | #value | use\") in %s" . $.Position -}}
+  {{- end -}}
+{{- end -}}
+</div>

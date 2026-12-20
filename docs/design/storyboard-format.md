@@ -33,14 +33,13 @@ Headings and paragraphs on their own are the outline. Adding a fence to a panel 
 
 ## The fence
 
-The plain text says what's in the picture. It's required, because it stands in for the art until there is some, and is the picture's alt text after that. Everything else is optional:
+The plain text says what's in the picture. It's required, because it stands in for the art until there is some, and is the picture's alt text after that. Light goes in it too ("lit from inside"). The 11 fields are optional (Bruce, 2026-12-20):
 
 | Keyword | Says | Left out, it means |
 |---|---|---|
 | `art:` | The image file, once there is one | Draw the plain text in a box |
 | `size:` | `small`, `wide` or `full` | Ordinary |
 | `shot:` | Distance and angle: `close-up`, `wide, low angle` | Same as the last panel |
-| `light:` | The light | Same as the last panel |
 | `feel:` | The emotion | Same as the last panel |
 | `swatches:`, `brushes:` | Which palette and marks to draw with (› Pointing at the design) | Same as the last panel |
 | `elements:` | Which shared things are in the picture | None |
@@ -130,16 +129,22 @@ size: wide
 
 A fence's hook sees only its own block, not the heading and paragraphs around it. So the hook draws the picture, and a storyboard page layout groups each `###` section into a panel box and lays the boxes out. Other sites need both pieces to show a board as a comic. Without them it's still a readable page of headings, text and pictures.
 
+`tools/storyboard/` in this repo has both, for now. `preview.sh` there serves the boards at http://127.0.0.1:1325, and warns about unknown fields, sizes, transitions and swatches with no file.
+
+## A swatch file
+
+Proposed. Markdown like the rest, with one fence of `name | #value | use` rows. Five names, the same in every swatch, so a board can change palette without changing anything else: `paper`, `ink`, `main`, `second` and `accent`. The first two are `docs/design/swatches/lab-1977.md` and `wireframe.md`.
+
 ## Left out of the base
 
 - Branches, loops and lanes.
 - Exact page layout. The page fills rows from the sizes.
 - App and game extras, such as screen states or who's in control.
-- What's inside a swatch, brush or element file.
+- What's inside a brush or element file.
 
 ## Questions
 
 Continues the numbering in `storyboard.md`. An earlier version put a whole scene's panels, words included, in one fence (questions 14 to 16); Bruce turned it down (2026-12-19).
 
-17. **Shot, light and feel hold until a panel changes them**, so they're only written when they change? Recommended: yes.
-    Answer: 
+17. **Shot, feel, swatches and brushes hold until a panel changes them**, so they're only written when they change? Recommended: yes.
+    Answer: Yes, with the field list. (Bruce, 2026-12-20)

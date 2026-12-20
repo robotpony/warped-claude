@@ -1,0 +1,43 @@
+:root { --bg:#f4f3f0; --fg:#22211f; --dim:#6b6861; --rule:#cfccc4; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:32px 24px 80px; }
+h1 { margin:0; font-size:30px; } h2 { font-size:20px; margin:40px 0 12px; }
+.meta { color:var(--dim); margin:4px 0 16px; }
+header dl div { display:flex; gap:12px; } header dt { width:80px; flex:none; color:var(--dim); } header dd { margin:0; max-width:70ch; }
+header label { display:inline-block; margin-top:14px; cursor:pointer; }
+.prose { max-width:72ch; }
+
+.page { display:flex; flex-wrap:wrap; gap:30px 14px; }   /* rows fill, as a comic page does */
+.panel { flex:1 1 31%; display:flex; flex-direction:column; position:relative; min-width:0; }
+.panel:has(.size-small) { flex-basis:15%; }
+.panel:has(.size-wide) { flex-basis:60%; }
+.panel:has(.size-full) { flex-basis:100%; }
+.size-full .desc, .size-full img { min-height:380px; }
+.panel h3 { font-size:13px; font-weight:600; margin:0 0 4px; color:var(--dim); }
+.panel h3 span { font-variant-numeric:tabular-nums; margin-right:4px; }
+.pic { --paper:#fff; --ink:#222; --main:#888; --second:#bbb; --accent:#222; margin:0; display:flex; flex-direction:column; flex:1; }
+.desc, .pic img { width:100%; min-height:250px; margin:0; border:3px solid var(--ink); background:var(--paper); color:var(--ink); }
+.pic img { object-fit:cover; }
+.desc { display:flex; align-items:center; justify-content:center; text-align:center; padding:56px 12% 60px; font-size:15px; flex:1; }
+.sound { align-self:flex-end; margin:-42px 14px 14px; max-width:80%; transform:rotate(-3deg); font:italic 800 17px/1.1 "Comic Sans MS", "Chalkboard SE", cursive; color:var(--accent); background:var(--paper); padding:2px 6px; }
+.words { position:absolute; top:34px; left:12px; right:12px; display:flex; flex-direction:column; align-items:flex-start; gap:5px; font-size:13.5px; line-height:1.3; }
+.words > * { margin:0; }
+.words p { background:#fff6d6; color:#222; border:1.5px solid #222; padding:4px 8px; }
+.words p:has(> code:only-child) { background:none; border:0; padding:0; }
+.words code { background:#111; color:#fff; border:1.5px solid #fff; padding:3px 7px; font:12px/1.4 ui-monospace, Menlo, monospace; }
+.words blockquote { align-self:flex-end; }
+.words blockquote p { background:#fff; border-radius:16px; padding:6px 12px; }
+.panel:has(.words > :nth-child(2)) .desc { padding-top:110px; }
+.panel:has(.words > :nth-child(3)) .desc { padding-top:140px; }
+/* run-on: the frame is open on the side that leads out */
+.next-run-on .desc, .next-run-on img { border-right:0; -webkit-mask:linear-gradient(90deg, #000 82%, transparent); mask:linear-gradient(90deg, #000 82%, transparent); }
+.next-run-on .sound { margin-right:18%; }
+.chips { display:inline-flex; gap:2px; margin-left:6px; vertical-align:-1px; } .chips i { width:11px; height:11px; border:1px solid var(--rule); }
+.notes { margin:6px 0 0; font-size:12px; line-height:1.4; color:var(--dim); }
+.notes div { display:flex; gap:8px; } .notes dt { width:62px; flex:none; } .notes dd { margin:0; color:var(--fg); }
+.notes .held dd { color:var(--dim); font-style:italic; }
+.notes .held dd::after { content:" (held)"; }
+.board:has(#notes:not(:checked)) .notes { display:none; }
+.sw { display:grid; gap:10px; } .sw i { float:left; width:64px; height:48px; margin-right:12px; border:1px solid var(--rule); }
+@media (max-width:760px) { .panel:has(.pic) { flex-basis:100%; } }
