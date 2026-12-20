@@ -26,6 +26,8 @@ Bruce's notes on the draft, cleaned up as they come in, each with what it change
    Changes: a story can be a plot, or a way of doing something. Both are candidates for the first board (question 6).
 10. **Boards stay static for now, like a comic book.** (Bruce, 2026-12-19)
    Changes: no playback. The tracks have to read on a still page, so the board borrows how comics do it (› Comic page).
+11. **The skill starts with an outline, then asks about art direction and the type of thing being storyboarded.** (Bruce, 2026-12-19)
+   Changes: › Steps is rewritten in that order. Gathering styles, which notes 2 and 4 put first, moves after the outline.
 
 ## The design set
 
@@ -106,14 +108,15 @@ It isn't a flowchart of every path or a screen spec. It is as full as a film sto
 
 ## Steps
 
-Each step ends with something to look at. The user reviews after steps 2 and 5.
+Rewritten from the review notes. The user reviews after steps 1, 2 and 5.
 
-1. **Set the story.** Who, where they are, what sets them off, and what's true at the end that wasn't before. One person, one goal. If there's a brief, take these from it.
-2. **Write the beats.** Five to nine plain sentences, one event each, with no interface in them ("She finds the recipe she saved last week"). This is the cheapest place to fix the story, so it's reviewed as text.
-3. **Pick the shape** (› Board shapes). Start with a line; move to another shape only when the story won't fit one.
-4. **Draw the frames.** Each beat becomes one frame of one kind (› Frame kinds), drawn rough, with real content and a caption. Mark the one thing the person does in it.
-5. **Walk it.** Read the captions alone: do they tell the story? Then check each join: how does the person get from this frame to the next, and what if they don't? Gaps become new frames or numbered questions.
-6. **Hand it off.** List the screens the board needs, each pointing to its frames. Those are the mocks to make, and the board's path is the first test to write.
+1. **Outline.** Who, trigger and outcome, then scenes and their beats: plain sentences, one event each, with no look chosen. End with the pacing in a line and any gaps found. If the story is already written somewhere, take it from there and point to it.
+2. **Ask.** What type of thing is this (an app flow, a game opening, a site, a how-to), and what's the art direction: look, feel, what it should never feel like, references? Numbered questions, each with a recommendation drawn from the outline. Nothing is drawn before these are answered.
+3. **Gather the design set** (› The design set). List what the project has and what's missing. Each missing piece becomes a side-quest with its own review.
+4. **Rough page.** Pick the board shape, then lay out the panels: size, framing and captions, with every track filled in or marked "none" (› Frame tracks).
+5. **Walk it.** Read the captions alone, then check each gutter: what carries across, and what if the person doesn't follow? Gaps become new panels or numbered questions.
+6. **Styled page.** Draw the panels from the approved design set.
+7. **Pull mocks** from the key frames as they're needed, and mark the set complete when every piece is approved.
 
 ## Board shapes
 
