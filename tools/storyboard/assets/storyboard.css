@@ -1,50 +1,69 @@
-/* Storyboard page. One grid, one type scale, one placeholder.
+/* Storyboard page · design stylesheet (docs/design/design-stylesheet.md).
+   Direction: a working board pinned up in a quiet studio: plain page, the panels
+   carry the colour. Refs: a printed comic page; a Dark Horse script page.
 
-   Grid: 12 columns, 24px gutters, 1120px wide. Prose takes 8 columns; panels take
-   small 3, normal 4, wide 8, full 12, so every row lines up with the text above it.
-   Frames in a row are one height (--row), and a full panel is taller (--row-full):
-   a panel's size changes its width, never the page's rhythm.
+   Grid: 12 columns, 24px gutters, 1120px wide. Header and prose span 8.
+   Panels span small 3, normal 4, wide 8, full 12. Each panel is three subgrid
+   rows (title, frame, notes), so frames in a row share one height: the tallest
+   frame's, and at least --row (--row-full for a full panel).
 
-   Type: a 1.25 scale from 16px: 12 (labels, notes), 14 (lettering), 16 (body),
-   20 (scenes), 31 (title). Lettering in the frame has its own fixed colours, as
-   in a printed comic; the swatch only colours the picture. */
+   Type: a 1.25 scale from 16px: 12 label (titles of panels, notes, meta),
+   14 lettering (captions, balloons, sound), 16 body, 20 scene, 31 title.
+   Line heights: 1.5 body, 1.4 label, 1.3 lettering and headings. System sans;
+   mono for screen text; a hand face for sound only.
+
+   Space: 4, 8, 16, 24, 32, 48, 64, 96. Lines: 1px hairline, 2px frame.
+
+   Colour: the page is neutral (bg, fg, dim, rule). A panel's swatch fills its
+   frame (paper, ink, main, second, accent). Lettering keeps fixed colours
+   (--cap, --balloon, --screen), as print does, so words read on any swatch.
+
+   Placeholders: the paper colour, a faint cross corner to corner, and a
+   "Picture ·" note at the foot. Words are drawn for real on top.
+
+   May vary: a panel's size and swatch, and whether notes show.
+   Fixed: the grid, the type scale, the space scale, row heights. */
 
 :root {
-  --bg:#f4f3f0; --fg:#22211f; --dim:#6b6861; --rule:#d6d3cb;
-  --cols:12; --gap:24px; --wide:1120px; --row:240px; --row-full:340px;
-  --t-label:12px; --t-letter:14px; --t-body:16px; --t-scene:20px; --t-title:31px;
-  --mono:ui-monospace, "SF Mono", Menlo, monospace;
+  /* grid */   --cols:12; --gap:24px; --wide:1120px; --row:240px; --row-full:336px;
+               --prose:calc((var(--wide) - 11 * var(--gap)) / 12 * 8 + 7 * var(--gap));
+  /* type */   --t-label:12px; --t-letter:14px; --t-body:16px; --t-scene:20px; --t-title:31px;
+               --lh-body:1.5; --lh-label:1.4; --lh-tight:1.3;
+               --sans:system-ui, sans-serif; --mono:ui-monospace, "SF Mono", Menlo, monospace;
+               --hand:"Chalkboard SE", "Comic Sans MS", cursive;
+  /* space */  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
+  /* lines */  --hair:1px; --frame:2px;
+  /* colour */ --bg:#f4f3f0; --fg:#22211f; --dim:#6b6861; --rule:#d6d3cb;
+               --cap:#fffbe9; --balloon:#fff; --letter-ink:#222; --screen:#111; --screen-ink:#f4f4f4;
   color-scheme:light;
 }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:var(--t-body)/1.5 system-ui, sans-serif; }
-main { max-width:calc(var(--wide) + 2 * var(--gap)); margin:0 auto; padding:48px var(--gap) 96px; }
-code { font:0.875em var(--mono); }
 
-/* Header and prose: 8 of 12 columns */
-header, .prose > :not(h2) { max-width:calc((var(--wide) - 11 * var(--gap)) / 12 * 8 + 7 * var(--gap)); }
-h1 { margin:0; font-size:var(--t-title); line-height:1.2; letter-spacing:-0.01em; }
-.meta { margin:4px 0 24px; color:var(--dim); font-size:var(--t-label); text-transform:uppercase; letter-spacing:0.06em; }
-header dl { display:grid; grid-template-columns:96px 1fr; gap:4px var(--gap); margin:0; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:var(--t-body)/var(--lh-body) var(--sans); }
+main { max-width:calc(var(--wide) + 2 * var(--gap)); margin:0 auto; padding:var(--s6) var(--gap) var(--s8); }
+code { font-family:var(--mono); font-size:0.875em; }
+
+/* Header and prose: 8 columns. Scene rules run the full 12. */
+header, .prose > :not(h2) { max-width:var(--prose); }
+h1 { margin:0; font-size:var(--t-title); line-height:var(--lh-tight); }
+.meta { margin:var(--s1) 0 var(--s4); color:var(--dim); font-size:var(--t-label); line-height:var(--lh-label); text-transform:uppercase; letter-spacing:0.06em; }
+header dl { display:grid; grid-template-columns:var(--s8) 1fr; gap:var(--s1) var(--gap); margin:0; }
 header dl div { display:contents; }
 header dt { color:var(--dim); } header dd { margin:0; }
-header label { display:inline-flex; gap:6px; align-items:center; margin-top:24px; font-size:var(--t-label); color:var(--dim); cursor:pointer; }
-.prose h2, .scene h2 { font-size:var(--t-scene); line-height:1.3; margin:56px 0 16px; padding-top:16px; border-top:1px solid var(--rule); }
-.prose:first-of-type { margin-top:32px; }
+header label { display:inline-flex; gap:var(--s2); align-items:center; margin-top:var(--s4); font-size:var(--t-label); color:var(--dim); cursor:pointer; }
+.prose:first-of-type { margin-top:var(--s5); }
+.prose h2, .scene h2 { margin:var(--s6) 0 var(--s3); padding-top:var(--s3); border-top:var(--hair) solid var(--rule); font-size:var(--t-scene); line-height:var(--lh-tight); }
 
-/* The page: panels on the 12-column grid */
-.scene { margin-bottom:8px; }
-/* Each panel is three subgrid rows (title, frame, notes), so frames in a row share
-   one height: the tallest frame's, and never less than --row. */
-.page { display:grid; grid-template-columns:repeat(var(--cols), 1fr); gap:32px var(--gap); }
+/* The page */
+.page { display:grid; grid-template-columns:repeat(var(--cols), 1fr); gap:var(--s5) var(--gap); }
 .panel { grid-column:span 4; grid-row:span 3; display:grid; grid-template-rows:subgrid; row-gap:0; min-width:0; }
-.pic { display:contents; }
 .panel:has(.size-small) { grid-column:span 3; }
 .panel:has(.size-wide)  { grid-column:span 8; }
 .panel:has(.size-full)  { grid-column:span 12; }
+.pic { display:contents; }
 
-/* Panel header: number, title, and how it leaves */
-.panel h3 { display:flex; gap:8px; align-items:baseline; margin:0 0 8px; font-size:var(--t-label); font-weight:600; line-height:1.3; }
+/* Title row: number, title, and how the panel leaves */
+.panel h3 { display:flex; gap:var(--s2); align-items:baseline; margin:0 0 var(--s2); font-size:var(--t-label); font-weight:600; line-height:var(--lh-label); }
 .panel h3 span { color:var(--dim); font-variant-numeric:tabular-nums; }
 .panel h3::after { margin-left:auto; color:var(--dim); font-weight:400; }
 .panel:has(.next-cut) h3::after      { content:"cut"; }
@@ -53,16 +72,16 @@ header label { display:inline-flex; gap:6px; align-items:center; margin-top:24px
 .panel:has(.next-wipe) h3::after     { content:"wipe"; }
 .panel:has(.next-run-on) h3::after   { content:"run-on →"; color:var(--fg); }
 
-/* The frame. Words on top, the picture note at the foot, sound at the foot's end. */
-.pic { --paper:#fff; --ink:#222; --main:#888; --second:#bbb; --accent:#222; margin:0; }
+/* The frame: words at the top, the picture note and sound at the foot */
+.pic { --paper:#fff; --ink:#222; --main:#888; --second:#bbb; --accent:#222; }
 .frame {
+  --cross:color-mix(in srgb, var(--ink) 16%, transparent);
   position:relative; min-height:var(--row);
-  display:grid; grid-template-rows:auto 1fr auto; gap:8px; padding:12px;
-  border:2px solid var(--ink); color:var(--ink);
-  /* Placeholder: the paper colour with a faint cross, the usual "art goes here" */
+  display:grid; grid-template-rows:auto 1fr auto; gap:var(--s2); padding:var(--s3);
+  border:var(--frame) solid var(--ink); color:var(--ink);
   background:
-    linear-gradient(to top right, transparent calc(50% - 0.6px), color-mix(in srgb, var(--ink) 16%, transparent) 50%, transparent calc(50% + 0.6px)),
-    linear-gradient(to bottom right, transparent calc(50% - 0.6px), color-mix(in srgb, var(--ink) 16%, transparent) 50%, transparent calc(50% + 0.6px)),
+    linear-gradient(to top right, transparent calc(50% - var(--hair)), var(--cross) 50%, transparent calc(50% + var(--hair))),
+    linear-gradient(to bottom right, transparent calc(50% - var(--hair)), var(--cross) 50%, transparent calc(50% + var(--hair))),
     var(--paper);
 }
 .size-full .frame { min-height:var(--row-full); }
@@ -70,33 +89,37 @@ header label { display:inline-flex; gap:6px; align-items:center; margin-top:24px
 .frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .next-run-on .frame { border-right-style:dashed; }
 
-.foot { grid-row:3; display:flex; align-items:flex-end; gap:12px; position:relative; }
-.desc { margin:0; max-width:36ch; padding:4px 8px; font-size:var(--t-label); line-height:1.4; font-style:italic;
-  background:var(--paper); color:var(--ink); border-left:2px solid var(--accent); }
+.foot { grid-row:3; display:flex; align-items:flex-end; gap:var(--s3); }
+.desc { margin:0; max-width:36ch; padding:var(--s1) var(--s2); border-left:var(--frame) solid var(--accent);
+  background:var(--paper); color:var(--ink); font-size:var(--t-label); line-height:var(--lh-label); font-style:italic; }
 .desc::before { content:"Picture · "; font-style:normal; font-weight:600; }
-.sound { margin-left:auto; font:italic 800 var(--t-letter)/1.1 "Chalkboard SE", "Comic Sans MS", cursive;
-  color:var(--accent); background:var(--paper); padding:2px 6px; transform:rotate(-3deg); white-space:nowrap; }
+.sound { margin-left:auto; padding:var(--s1) var(--s2); background:var(--paper); color:var(--accent);
+  font:italic 800 var(--t-letter)/var(--lh-tight) var(--hand); white-space:nowrap; transform:rotate(-3deg); }
 
 /* Lettering: captions square, balloons round, screen text in mono */
-.words { grid-row:1; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px;
-  font-size:var(--t-letter); line-height:1.3; }
+.words { grid-row:1; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s1); font-size:var(--t-letter); line-height:var(--lh-tight); }
 .words > * { margin:0; }
-.words p { background:#fffbe9; color:#222; border:1.5px solid #222; padding:4px 8px; max-width:90%; }
-.words p:has(> code:only-child) { background:none; border:0; padding:0; }
-.words code { display:inline-block; background:#111; color:#f4f4f4; border:1px solid #f4f4f4; padding:2px 6px; font:var(--t-label)/1.4 var(--mono); }
+.words p { max-width:90%; padding:var(--s1) var(--s2); background:var(--cap); color:var(--letter-ink); border:var(--hair) solid var(--letter-ink); }
+.words p:has(> code:only-child) { padding:0; background:none; border:0; }
+.words code { display:inline-block; padding:var(--s1) var(--s2); background:var(--screen); color:var(--screen-ink); border:var(--hair) solid var(--screen-ink);
+  font-size:var(--t-label); line-height:var(--lh-label); }
 .words blockquote { align-self:flex-end; max-width:85%; }
-.words blockquote p { background:#fff; border-radius:14px; padding:4px 12px; max-width:none; }
+.words blockquote p { max-width:none; padding:var(--s1) var(--s3); background:var(--balloon); border-radius:var(--s3); }
 
-/* Notes under the frame: one label column, values beside it */
-.notes { display:grid; grid-template-columns:64px 1fr; gap:2px 12px; align-content:start; margin:8px 0 0; font-size:var(--t-label); line-height:1.4; }
+/* Notes: one label column, values beside it */
+.notes { display:grid; grid-template-columns:var(--s7) 1fr; gap:0 var(--s3); align-content:start; margin:var(--s2) 0 0; font-size:var(--t-label); line-height:var(--lh-label); }
 .notes > div { display:contents; }
 .notes dt { color:var(--dim); } .notes dd { margin:0; }
 .notes .held dd { color:var(--dim); }
 .notes .held dd::after { content:" · held"; }
-.chips { display:flex; gap:2px; align-items:center; } .chips i { width:12px; height:12px; border:1px solid var(--rule); }
+.chips { display:flex; gap:var(--hair); align-items:center; }
+.chips i { width:var(--t-label); height:var(--t-label); border:var(--hair) solid var(--rule); }
 .board:has(#notes:not(:checked)) .notes { display:none; }
 
-.sw { display:grid; gap:12px; } .sw i { float:left; width:64px; height:48px; margin-right:12px; border:1px solid var(--rule); }
+/* Swatch pages */
+.sw { display:grid; gap:var(--s3); }
+.sw i { float:left; width:var(--s7); height:var(--s6); margin-right:var(--s3); border:var(--hair) solid var(--rule); }
 
+/* Narrow screens: two panels a row, then one */
 @media (max-width:900px) { .panel, .panel:has(.size-small) { grid-column:span 6; } }
-@media (max-width:600px) { .panel, .panel:has(.pic) { grid-column:span 12 !important; } }
+@media (max-width:600px) { .panel, .panel:has(.size-small), .panel:has(.size-wide) { grid-column:span 12; } }
