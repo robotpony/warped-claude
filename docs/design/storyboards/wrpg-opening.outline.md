@@ -132,14 +132,14 @@ The story says the party came down the wires too, from outside, and no one in th
 Asked 2026-12-19. Write on the `Answer:` lines, or change the beats above directly.
 
 1. **The beats**: are these right, six beats and six panels, and in the right order? Recommended: yes.
-   Answer: 
+   Answer: Yes, once the spark in question 2 is in. (Bruce, 2026-12-25)
 2. **The gap**: should "Into the cable" hint that someone else is in the cable? Recommended: yes, a small spark running ahead of us, with no explanation.
-   Answer: 
+   Answer: Yes, a small spark running ahead of us, with no explanation. (Bruce, 2026-12-25)
 3. **Type of thing**: a game's opening, as a cut scene that turns into play at scene 4? Recommended: yes. Scenes 1 to 3 are then drawn as film-style panels, and scene 4 as the player's own screen.
-   Answer: 
+   Answer: Yes. (Bruce, 2026-12-25)
 4. **The lab's look**: what should it be drawn like? Recommended: flat 1970s print illustration, in the browns, oranges and beige the story names, with slightly worn ink. Alternatives: a pixel-art cut scene, or a faded photograph.
-   Answer: 
+   Answer: Flat 1970s print illustration, as recommended. (Bruce, 2026-12-25)
 5. **The feel**: what should it feel like, and never feel like? Recommended: warm, dry and a little lonely; never a parody that laughs at the developers.
-   Answer: 
+   Answer: Warm, dry and a little lonely; never laughing at the developers. (Bruce, 2026-12-25)
 6. **References**: any games, films, comics or art to draw from, or to stay away from?
    Answer: 

@@ -85,6 +85,6 @@ Run on a screenshot at desktop width (1280px), and again at the narrowest width,
 ## Questions
 
 1. **Does it also cover HTML mocks made outside the storyboard skill** (the commander's `mocks.md` and its questions panel)? Recommended: yes, once the storyboard skill is done; they'd share the placeholder and the check.
-   Answer:
+   Answer: Yes, once the storyboard skill is done. (Bruce, 2026-12-25)
 2. **Where does it live once packaged?** Recommended: one file in the `design` plugin (question 3 in `storyboard.md`), which each design skill points to.
-   Answer:
+   Answer: One file in the `design` plugin, which each design skill points to. (Bruce, 2026-12-25)

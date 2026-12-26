@@ -271,12 +271,17 @@ A Markdown file per storyboard: flat frontmatter, scenes and panels as headings,
 Phase 7, asked 2026-12-19. Recommendation first.
 
 1. **What it's for**: product and interface flows first, with games and video left for later? Partly answered by note 8: movie-level boards, especially for apps that tell a real story. Still open: whether games and video themselves are in the first version. Recommended, changed: games yes, since the tracks now cover them; video later.
+   Answer: Product and interface flows and games now, video later. (Bruce, 2026-12-25)
 2. **"Shapes"**: did you mean both levels, the board's arrangement and the kinds of frame? Recommended: both, as drafted.
+   Answer: Both, as drafted. (Bruce, 2026-12-25)
 3. **Home**: a new `design` plugin (`/design:storyboard`), rather than adding it to `product` or `mx`? Recommended: yes. `mocks.md` and the questions panel could move there later.
+   Answer: Yes, a new `design` plugin. `mocks.md` moves in a separate change, since `commander:lead` reads it. (Bruce, 2026-12-25)
 4. **Source format**: JSON in a script file, or Markdown? First recommended: JSON.
    Answer: Markdown, with fenced blocks in hugo-warped's style. (Bruce, 2026-12-19)
 5. **Drawing**: how finished should frames look? Recommended, changed after review notes 1 and 2: two passes. Rough frames while the beats are being settled, then styled frames in the project's real palette and type, which can hold mocks or approved art. First asked as rough wireframes only, with no AI-generated pictures.
+   Answer: Two passes: rough while the beats settle, then styled. (Bruce, 2026-12-25)
 6. **First real board**: wrpg or not-a-chef (note 9)? Recommended: wrpg's opening, from the title to the fighter waking up (`docs/story/intro.md` there). Its beats are written, with narration, sound, a camera move and a change of style, so it tests nearly every track. Then not-a-chef, to test a story with no plot.
+   Answer: Yes, wrpg's opening, then not-a-chef. (Bruce, 2026-12-25)
 7. **Playing the board**: should the page play itself as a film's animatic does? First recommended: yes, after the still board works.
    Answer: No, static for now, like a comic book. (Bruce, 2026-12-19)
 8. **Where it's drawn first**: a Hugo hook needs a site, and neither this repo nor wrpg is one. A small preview site that ships with the skill, or one of your sites? Recommended: the small preview site. It can draw a storyboard from any project, and the hook can be copied to a theme when a site wants to publish one.
@@ -289,5 +294,6 @@ Phase 7, asked 2026-12-19. Recommendation first.
    Answer: Yes. The Markdown outline is the beats, in its headings and paragraphs. (Bruce, 2026-12-19)
 12. **Layer or track**: which word for what a panel carries? Recommended: layer. "Track" suggests something that plays, and boards are static.
    Answer: To be decided; it's not clear yet where this fits. (Bruce, 2026-12-19) Recommended since, from note 14: neither. Call them **parts**, the word Bruce used for his list: a panel has parts, and the medium says which.
+   Answer: Neither; **parts**, as recommended. (Bruce, 2026-12-25)
 13. **The rest of the names**: good as listed? Change any in the tables.
    Answer: Yes, for now, with research to confirm. (Bruce, 2026-12-19)
