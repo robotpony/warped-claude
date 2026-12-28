@@ -19,6 +19,9 @@
 // the question is about: the number links there, and the panel marks the questions whose part is in view. Leave either
 // out if it doesn't apply.
 //
+// Every question also has a text box, for an answer of the user's own or a note on the one picked. Copied, it's
+// "1. their words", or "1. Yes. Note: their words" with a choice picked.
+//
 // Answers and the folded state are kept across reloads (localStorage). Copy Answers puts "1. Yes" lines on the
 // clipboard. Folded, the panel is a slim tab with the count ("Questions 3/10"). Windows 1100 px and wider make room
 // for the panel; narrower ones start folded, and the panel overlays the page.
@@ -56,6 +59,11 @@
 .qp li .qp-ch button:hover { color:var(--qp-ink); }
 .qp li .qp-ch button.qp-recb { border-color:var(--qp-accent); }
 .qp li .qp-ch button[aria-pressed="true"] { background:var(--qp-accent); border-color:var(--qp-accent); color:var(--qp-on-accent); font-weight:600; }
+.qp li .qp-own { display:block; width:100%; box-sizing:border-box; margin-top:6px; padding:4px 8px; min-height:28px; resize:vertical; field-sizing:content;
+  font:inherit; font-size:12px; color:var(--qp-ink); background:transparent; border:1px solid var(--qp-rule); border-radius:7px; }
+.qp li .qp-own::placeholder { color:var(--qp-dim); opacity:1; }
+.qp li .qp-own:focus { outline:2px solid var(--qp-accent); outline-offset:-1px; }
+.qp li .qp-own.qp-has { border-color:var(--qp-accent); }
 .qp footer { display:flex; align-items:center; gap:10px; padding:10px 14px 12px; border-top:1px solid var(--qp-rule); }
 .qp footer span { margin-right:auto; font-size:11.5px; color:var(--qp-dim); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .qp footer button { font:inherit; font-size:12.5px; border-radius:8px; padding:5px 12px; border:0; cursor:pointer; }
@@ -76,9 +84,9 @@
     const store = 'qp:' + key;
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(store)) || {}; } catch {}
-    const ans = saved.answers || {};
+    const ans = saved.answers || {}, own = saved.own || {};
     let folded = saved.folded ?? (innerWidth < 1100);
-    const save = () => { try { localStorage.setItem(store, JSON.stringify({ answers: ans, folded })); } catch {} };
+    const save = () => { try { localStorage.setItem(store, JSON.stringify({ answers: ans, own, folded })); } catch {} };
 
     const style = document.createElement('style'); style.textContent = CSS; document.head.append(style);
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -87,19 +95,21 @@
     panel.innerHTML = `<header><b>${title}</b><span class="qp-n"></span><button class="qp-fold" title="Fold the questions" aria-label="Fold the questions">›</button></header>
       ${note ? `<div class="qp-note">${note}</div>` : ''}
       <ol>${questions.map((x, i) => `<li data-i="${i}"><div class="qp-q">${x.target ? `<a class="qp-go" href="${esc(x.target)}" title="Show the part of the page this is about">${i + 1}.</a>` : `<b class="qp-go">${i + 1}.</b>`}${x.q}${x.rec == null ? '' : ` <span class="qp-rec">(recommended: ${esc(x.options[x.rec])})</span>`}</div>
-        <div class="qp-ch">${x.options.map((o, j) => `<button data-j="${j}" class="${j === x.rec ? 'qp-recb' : ''}" aria-pressed="${ans[i + 1] === o}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol>
+        <div class="qp-ch">${x.options.map((o, j) => `<button data-j="${j}" class="${j === x.rec ? 'qp-recb' : ''}" aria-pressed="${ans[i + 1] === o}">${esc(o)}</button>`).join('')}</div>
+        <textarea class="qp-own${own[i + 1] ? ' qp-has' : ''}" rows="1" placeholder="Something else, or a note" aria-label="Your own answer to question ${i + 1}, or a note">${esc(own[i + 1] || '')}</textarea></li>`).join('')}</ol>
       <footer><span class="qp-status"></span><button class="qp-clear" title="Clear every answer">Clear</button><button class="qp-copy">Copy Answers</button></footer>`;
     const tab = document.createElement('button');
     tab.className = 'qp-tab'; tab.title = 'Show the questions';
     document.body.append(panel, tab);
 
     const status = panel.querySelector('.qp-status'), copy = panel.querySelector('.qp-copy');
+    const answered = () => questions.map((x, i) => i + 1).filter(q => ans[q] || own[q]);
     function count() {
-      const n = Object.keys(ans).length;
+      const n = answered().length;
       panel.querySelector('.qp-n').textContent = `${n} of ${questions.length} answered`;
       tab.textContent = `Questions ${n}/${questions.length}`;
       copy.disabled = !n;
-      status.textContent = n ? '' : 'Pick an answer on each';
+      status.textContent = n ? '' : 'Pick or write an answer';
     }
     function layout() {
       panel.hidden = folded; tab.hidden = !folded;
@@ -123,13 +133,30 @@
       b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', ans[i + 1] === questions[i].options[+x.dataset.j]));
       count(); save();
     });
+    let timer;
+    panel.querySelector('ol').addEventListener('input', e => {
+      const t = e.target.closest('.qp-own'); if (!t) return;
+      const q = +t.closest('li').dataset.i + 1, v = t.value.trim();
+      if (v) own[q] = v; else delete own[q];
+      t.classList.toggle('qp-has', !!v);
+      count(); clearTimeout(timer); timer = setTimeout(flush, 300);
+    });
+    // Only if something typed is still waiting to be saved, so leaving a page never writes over the other page's answers.
+    const flush = () => { if (timer) { clearTimeout(timer); timer = 0; save(); } };
+    panel.querySelector('ol').addEventListener('focusout', flush);
+    addEventListener('pagehide', flush);
     panel.querySelector('.qp-clear').addEventListener('click', () => {
       Object.keys(ans).forEach(k => delete ans[k]);
+      Object.keys(own).forEach(k => delete own[k]);
+      panel.querySelectorAll('.qp-own').forEach(x => { x.value = ''; x.classList.remove('qp-has'); });
       panel.querySelectorAll('.qp-ch button').forEach(x => x.setAttribute('aria-pressed', 'false'));
       count(); save();
     });
     copy.addEventListener('click', async () => {
-      const lines = Object.keys(ans).sort((a, b) => a - b).map(q => `${q}. ${ans[q]}`);
+      const lines = answered().map(q => {
+        const words = (own[q] || '').replace(/\s+/g, ' ');
+        return `${q}. ${!ans[q] ? words : words ? `${ans[q]}. Note: ${words}` : ans[q]}`;
+      });
       try { await navigator.clipboard.writeText(lines.join('\n')); status.textContent = `Copied ${lines.length}`; }
       catch { status.textContent = lines.join(' · '); }
     });
@@ -150,7 +177,7 @@
       targets.forEach(s => { const el = document.querySelector(s); if (el) io.observe(el); });
     }
     count(); layout();
-    return { answers: ans };
+    return { answers: ans, own };
   }
   window.QuestionsPanel = { mount };
 })();
